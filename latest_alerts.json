@@ -1,5 +1,21 @@
 [
   {
+    "id": 33978054,
+    "timestamp": "2026-12-01 02:01",
+    "platform": "Spinny",
+    "make": "Hyundai",
+    "model": "Grand i10",
+    "variant": "Sportz 1.2 Kappa VTVT",
+    "make_year": 2016,
+    "price": 448000.0,
+    "retail_discount_pct": 32,
+    "deal_score": 90,
+    "mileage": 24838,
+    "hub": "Spinny Car Hub, Bangalore Vega Mall",
+    "url": "https://www.spinny.com/buy-used-cars/bangalore/hyundai/grand-i10/sportz-12-kappa-vtvt-2017/33978054/",
+    "img": "https://assets.spinny.com/sp-file-system/public/2026-11-30/bf8f313fe5b5454294eccedcbc2cc7f3/raw/file.JPG"
+  },
+  {
     "id": "c24_10296875128",
     "timestamp": "2026-11-30 10:37",
     "platform": "Cars24",
@@ -462,21 +478,5 @@
     "hub": "Rajaji Nagar, Bangalore",
     "url": "https://www.olx.in/item/iid-1862939230",
     "img": "https://apollo.olx.in:443/v1/files/3147672yq6ch-IN/image;s=780x0;q=80"
-  },
-  {
-    "id": "c24_10232612190",
-    "timestamp": "2026-11-28 04:16",
-    "platform": "Cars24",
-    "make": "Tata",
-    "model": "Tiago",
-    "variant": "XZ PETROL",
-    "make_year": 2018,
-    "price": 391838,
-    "retail_discount_pct": 48,
-    "deal_score": 96,
-    "mileage": 33857,
-    "hub": "Bellahalli, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-tata-tiago-2018-cars-bangalore-10232612190/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/1739b246-d49e-11f1-af2d-02ede2007fbe/db542b9a-3e70-4a7f-9b55-10c3db675aba/76e315b0-a5ee-4397-9c25-f1531a9d23d7/51aead85-89c8-4336-97f0-f6b9b55912d8/slot/1.png"
   }
 ]
