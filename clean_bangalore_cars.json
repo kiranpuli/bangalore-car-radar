@@ -59679,23 +59679,23 @@
     }
   },
   {
-    "id": "olx_1862265376",
+    "id": "olx_1854791878",
     "platform": "OLX",
-    "make": "Mahindra",
-    "model": "XUV700",
-    "variant": "",
+    "make": "Volkswagen",
+    "model": "Taigun",
+    "variant": "1.0 GT Line AT",
     "make_year": 2025,
-    "mileage": 11421,
-    "price": 1842000.0,
-    "orig_retail_price": 2710000,
-    "retail_discount_pct": 32,
+    "mileage": 9500,
+    "price": 1400000.0,
+    "orig_retail_price": 2230000,
+    "retail_discount_pct": 37,
     "fuel_type": "Petrol",
     "transmission": "Automatic",
-    "category": "dealer",
+    "category": "direct_owner",
     "owners": 1,
-    "hub": "Richmond Town, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/y9f1k8f4vg112-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862265376",
+    "hub": "LIC Colony, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/0dsqs6tbr6xe2-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1854791878",
     "deal_score": 99,
     "deal_grade": "TOP DEAL",
     "is_top_deal": true,
@@ -59711,9 +59711,9 @@
       ],
       "maintenance_yr": "\u20b96,000 - \u20b99,000",
       "retention_pct": 0.68,
-      "est_buyback_2yr": 1252560,
-      "total_loss_2yr": 589440.0,
-      "monthly_loss": 24560
+      "est_buyback_2yr": 952000,
+      "total_loss_2yr": 448000.0,
+      "monthly_loss": 18667
     },
     "score_breakdown": [
       {
@@ -59724,7 +59724,7 @@
       },
       {
         "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (11k km) \u00b7 pristine engine health",
+        "detail": "Ultra-low odometer (9k km) \u00b7 pristine engine health",
         "pts": "+24 pts",
         "type": "pos"
       },
@@ -59736,8 +59736,8 @@
       },
       {
         "pillar": "Bangalore On-Road Price Savings",
-        "detail": "32% savings vs new Bangalore on-road price",
-        "pts": "+4 pts",
+        "detail": "Healthy 37% savings from new Bangalore on-road price",
+        "pts": "+9 pts",
         "type": "pos"
       },
       {
@@ -59755,11 +59755,95 @@
     ],
     "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
-      "fuel_economy": "9-11 km/l (BLR City) \u00b7 13-15 km/l (Highway)",
-      "annual_maintenance": "\u20b98,000 - \u20b912,000 / yr",
-      "ride_comfort": "High-perch road commanding presence; ladder frame or monocoque clears any floodwater or crater effortlessly.",
-      "known_issues": "Heavy clutch pedal in bumper-to-bumper traffic; check suspension lower ball joints and brake pad life.",
-      "bangalore_verdict": "Mighty road presence and supreme durability for rough weekend excursions and long touring."
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": "olx_1862363593",
+    "platform": "OLX",
+    "make": "Mercedes-Benz",
+    "model": "GLS",
+    "variant": "3.0 400d 4MATIC",
+    "make_year": 2022,
+    "mileage": 12500,
+    "price": 10200000.0,
+    "orig_retail_price": 18110000,
+    "retail_discount_pct": 44,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Rajajinagar Industrial Town, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/u1b3lzj3sd8v-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1862363593",
+    "deal_score": 99,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 6936000,
+      "total_loss_2yr": 3264000.0,
+      "monthly_loss": 136000
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Ultra-low odometer (12k km) \u00b7 pristine engine health",
+        "pts": "+24 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Modern 2022 model \u00b7 BS6 Phase 2 era & updated safety",
+        "pts": "+20 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Healthy 44% savings from new Bangalore on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore Popular Demand",
+        "detail": "Great combination: post-2018 under 40k km",
+        "pts": "+5 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -60185,23 +60269,23 @@
     }
   },
   {
-    "id": "olx_1854791878",
+    "id": "olx_1860664054",
     "platform": "OLX",
-    "make": "Volkswagen",
-    "model": "Taigun",
-    "variant": "1.0 GT Line AT",
-    "make_year": 2025,
-    "mileage": 9500,
-    "price": 1400000.0,
-    "orig_retail_price": 2230000,
-    "retail_discount_pct": 37,
+    "make": "Hyundai",
+    "model": "i20",
+    "variant": "Asta 1.2 O WITH SUNROOF",
+    "make_year": 2023,
+    "mileage": 23650,
+    "price": 840000.0,
+    "orig_retail_price": 980000,
+    "retail_discount_pct": 14,
     "fuel_type": "Petrol",
-    "transmission": "Automatic",
+    "transmission": "Manual",
     "category": "direct_owner",
     "owners": 1,
-    "hub": "LIC Colony, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/0dsqs6tbr6xe2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1854791878",
+    "hub": "Kumara Park, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/7dgqu04b359c1-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1860664054",
     "deal_score": 99,
     "deal_grade": "TOP DEAL",
     "is_top_deal": true,
@@ -60217,9 +60301,9 @@
       ],
       "maintenance_yr": "\u20b96,000 - \u20b99,000",
       "retention_pct": 0.68,
-      "est_buyback_2yr": 952000,
-      "total_loss_2yr": 448000.0,
-      "monthly_loss": 18667
+      "est_buyback_2yr": 571200,
+      "total_loss_2yr": 268800.0,
+      "monthly_loss": 11200
     },
     "score_breakdown": [
       {
@@ -60230,20 +60314,20 @@
       },
       {
         "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (9k km) \u00b7 pristine engine health",
+        "detail": "Ultra-low odometer (23k km) \u00b7 pristine engine health",
         "pts": "+24 pts",
         "type": "pos"
       },
       {
         "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2025 model \u00b7 BS6 Phase 2 era & updated safety",
+        "detail": "Modern 2023 model \u00b7 BS6 Phase 2 era & updated safety",
         "pts": "+20 pts",
         "type": "pos"
       },
       {
         "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Healthy 37% savings from new Bangalore on-road price",
-        "pts": "+9 pts",
+        "detail": "14% savings vs new Bangalore on-road price",
+        "pts": "+4 pts",
         "type": "pos"
       },
       {
@@ -60254,102 +60338,18 @@
       },
       {
         "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1862363593",
-    "platform": "OLX",
-    "make": "Mercedes-Benz",
-    "model": "GLS",
-    "variant": "3.0 400d 4MATIC",
-    "make_year": 2022,
-    "mileage": 12500,
-    "price": 10200000.0,
-    "orig_retail_price": 18110000,
-    "retail_discount_pct": 44,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Rajajinagar Industrial Town, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/u1b3lzj3sd8v-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862363593",
-    "deal_score": 99,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 6936000,
-      "total_loss_2yr": 3264000.0,
-      "monthly_loss": 136000
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (12k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2022 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Healthy 44% savings from new Bangalore on-road price",
+        "detail": "Great combination: post-2018 under 40k km, trusted brand with easy resale & parts",
         "pts": "+9 pts",
         "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
       }
     ],
     "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
+      "annual_maintenance": "\u20b96,000 - \u20b98,000 / yr",
+      "ride_comfort": "Solid European-like highway composure and well-damped suspension; comfortable rear bench with rear AC vents.",
+      "known_issues": "Slightly thirsty 1.2L petrol in Silk Board traffic (9-10 km/l); check steering rack end play.",
+      "bangalore_verdict": "Feature-packed premium hatchback that feels like a segment above on Mysore highway road trips."
     }
   },
   {
@@ -60775,6 +60775,92 @@
     }
   },
   {
+    "id": "olx_1862792173",
+    "platform": "OLX",
+    "make": "BMW",
+    "model": "5 Series",
+    "variant": "2.0 530i M Sport",
+    "make_year": 2024,
+    "mileage": 17500,
+    "price": 7200000.0,
+    "orig_retail_price": 11690000,
+    "retail_discount_pct": 38,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Rajajinagar Industrial Town, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/aygae1n3afx11-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1862792173",
+    "deal_score": 99,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Executive luxury cabin with whisper-quiet high-speed acoustic insulation",
+    "analysis": {
+      "pros": [
+        "Executive luxury cabin with whisper-quiet high-speed acoustic insulation",
+        "Monumental 3.0L / 2.0L diesel torque for effortless highway cruising",
+        "Flagship road presence and exceptional highway stability"
+      ],
+      "cons": [
+        "Long 4.9m footprint needs extra care in central Bangalore alleys",
+        "Higher maintenance costs (air suspension, brake discs, sensor calibrations)",
+        "Annual insurance and 18-inch tyre replacements carry higher costs"
+      ],
+      "maintenance_yr": "\u20b935,000 - \u20b955,000",
+      "retention_pct": 0.64,
+      "est_buyback_2yr": 4608000,
+      "total_loss_2yr": 2592000.0,
+      "monthly_loss": 108000
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Ultra-low odometer (17k km) \u00b7 pristine engine health",
+        "pts": "+24 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Modern 2024 model \u00b7 BS6 Phase 2 era & updated safety",
+        "pts": "+20 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Healthy 38% savings from new Bangalore on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore Popular Demand",
+        "detail": "Great combination: post-2018 under 40k km",
+        "pts": "+5 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
     "id": "olx_1863006290",
     "platform": "OLX",
     "make": "Hyundai",
@@ -61005,92 +61091,6 @@
         "pillar": "Bangalore On-Road Price Savings",
         "detail": "16% savings vs new Bangalore on-road price",
         "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1862792173",
-    "platform": "OLX",
-    "make": "BMW",
-    "model": "5 Series",
-    "variant": "2.0 530i M Sport",
-    "make_year": 2024,
-    "mileage": 17500,
-    "price": 7200000.0,
-    "orig_retail_price": 11690000,
-    "retail_discount_pct": 38,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Rajajinagar Industrial Town, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/aygae1n3afx11-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862792173",
-    "deal_score": 99,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Executive luxury cabin with whisper-quiet high-speed acoustic insulation",
-    "analysis": {
-      "pros": [
-        "Executive luxury cabin with whisper-quiet high-speed acoustic insulation",
-        "Monumental 3.0L / 2.0L diesel torque for effortless highway cruising",
-        "Flagship road presence and exceptional highway stability"
-      ],
-      "cons": [
-        "Long 4.9m footprint needs extra care in central Bangalore alleys",
-        "Higher maintenance costs (air suspension, brake discs, sensor calibrations)",
-        "Annual insurance and 18-inch tyre replacements carry higher costs"
-      ],
-      "maintenance_yr": "\u20b935,000 - \u20b955,000",
-      "retention_pct": 0.64,
-      "est_buyback_2yr": 4608000,
-      "total_loss_2yr": 2592000.0,
-      "monthly_loss": 108000
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (17k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2024 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Healthy 38% savings from new Bangalore on-road price",
-        "pts": "+9 pts",
         "type": "pos"
       },
       {
@@ -77875,6 +77875,90 @@
     }
   },
   {
+    "id": "olx_1861919171",
+    "platform": "OLX",
+    "make": "Maruti Suzuki",
+    "model": "XL6",
+    "variant": "1.5 Alpha MT",
+    "make_year": 2020,
+    "mileage": 19512,
+    "price": 961000.0,
+    "orig_retail_price": 1530000,
+    "retail_discount_pct": 37,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Richmond Town, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/4nyfzxit27j81-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1861919171",
+    "deal_score": 99,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 653480,
+      "total_loss_2yr": 307520.0,
+      "monthly_loss": 12813
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Ultra-low odometer (19k km) \u00b7 pristine engine health",
+        "pts": "+24 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Recent 2020 generation \u00b7 BS6 compliant & low age wear",
+        "pts": "+16 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Healthy 37% savings from new Bangalore on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore Popular Demand",
+        "detail": "Great combination: post-2018 under 40k km, trusted brand with easy resale & parts",
+        "pts": "+9 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
     "id": "olx_1858412586",
     "platform": "OLX",
     "make": "Mercedes-Benz",
@@ -82605,24 +82689,24 @@
     }
   },
   {
-    "id": "olx_1862601417",
+    "id": "olx_1862072601",
     "platform": "OLX",
-    "make": "Hyundai",
-    "model": "Venue",
-    "variant": "1.2 S Plus",
-    "make_year": 2021,
-    "mileage": 29081,
-    "price": 880000.0,
-    "orig_retail_price": 1090000,
+    "make": "Tata",
+    "model": "Punch EV",
+    "variant": "Punch EV Empowered Plus LR",
+    "make_year": 2024,
+    "mileage": 25652,
+    "price": 1088000.0,
+    "orig_retail_price": 1350000,
     "retail_discount_pct": 19,
-    "fuel_type": "Petrol",
-    "transmission": "Manual",
+    "fuel_type": "Electric",
+    "transmission": "Automatic",
     "category": "dealer",
     "owners": 1,
-    "hub": "Vasanth nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/l4t6ea7u5pwq1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862601417",
-    "deal_score": 99,
+    "hub": "Richmond Town, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/0592nyv02tpj2-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1862072601",
+    "deal_score": 97,
     "deal_grade": "TOP DEAL",
     "is_top_deal": true,
     "verdict": "Direct seller listing with zero platform surcharge",
@@ -82637,9 +82721,9 @@
       ],
       "maintenance_yr": "\u20b96,000 - \u20b99,000",
       "retention_pct": 0.68,
-      "est_buyback_2yr": 598400,
-      "total_loss_2yr": 281600.0,
-      "monthly_loss": 11733
+      "est_buyback_2yr": 739840,
+      "total_loss_2yr": 348160.0,
+      "monthly_loss": 14507
     },
     "score_breakdown": [
       {
@@ -82650,13 +82734,13 @@
       },
       {
         "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (29k km) \u00b7 well below market wear",
+        "detail": "Low mileage (25k km) \u00b7 well below market wear",
         "pts": "+18 pts",
         "type": "pos"
       },
       {
         "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2021 model \u00b7 BS6 Phase 2 era & updated safety",
+        "detail": "Modern 2024 model \u00b7 BS6 Phase 2 era & updated safety",
         "pts": "+20 pts",
         "type": "pos"
       },
@@ -82674,18 +82758,18 @@
       },
       {
         "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km, trusted brand with easy resale & parts",
-        "pts": "+9 pts",
+        "detail": "Great combination: post-2018 under 40k km",
+        "pts": "+5 pts",
         "type": "pos"
       }
     ],
-    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "score_rationale": "Rated 97/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
-      "fuel_economy": "11-13 km/l (BLR City) \u00b7 16-18 km/l (Highway)",
-      "annual_maintenance": "\u20b96,000 - \u20b98,500 / yr",
-      "ride_comfort": "195mm ground clearance handles monsoon flooding and giant speed breakers with absolute confidence.",
-      "known_issues": "Slightly stiff rear suspension on sharp potholes; DCT automatic can heat up in standstill traffic.",
-      "bangalore_verdict": "Compact footprint with true SUV stance. Easy to park in Whitefield tech parks while soaking up cratered roads."
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -82932,90 +83016,6 @@
       }
     ],
     "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1862072601",
-    "platform": "OLX",
-    "make": "Tata",
-    "model": "Punch EV",
-    "variant": "Punch EV Empowered Plus LR",
-    "make_year": 2024,
-    "mileage": 25652,
-    "price": 1088000.0,
-    "orig_retail_price": 1350000,
-    "retail_discount_pct": 19,
-    "fuel_type": "Electric",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Richmond Town, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/0592nyv02tpj2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862072601",
-    "deal_score": 97,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 739840,
-      "total_loss_2yr": 348160.0,
-      "monthly_loss": 14507
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (25k km) \u00b7 well below market wear",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2024 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "19% savings vs new Bangalore on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 97/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -83278,24 +83278,24 @@
     }
   },
   {
-    "id": "olx_1854281432",
+    "id": "olx_1861787693",
     "platform": "OLX",
-    "make": "Audi",
-    "model": "Q8",
-    "variant": "3.0 55 TFSI Quattro",
-    "make_year": 2022,
-    "mileage": 12000,
-    "price": 7200000.0,
-    "orig_retail_price": 14880000,
-    "retail_discount_pct": 52,
+    "make": "Kia",
+    "model": "Seltos",
+    "variant": "X Line 1.4 DCT",
+    "make_year": 2023,
+    "mileage": 31299,
+    "price": 1595000.0,
+    "orig_retail_price": 1810000,
+    "retail_discount_pct": 12,
     "fuel_type": "Petrol",
     "transmission": "Automatic",
     "category": "dealer",
-    "owners": 2,
+    "owners": 1,
     "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/j2aldt744i7b3-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1854281432",
-    "deal_score": 99,
+    "img": "https://apollo.olx.in:443/v1/files/050a1elqoqo83-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1861787693",
+    "deal_score": 97,
     "deal_grade": "TOP DEAL",
     "is_top_deal": true,
     "verdict": "Direct seller listing with zero platform surcharge",
@@ -83310,9 +83310,9 @@
       ],
       "maintenance_yr": "\u20b96,000 - \u20b99,000",
       "retention_pct": 0.68,
-      "est_buyback_2yr": 4896000,
-      "total_loss_2yr": 2304000.0,
-      "monthly_loss": 96000
+      "est_buyback_2yr": 1084600,
+      "total_loss_2yr": 510400.0,
+      "monthly_loss": 21267
     },
     "score_breakdown": [
       {
@@ -83323,20 +83323,20 @@
       },
       {
         "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (12k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
+        "detail": "Low mileage (31k km) \u00b7 well below market wear",
+        "pts": "+18 pts",
         "type": "pos"
       },
       {
         "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2022 model \u00b7 BS6 Phase 2 era & updated safety",
+        "detail": "Modern 2023 model \u00b7 BS6 Phase 2 era & updated safety",
         "pts": "+20 pts",
         "type": "pos"
       },
       {
         "pillar": "Bangalore On-Road Price Savings",
-        "detail": "High 52% savings vs \u20b9148.80L new on-road price",
-        "pts": "+14 pts",
+        "detail": "12% savings vs new Bangalore on-road price",
+        "pts": "+4 pts",
         "type": "pos"
       },
       {
@@ -83352,13 +83352,13 @@
         "type": "pos"
       }
     ],
-    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "score_rationale": "Rated 97/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
+      "annual_maintenance": "\u20b97,500 - \u20b910,000 / yr",
+      "ride_comfort": "190mm ground clearance floats effortlessly over potholed roads; high seating posture intimidates auto-rickshaws.",
+      "known_issues": "Clutch hardness on manual variants; check brake pad wear and suspension stabilizer links.",
+      "bangalore_verdict": "Bangalore's most popular compact SUV for a reason: high prestige, zero scraping, and top-tier resale value."
     }
   },
   {
@@ -83443,90 +83443,6 @@
       "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
       "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
       "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1861787693",
-    "platform": "OLX",
-    "make": "Kia",
-    "model": "Seltos",
-    "variant": "X Line 1.4 DCT",
-    "make_year": 2023,
-    "mileage": 31299,
-    "price": 1595000.0,
-    "orig_retail_price": 1810000,
-    "retail_discount_pct": 12,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/050a1elqoqo83-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1861787693",
-    "deal_score": 97,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1084600,
-      "total_loss_2yr": 510400.0,
-      "monthly_loss": 21267
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (31k km) \u00b7 well below market wear",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2023 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "12% savings vs new Bangalore on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 97/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
-      "annual_maintenance": "\u20b97,500 - \u20b910,000 / yr",
-      "ride_comfort": "190mm ground clearance floats effortlessly over potholed roads; high seating posture intimidates auto-rickshaws.",
-      "known_issues": "Clutch hardness on manual variants; check brake pad wear and suspension stabilizer links.",
-      "bangalore_verdict": "Bangalore's most popular compact SUV for a reason: high prestige, zero scraping, and top-tier resale value."
     }
   },
   {
@@ -107099,92 +107015,6 @@
       }
     ],
     "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1861883718",
-    "platform": "OLX",
-    "make": "Mercedes-Benz",
-    "model": "C-Class",
-    "variant": "C300 Cabriolet",
-    "make_year": 2019,
-    "mileage": 27000,
-    "price": 6200000.0,
-    "orig_retail_price": 6800000,
-    "retail_discount_pct": 9,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Vasanth nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/wtn09oy7yx1g3-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1861883718",
-    "deal_score": 93,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Bulletproof Honda 1.2L i-VTEC engine",
-    "analysis": {
-      "pros": [
-        "Bulletproof Honda 1.2L i-VTEC engine",
-        "Easiest car to park in tight Bangalore spots",
-        "Zippy 88 bhp with tight turning radius"
-      ],
-      "cons": [
-        "Stiff rear ride on bad roads/potholes",
-        "Small 175L glass boot",
-        "Basic interior features"
-      ],
-      "maintenance_yr": "\u20b94,500 - \u20b96,000",
-      "retention_pct": 0.72,
-      "est_buyback_2yr": 4464000,
-      "total_loss_2yr": 1736000.0,
-      "monthly_loss": 72333
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (27k km) \u00b7 well below market wear",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Recent 2019 generation \u00b7 BS6 compliant & low age wear",
-        "pts": "+16 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "9% savings vs new Bangalore on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 93/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -135736,6 +135566,162 @@
     }
   },
   {
+    "id": "olx_1859407866",
+    "platform": "OLX",
+    "make": "Mercedes-Benz",
+    "model": "V-Class",
+    "variant": "2.1 220 EXPRESSION Diesel AT",
+    "make_year": 2021,
+    "mileage": 43377,
+    "price": 6100000.0,
+    "orig_retail_price": 13360000,
+    "retail_discount_pct": 54,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Sadashiva Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/1y4eq84uvmw72-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1859407866",
+    "deal_score": 96,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 4148000,
+      "total_loss_2yr": 1952000.0,
+      "monthly_loss": 81333
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Moderate mileage (43k km) \u00b7 healthy mechanical life",
+        "pts": "+12 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Modern 2021 model \u00b7 BS6 Phase 2 era & updated safety",
+        "pts": "+20 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "High 54% savings vs \u20b9133.60L new on-road price",
+        "pts": "+14 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 96/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": "olx_1857713445",
+    "platform": "OLX",
+    "make": "Mahindra",
+    "model": "Thar",
+    "variant": "",
+    "make_year": 2022,
+    "mileage": 47218,
+    "price": 1475000.0,
+    "orig_retail_price": 1840000,
+    "retail_discount_pct": 20,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Rajaji Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/n9jsz8v64cjm-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1857713445",
+    "deal_score": 86,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 1003000,
+      "total_loss_2yr": 472000.0,
+      "monthly_loss": 19667
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Moderate mileage (47k km) \u00b7 healthy mechanical life",
+        "pts": "+12 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Modern 2022 model \u00b7 BS6 Phase 2 era & updated safety",
+        "pts": "+20 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "20% savings vs new Bangalore on-road price",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 86/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "9-11 km/l (BLR City) \u00b7 13-15 km/l (Highway)",
+      "annual_maintenance": "\u20b98,000 - \u20b912,000 / yr",
+      "ride_comfort": "High-perch road commanding presence; ladder frame or monocoque clears any floodwater or crater effortlessly.",
+      "known_issues": "Heavy clutch pedal in bumper-to-bumper traffic; check suspension lower ball joints and brake pad life.",
+      "bangalore_verdict": "Mighty road presence and supreme durability for rough weekend excursions and long touring."
+    }
+  },
+  {
     "id": "olx_1859603949",
     "platform": "OLX",
     "make": "Nissan",
@@ -135889,90 +135875,6 @@
       "ride_comfort": "190mm ground clearance floats effortlessly over potholed roads; high seating posture intimidates auto-rickshaws.",
       "known_issues": "Clutch hardness on manual variants; check brake pad wear and suspension stabilizer links.",
       "bangalore_verdict": "Bangalore's most popular compact SUV for a reason: high prestige, zero scraping, and top-tier resale value."
-    }
-  },
-  {
-    "id": "olx_1862362947",
-    "platform": "OLX",
-    "make": "Mini",
-    "model": "Cooper S",
-    "variant": "3-Door Cooper S",
-    "make_year": 2018,
-    "mileage": 30006,
-    "price": 2950000.0,
-    "orig_retail_price": 4410000,
-    "retail_discount_pct": 33,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "direct_owner",
-    "owners": 3,
-    "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/b3gocv1rf04m3-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862362947",
-    "deal_score": 88,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 2006000,
-      "total_loss_2yr": 944000.0,
-      "monthly_loss": 39333
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (30k km) \u00b7 well below market wear",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "33% savings vs new Bangalore on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 88/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -139688,84 +139590,6 @@
       }
     ],
     "score_rationale": "Rated 89/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1858652525",
-    "platform": "OLX",
-    "make": "MG",
-    "model": "Gloster",
-    "variant": "Savvy 4x2 7Str",
-    "make_year": 2022,
-    "mileage": 41000,
-    "price": 2500000.0,
-    "orig_retail_price": 5370000,
-    "retail_discount_pct": 53,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "direct_owner",
-    "owners": 2,
-    "hub": "Chandra Layout, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/2mpky97mco5t2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1858652525",
-    "deal_score": 96,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1700000,
-      "total_loss_2yr": 800000.0,
-      "monthly_loss": 33333
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Moderate mileage (41k km) \u00b7 healthy mechanical life",
-        "pts": "+12 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2022 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "High 53% savings vs \u20b953.70L new on-road price",
-        "pts": "+14 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 96/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -169402,84 +169226,6 @@
     }
   },
   {
-    "id": "olx_1858651764",
-    "platform": "OLX",
-    "make": "Tata",
-    "model": "Safari",
-    "variant": "2.0 Kryotec XT Plus",
-    "make_year": 2021,
-    "mileage": 65000,
-    "price": 1480000.0,
-    "orig_retail_price": 2470000,
-    "retail_discount_pct": 40,
-    "fuel_type": "Diesel",
-    "transmission": "Manual",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/74lrvi01zj0t3-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1858651764",
-    "deal_score": 85,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1006400,
-      "total_loss_2yr": 473600.0,
-      "monthly_loss": 19733
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Standard city mileage (65k km)",
-        "pts": "+6 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2021 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Healthy 40% savings from new Bangalore on-road price",
-        "pts": "+9 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 85/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
     "id": "olx_1850054416",
     "platform": "OLX",
     "make": "BMW",
@@ -176875,92 +176621,6 @@
     }
   },
   {
-    "id": "olx_1862755787",
-    "platform": "OLX",
-    "make": "Hyundai",
-    "model": "Creta",
-    "variant": "1.6 VTVT AT SX Plus",
-    "make_year": 2016,
-    "mileage": 18808,
-    "price": 760000.0,
-    "orig_retail_price": 1450000,
-    "retail_discount_pct": 48,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 2,
-    "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/0foz2lhvjz0n3-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862755787",
-    "deal_score": 97,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Unmatched resale demand in India",
-    "analysis": {
-      "pros": [
-        "Unmatched resale demand in India",
-        "Ultra-smooth petrol engine and light city controls",
-        "Feature-loaded cabin"
-      ],
-      "cons": [
-        "Firm rear ride on sharp ruts",
-        "Brakes have sharp initial bite",
-        "Higher insurance renewal premiums"
-      ],
-      "maintenance_yr": "\u20b97,000 - \u20b99,500",
-      "retention_pct": 0.78,
-      "est_buyback_2yr": 592800,
-      "total_loss_2yr": 167200.0,
-      "monthly_loss": 6967
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (18k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "2016 model \u00b7 mid-life depreciation curve",
-        "pts": "+5 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "High 48% savings vs \u20b914.50L new on-road price",
-        "pts": "+14 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: trusted brand with easy resale & parts",
-        "pts": "+4 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 97/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
-      "annual_maintenance": "\u20b97,500 - \u20b910,000 / yr",
-      "ride_comfort": "190mm ground clearance floats effortlessly over potholed roads; high seating posture intimidates auto-rickshaws.",
-      "known_issues": "Clutch hardness on manual variants; check brake pad wear and suspension stabilizer links.",
-      "bangalore_verdict": "Bangalore's most popular compact SUV for a reason: high prestige, zero scraping, and top-tier resale value."
-    }
-  },
-  {
     "id": "olx_1858420848",
     "platform": "OLX",
     "make": "Hyundai",
@@ -177129,90 +176789,6 @@
       "ride_comfort": "Compact footprint fits the tightest parking spots in Malleshwaram or Indiranagar; basic suspension.",
       "known_issues": "Lightweight steering lacks highway feel; inspect tyre wear and front wheel bearings.",
       "bangalore_verdict": "Lowest cost-of-ownership car in India. Unmatched fuel economy and practically free maintenance."
-    }
-  },
-  {
-    "id": "olx_1862608230",
-    "platform": "OLX",
-    "make": "Hyundai",
-    "model": "i20 Active",
-    "variant": "1.2 SX",
-    "make_year": 2017,
-    "mileage": 59834,
-    "price": 575000.0,
-    "orig_retail_price": 840000,
-    "retail_discount_pct": 32,
-    "fuel_type": "Petrol",
-    "transmission": "Manual",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Vasanth nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/trk2815di082-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862608230",
-    "deal_score": 81,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 391000,
-      "total_loss_2yr": 184000.0,
-      "monthly_loss": 7667
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Moderate mileage (59k km) \u00b7 healthy mechanical life",
-        "pts": "+12 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2017 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "32% savings vs new Bangalore on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: trusted brand with easy resale & parts",
-        "pts": "+4 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 81/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
-      "annual_maintenance": "\u20b96,000 - \u20b98,000 / yr",
-      "ride_comfort": "Solid European-like highway composure and well-damped suspension; comfortable rear bench with rear AC vents.",
-      "known_issues": "Slightly thirsty 1.2L petrol in Silk Board traffic (9-10 km/l); check steering rack end play.",
-      "bangalore_verdict": "Feature-packed premium hatchback that feels like a segment above on Mysore highway road trips."
     }
   },
   {
@@ -177716,6 +177292,170 @@
     }
   },
   {
+    "id": "olx_1861642977",
+    "platform": "OLX",
+    "make": "BMW",
+    "model": "3 Series GT",
+    "variant": "3 Series GT 320d GT Luxury Line",
+    "make_year": 2020,
+    "mileage": 73000,
+    "price": 2850000.0,
+    "orig_retail_price": 7770000,
+    "retail_discount_pct": 63,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Rajajinagar Industrial Town, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/nu91i2ykqtse1-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1861642977",
+    "deal_score": 90,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Iconic 50:50 weight distribution & pure rear-wheel drive dynamics",
+    "analysis": {
+      "pros": [
+        "Iconic 50:50 weight distribution & pure rear-wheel drive dynamics",
+        "Refined 2.0L TwinPower turbo with slick ZF 8-speed automatic",
+        "Timeless German sports sedan pedigree with huge enthusiast community"
+      ],
+      "cons": [
+        "Run-flat tyres deliver firm ride over sharp Bangalore potholes",
+        "Dealership servicing carries luxury premium (independent European specialists advised)",
+        "Inspect cooling system, oil filter housing & ABS sensors above 60k km"
+      ],
+      "maintenance_yr": "\u20b925,000 - \u20b938,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 1938000,
+      "total_loss_2yr": 912000.0,
+      "monthly_loss": 38000
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (73k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Recent 2020 generation \u00b7 BS6 compliant & low age wear",
+        "pts": "+16 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Steep 63% discount vs \u20b977.70L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 90/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": "olx_1860763914",
+    "platform": "OLX",
+    "make": "Hyundai",
+    "model": "Verna",
+    "variant": "SX OPTION",
+    "make_year": 2019,
+    "mileage": 79000,
+    "price": 899000.0,
+    "orig_retail_price": 1390000,
+    "retail_discount_pct": 35,
+    "fuel_type": "Diesel",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 1,
+    "hub": "Rajaji Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/n9nitl2uyzji-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1860763914",
+    "deal_score": 85,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 611320,
+      "total_loss_2yr": 287680.0,
+      "monthly_loss": 11987
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (79k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Recent 2019 generation \u00b7 BS6 compliant & low age wear",
+        "pts": "+16 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Healthy 35% savings from new Bangalore on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 85/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
     "id": "olx_1862149105",
     "platform": "OLX",
     "make": "Renault",
@@ -177871,86 +177611,6 @@
       }
     ],
     "score_rationale": "Rated 80/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1861642977",
-    "platform": "OLX",
-    "make": "BMW",
-    "model": "3 Series GT",
-    "variant": "3 Series GT 320d GT Luxury Line",
-    "make_year": 2020,
-    "mileage": 73000,
-    "price": 2850000.0,
-    "orig_retail_price": 7770000,
-    "retail_discount_pct": 63,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "hub": "Rajajinagar Industrial Town, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/nu91i2ykqtse1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1861642977",
-    "deal_score": 90,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Iconic 50:50 weight distribution & pure rear-wheel drive dynamics",
-    "analysis": {
-      "pros": [
-        "Iconic 50:50 weight distribution & pure rear-wheel drive dynamics",
-        "Refined 2.0L TwinPower turbo with slick ZF 8-speed automatic",
-        "Timeless German sports sedan pedigree with huge enthusiast community"
-      ],
-      "cons": [
-        "Run-flat tyres deliver firm ride over sharp Bangalore potholes",
-        "Dealership servicing carries luxury premium (independent European specialists advised)",
-        "Inspect cooling system, oil filter housing & ABS sensors above 60k km"
-      ],
-      "maintenance_yr": "\u20b925,000 - \u20b938,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1938000,
-      "total_loss_2yr": 912000.0,
-      "monthly_loss": 38000
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Standard city mileage (73k km)",
-        "pts": "+6 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Recent 2020 generation \u00b7 BS6 compliant & low age wear",
-        "pts": "+16 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Steep 63% discount vs \u20b977.70L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 90/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -213194,6 +212854,84 @@
     }
   },
   {
+    "id": "olx_1855011625",
+    "platform": "OLX",
+    "make": "Mercedes-Benz",
+    "model": "E-Class",
+    "variant": "2.0 E 220 d Exclusive",
+    "make_year": 2020,
+    "mileage": 71000,
+    "price": 3250000.0,
+    "orig_retail_price": 9880000,
+    "retail_discount_pct": 67,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 2,
+    "hub": "Sadashiva Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/izpt17qs2l521-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1855011625",
+    "deal_score": 90,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 2210000,
+      "total_loss_2yr": 1040000.0,
+      "monthly_loss": 43333
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (71k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Recent 2020 generation \u00b7 BS6 compliant & low age wear",
+        "pts": "+16 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Steep 67% discount vs \u20b998.80L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 90/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
     "id": "olx_1863006542",
     "platform": "OLX",
     "make": "Tata",
@@ -216140,84 +215878,6 @@
       }
     ],
     "score_rationale": "Rated 70/100 primarily driven by vehicle age & generation, bangalore on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1852026703",
-    "platform": "OLX",
-    "make": "Volvo",
-    "model": "XC90",
-    "variant": "Momentum Luxury",
-    "make_year": 2016,
-    "mileage": 70000,
-    "price": 2785000.0,
-    "orig_retail_price": 12020000,
-    "retail_discount_pct": 77,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "direct_owner",
-    "owners": 1,
-    "hub": "Banashankari Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/s3wmorkbn5kd2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1852026703",
-    "deal_score": 79,
-    "deal_grade": "VALUE PICK",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1893800,
-      "total_loss_2yr": 891200.0,
-      "monthly_loss": 37133
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Standard city mileage (70k km)",
-        "pts": "+6 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "2016 model \u00b7 mid-life depreciation curve",
-        "pts": "+5 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Steep 77% discount vs \u20b9120.20L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 79/100 primarily driven by odometer & engine wear, vehicle age & generation.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -279047,6 +278707,90 @@
     }
   },
   {
+    "id": "olx_1861631946",
+    "platform": "OLX",
+    "make": "Hyundai",
+    "model": "i20",
+    "variant": "1.2 Asta",
+    "make_year": 2015,
+    "mileage": 83000,
+    "price": 575000.0,
+    "orig_retail_price": 780000,
+    "retail_discount_pct": 26,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 2,
+    "hub": "Vijay Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/dn3yr2hgjrvg2-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1861631946",
+    "deal_score": 55,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 391000,
+      "total_loss_2yr": 184000.0,
+      "monthly_loss": 7667
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (83k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2015 model \u00b7 mid-life depreciation curve",
+        "pts": "+5 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "26% savings vs new Bangalore on-road price",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 55/100 primarily driven by vehicle age & generation, bangalore on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
+      "annual_maintenance": "\u20b96,000 - \u20b98,000 / yr",
+      "ride_comfort": "Solid European-like highway composure and well-damped suspension; comfortable rear bench with rear AC vents.",
+      "known_issues": "Slightly thirsty 1.2L petrol in Silk Board traffic (9-10 km/l); check steering rack end play.",
+      "bangalore_verdict": "Feature-packed premium hatchback that feels like a segment above on Mysore highway road trips."
+    }
+  },
+  {
     "id": "olx_1859916837",
     "platform": "OLX",
     "make": "Maruti Suzuki",
@@ -279122,84 +278866,6 @@
       }
     ],
     "score_rationale": "Rated 49/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1861888547",
-    "platform": "OLX",
-    "make": "Porsche",
-    "model": "Cayenne",
-    "variant": "Diesel",
-    "make_year": 2016,
-    "mileage": 92000,
-    "price": 4800000.0,
-    "orig_retail_price": 17100000,
-    "retail_discount_pct": 72,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 2,
-    "hub": "Vasanth nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/9cu1gafv2p8o2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1861888547",
-    "deal_score": 65,
-    "deal_grade": "FAIR",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 3264000,
-      "total_loss_2yr": 1536000.0,
-      "monthly_loss": 64000
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (92k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "2016 model \u00b7 mid-life depreciation curve",
-        "pts": "+5 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Steep 72% discount vs \u20b9171.00L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 65/100 primarily driven by vehicle age & generation, bangalore on-road price savings.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -281433,6 +281099,86 @@
       "ride_comfort": "Solid European-like highway composure and well-damped suspension; comfortable rear bench with rear AC vents.",
       "known_issues": "Slightly thirsty 1.2L petrol in Silk Board traffic (9-10 km/l); check steering rack end play.",
       "bangalore_verdict": "Feature-packed premium hatchback that feels like a segment above on Mysore highway road trips."
+    }
+  },
+  {
+    "id": "olx_1843246962",
+    "platform": "OLX",
+    "make": "Ford",
+    "model": "Ecosport",
+    "variant": "[2015-2017] 1.5 Trend TI VCT MT",
+    "make_year": 2014,
+    "mileage": 83000,
+    "price": 350000.0,
+    "orig_retail_price": 880000,
+    "retail_discount_pct": 60,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "direct_owner",
+    "owners": 3,
+    "hub": "RPC layout, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/67gsznizuqx1-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1843246962",
+    "deal_score": 54,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Heavy tank-like body integrity and solid doors",
+    "analysis": {
+      "pros": [
+        "Heavy tank-like body integrity and solid doors",
+        "Punchy performance with direct steering feel",
+        "High 200mm ground clearance"
+      ],
+      "cons": [
+        "Stiff low-speed suspension",
+        "Tight rear legroom",
+        "Ford service is independent garage reliant"
+      ],
+      "maintenance_yr": "\u20b96,500 - \u20b98,500",
+      "retention_pct": 0.7,
+      "est_buyback_2yr": 245000,
+      "total_loss_2yr": 105000.0,
+      "monthly_loss": 4375
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (83k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2014 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Steep 60% discount vs \u20b98.80L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 54/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
+    "ownership_review": {
+      "fuel_economy": "11-13 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
+      "annual_maintenance": "\u20b97,000 - \u20b910,000 / yr",
+      "ride_comfort": "200mm ground clearance with dynamic sporty steering; feels indestructible over rough patches.",
+      "known_issues": "Ford official service exists but parts take 3-5 days to arrive; inspect timing belt condition on Dragon petrols.",
+      "bangalore_verdict": "Original compact SUV with rock-solid dynamics. Tremendous second-hand value if serviced regularly."
     }
   },
   {
@@ -291853,84 +291599,6 @@
     }
   },
   {
-    "id": "olx_1860897366",
-    "platform": "OLX",
-    "make": "Skoda",
-    "model": "Kodiaq",
-    "variant": "2.0 Style TDI 4X4 AT",
-    "make_year": 2018,
-    "mileage": 120000,
-    "price": 1750000.0,
-    "orig_retail_price": 4840000,
-    "retail_discount_pct": 64,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 2,
-    "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/hvrk8oc3a4zp1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1860897366",
-    "deal_score": 71,
-    "deal_grade": "VALUE PICK",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1190000,
-      "total_loss_2yr": 560000.0,
-      "monthly_loss": 23333
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (120k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Steep 64% discount vs \u20b948.40L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 71/100 primarily driven by vehicle age & generation, bangalore on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
     "id": "olx_1860847799",
     "platform": "OLX",
     "make": "Toyota",
@@ -292002,6 +291670,84 @@
         "pillar": "Bangalore Popular Demand",
         "detail": "Great combination: trusted brand with easy resale & parts",
         "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 71/100 primarily driven by vehicle age & generation, bangalore on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": "olx_1860897366",
+    "platform": "OLX",
+    "make": "Skoda",
+    "model": "Kodiaq",
+    "variant": "2.0 Style TDI 4X4 AT",
+    "make_year": 2018,
+    "mileage": 120000,
+    "price": 1750000.0,
+    "orig_retail_price": 4840000,
+    "retail_discount_pct": 64,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 2,
+    "hub": "Sadashiva Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/hvrk8oc3a4zp1-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1860897366",
+    "deal_score": 71,
+    "deal_grade": "VALUE PICK",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 1190000,
+      "total_loss_2yr": 560000.0,
+      "monthly_loss": 23333
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (120k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
+        "pts": "+11 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Steep 64% discount vs \u20b948.40L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
         "type": "pos"
       }
     ],
@@ -331268,41 +331014,43 @@
     }
   },
   {
-    "id": "olx_1861846554",
+    "id": "olx_1858755386",
     "platform": "OLX",
-    "make": "Hyundai",
-    "model": "Santro Xing",
-    "variant": "GL Plus",
-    "make_year": 2006,
-    "mileage": 120000,
-    "price": 125000.0,
-    "orig_retail_price": 310000,
-    "retail_discount_pct": 60,
-    "fuel_type": "Petrol",
-    "transmission": "Manual",
-    "category": "direct_owner",
+    "make": "BMW",
+    "model": "X3",
+    "variant": "2.0 XDRIVE 20D",
+    "make_year": 2012,
+    "mileage": 87197,
+    "price": 1080000.0,
+    "orig_retail_price": 6630000,
+    "retail_discount_pct": 84,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
     "owners": 3,
-    "hub": "Jaya Nagar East, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/zup4h6f77wgc1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1861846554",
-    "deal_score": 58,
+    "hub": "Sadashiva Nagar, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/vrvj54j0vjf12-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1858755386",
+    "deal_score": 54,
     "deal_grade": "FAIR",
     "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
+    "verdict": "Intelligent xDrive all-wheel drive ensures unshakable wet monsoon grip",
     "analysis": {
       "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Bangalore local market",
-        "Complete maintenance and service history reviewable with owner"
+        "Intelligent xDrive all-wheel drive ensures unshakable wet monsoon grip",
+        "Substantial cabin room with panoramic glass roof and executive rear comfort",
+        "Punchy powertrain and 5-star Euro NCAP active safety architecture"
       ],
       "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+        "Transfer case and differential fluid servicing required at higher mileage",
+        "City fuel efficiency drops to 8-10 kmpl in peak Bengaluru congestion",
+        "Replacement run-flat tyres are costly"
       ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 85000,
-      "total_loss_2yr": 40000.0,
-      "monthly_loss": 1667
+      "maintenance_yr": "\u20b930,000 - \u20b948,000",
+      "retention_pct": 0.67,
+      "est_buyback_2yr": 723600,
+      "total_loss_2yr": 356400.0,
+      "monthly_loss": 14850
     },
     "score_breakdown": [
       {
@@ -331313,19 +331061,19 @@
       },
       {
         "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (120k km) \u00b7 nearing major suspension service",
+        "detail": "High mileage (87k km) \u00b7 nearing major suspension service",
         "pts": "-8 pts",
         "type": "neg"
       },
       {
         "pillar": "Vehicle Age & Generation",
-        "detail": "2006 vintage \u00b7 older generation approaching 15-year fitness",
+        "detail": "2012 vintage \u00b7 older generation approaching 15-year fitness",
         "pts": "-6 pts",
         "type": "neg"
       },
       {
         "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Steep 60% discount vs \u20b93.10L new on-road price",
+        "detail": "Steep 84% discount vs \u20b966.30L new on-road price",
         "pts": "+18 pts",
         "type": "pos"
       },
@@ -331334,15 +331082,9 @@
         "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
         "pts": "+10 pts",
         "type": "pos"
-      },
-      {
-        "pillar": "Bangalore Popular Demand",
-        "detail": "Great combination: trusted brand with easy resale & parts",
-        "pts": "+4 pts",
-        "type": "pos"
       }
     ],
-    "score_rationale": "Rated 58/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
+    "score_rationale": "Rated 54/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
@@ -331605,6 +331347,84 @@
       "ride_comfort": "Refined 4-cylinder engine with whisper-quiet cabin insulation; very light clutch for Bangalore traffic.",
       "known_issues": "Steering column coupling bush wear causes dull thuds; clutch life typically 40k-50k km in heavy traffic.",
       "bangalore_verdict": "Premium interior feel and smooth refinement make it one of the most comfortable daily hatchbacks."
+    }
+  },
+  {
+    "id": "olx_1860797085",
+    "platform": "OLX",
+    "make": "Mercedes-Benz",
+    "model": "E-Class",
+    "variant": "270 CDI",
+    "make_year": 2005,
+    "mileage": 124000,
+    "price": 299000.0,
+    "orig_retail_price": 7470000,
+    "retail_discount_pct": 85,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 3,
+    "hub": "RV Road, Bangalore",
+    "img": "https://apollo.olx.in:443/v1/files/sbnnak2td4i5-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1860797085",
+    "deal_score": 54,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Bangalore local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 203320,
+      "total_loss_2yr": 95680.0,
+      "monthly_loss": 3987
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (124k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2005 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Bangalore On-Road Price Savings",
+        "detail": "Steep 85% discount vs \u20b974.70L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 54/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -332105,86 +331925,6 @@
       }
     ],
     "score_rationale": "Rated 49/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1858755386",
-    "platform": "OLX",
-    "make": "BMW",
-    "model": "X3",
-    "variant": "2.0 XDRIVE 20D",
-    "make_year": 2012,
-    "mileage": 87197,
-    "price": 1080000.0,
-    "orig_retail_price": 6630000,
-    "retail_discount_pct": 84,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 3,
-    "hub": "Sadashiva Nagar, Bangalore",
-    "img": "https://apollo.olx.in:443/v1/files/vrvj54j0vjf12-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1858755386",
-    "deal_score": 54,
-    "deal_grade": "FAIR",
-    "is_top_deal": false,
-    "verdict": "Intelligent xDrive all-wheel drive ensures unshakable wet monsoon grip",
-    "analysis": {
-      "pros": [
-        "Intelligent xDrive all-wheel drive ensures unshakable wet monsoon grip",
-        "Substantial cabin room with panoramic glass roof and executive rear comfort",
-        "Punchy powertrain and 5-star Euro NCAP active safety architecture"
-      ],
-      "cons": [
-        "Transfer case and differential fluid servicing required at higher mileage",
-        "City fuel efficiency drops to 8-10 kmpl in peak Bengaluru congestion",
-        "Replacement run-flat tyres are costly"
-      ],
-      "maintenance_yr": "\u20b930,000 - \u20b948,000",
-      "retention_pct": 0.67,
-      "est_buyback_2yr": 723600,
-      "total_loss_2yr": 356400.0,
-      "monthly_loss": 14850
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (87k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "2012 vintage \u00b7 older generation approaching 15-year fitness",
-        "pts": "-6 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Bangalore On-Road Price Savings",
-        "detail": "Steep 84% discount vs \u20b966.30L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 54/100 primarily driven by bangalore on-road price savings, warranty & inspection.",
     "ownership_review": {
       "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
       "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
