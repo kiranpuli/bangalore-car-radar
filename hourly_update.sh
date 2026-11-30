@@ -1,6 +1,8 @@
 #!/bin/zsh
 set -e
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+export HOME="/Users/kiran"
+export USER="kiran"
 
 REPO_DIR="/Users/kiran/workplace/spinny_monitor"
 cd "$REPO_DIR"
