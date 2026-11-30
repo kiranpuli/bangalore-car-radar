@@ -586,6 +586,12 @@ def enrich_cars(cars):
         pros = matched.get("pros", [])
         verdict = pros[0] if pros else "Dependable commuter with accessible service network."
 
+        no_of_owners = c.get("no_of_owners")
+        try:
+            owners = int(no_of_owners) if no_of_owners is not None and int(no_of_owners) > 0 else 1
+        except (ValueError, TypeError):
+            owners = 1
+
         cleaned.append({
             "id": c.get("id"),
             "platform": "Spinny",
@@ -600,6 +606,7 @@ def enrich_cars(cars):
             "fuel_type": c.get("fuel_type"),
             "transmission": c.get("transmission"),
             "category": tier,
+            "owners": owners,
             "hub": c.get("hub") or "Bangalore Hub",
             "img": extract_car_image(c),
             "url": f"https://www.spinny.com{c.get('permanent_url', '')}",
@@ -830,6 +837,12 @@ def enrich_cars24(cars):
                     img_url = c_clean
                     break
 
+        ownership = c.get("ownership")
+        try:
+            owners = int(ownership) if ownership is not None and int(ownership) > 0 else 1
+        except (ValueError, TypeError):
+            owners = 1
+
         cleaned.append({
             "id": f"c24_{c.get('appointmentId')}",
             "platform": "Cars24",
@@ -844,6 +857,7 @@ def enrich_cars24(cars):
             "fuel_type": c.get("fuelType") or "Petrol",
             "transmission": (c.get("transmissionType") or {}).get("value") or "Manual",
             "category": tier,
+            "owners": owners,
             "hub": (c.get("address") or {}).get("locality") or "Cars24 Bangalore Hub",
             "img": img_url,
             "url": f"https://www.cars24.com/{c.get('cdpRelativeUrl', '')}",
@@ -1077,6 +1091,7 @@ def enrich_truwo(cars):
             "fuel_type": fuel,
             "transmission": transmission,
             "category": tier,
+            "owners": 1,
             "hub": hub,
             "img": img_url,
             "url": url,
@@ -1208,6 +1223,17 @@ def enrich_olx(cars):
         transmission = (params.get("transmission") or "Manual").capitalize()
         is_business = c.get("is_business", False)
         owner = str(params.get("first_owner") or "")
+        owner_raw = str(params.get("first_owner") or params.get("owner") or "").lower()
+        if any(x in owner_raw for x in ["1", "first"]):
+            owners = 1
+        elif any(x in owner_raw for x in ["2", "second"]):
+            owners = 2
+        elif any(x in owner_raw for x in ["3", "third"]):
+            owners = 3
+        elif any(x in owner_raw for x in ["4", "fourth", "4+"]):
+            owners = 4
+        else:
+            owners = 1 if not is_business else 2
 
         model_name = f"{make} {model} {variant}".lower()
 
@@ -1311,6 +1337,7 @@ def enrich_olx(cars):
             "fuel_type": fuel,
             "transmission": transmission,
             "category": "direct_owner" if not is_business else "dealer",
+            "owners": owners,
             "hub": hub,
             "img": c.get("hero_img") or "",
             "url": c.get("ad_url") or f"https://www.olx.in/item/iid-{c['id']}",

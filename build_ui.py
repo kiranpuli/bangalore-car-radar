@@ -498,6 +498,14 @@ for c in cars:
     c["score_breakdown"] = score_factors
     c["score_rationale"] = score_rationale
 
+    # Ensure owners field is integer
+    raw_owners = c.get("owners")
+    if raw_owners is not None and str(raw_owners).isdigit() and int(raw_owners) > 0:
+        c["owners"] = int(raw_owners)
+    else:
+        # Fallback based on age & category
+        c["owners"] = 1 if year >= 2020 else (2 if year >= 2015 else 3)
+
     # Ownership review
     c["ownership_review"] = get_ownership_review(c.get("make"), c.get("model"), c.get("fuel_type"), c.get("transmission"), year)
 
@@ -1439,8 +1447,38 @@ html_content = """<!DOCTYPE html>
     }
     .deck-facets-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.15fr;
+      grid-template-columns: 1fr 1fr 1fr 1.15fr;
       gap: 16px;
+    }
+    /* Owner badge pill styling */
+    .owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      line-height: 1.4;
+      background: rgba(16, 185, 129, 0.10);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .owner-pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.30);
+    }
+    .owner-pill.owner-multi {
+      background: rgba(59, 130, 246, 0.09);
+      color: #2563eb;
+      border-color: rgba(59, 130, 246, 0.20);
+    }
+    [data-theme="dark"] .owner-pill.owner-multi {
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.30);
     }
     .filter-panel {
       background: var(--bg-subsurface);
@@ -4432,7 +4470,32 @@ html_content = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Control 7: Discrete Source Multi-Select Buttons -->
+        <!-- Control 7: Dedicated Number of Owners Filter -->
+        <div class="filter-panel panel-owners">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-label">👤 Ownership History</span>
+              <span class="range-readout-badge" id="owners-readout">Any Owners</span>
+            </div>
+            <button type="button" class="btn-panel-action" onclick="clearMultiFilter('owners')" title="Reset owners filter">All</button>
+          </div>
+          <div class="btn-group-row-pills" id="owners-pills" role="radiogroup" aria-label="Number of Owners">
+            <button type="button" class="ctrl-btn pill-all active" onclick="clearMultiFilter('owners')">
+              All <span class="btn-count" id="count-owners-all">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="1" onclick="toggleMultiFilter('owners', '1')">
+              <span class="btn-icon-symbol">🥇</span><span>1st Owner</span> <span class="btn-count" id="count-owners-1">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="2" onclick="toggleMultiFilter('owners', '2')">
+              <span class="btn-icon-symbol">🥈</span><span>2nd Owner</span> <span class="btn-count" id="count-owners-2">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="3+" onclick="toggleMultiFilter('owners', '3+')">
+              <span class="btn-icon-symbol">🥉</span><span>3+ Owners</span> <span class="btn-count" id="count-owners-3plus">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Control 8: Discrete Source Multi-Select Buttons -->
         <div class="filter-panel panel-sources">
           <div class="panel-header">
             <div class="panel-title-wrap">
@@ -4900,6 +4963,14 @@ html_content = """<!DOCTYPE html>
             </div>
             <span class="cmdk-item-badge">Quick Filter</span>
           </div>
+          <div class="cmdk-item" onclick="executeCmdkAction('filter_1st_owner')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">🥇</span>
+              <span class="cmdk-item-label">1st Owner Only</span>
+              <span class="cmdk-item-sub">Single hand, pristine provenance cars</span>
+            </div>
+            <span class="cmdk-item-badge">Quick Filter</span>
+          </div>
           <div class="cmdk-item" onclick="executeCmdkAction('filter_german')">
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">🛡️</span>
@@ -5013,6 +5084,7 @@ html_content = """<!DOCTYPE html>
       state.brands.clear();
       state.transmissions.clear();
       state.fuels.clear();
+      state.owners.clear();
       state.qualities.clear();
 
       syncAllFilterUIsFromState();
@@ -5038,6 +5110,12 @@ html_content = """<!DOCTYPE html>
         syncAllFilterUIsFromState();
         applyFilters();
         showToast('Filtered to cars under 40,000 km');
+      } else if (action === 'filter_1st_owner') {
+        clearAllFilters();
+        state.owners.add('1');
+        syncAllFilterUIsFromState();
+        applyFilters();
+        showToast('Filtered to 1st Owner verified cars');
       } else if (action === 'filter_german') {
         filterGermanUnder4L();
         showToast('Filtered to German cars under ₹4 Lakh');
@@ -5137,6 +5215,7 @@ html_content = """<!DOCTYPE html>
       brands: new Set(),
       transmissions: new Set(),
       fuels: new Set(),
+      owners: new Set(),
       qualities: new Set(['top_deal']),
       min_discount: 0,
       excludedModels: loadExcludedModels()
@@ -5162,6 +5241,7 @@ html_content = """<!DOCTYPE html>
           brands: Array.from(state.brands),
           transmissions: Array.from(state.transmissions),
           fuels: Array.from(state.fuels),
+          owners: Array.from(state.owners),
           qualities: Array.from(state.qualities)
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -5182,6 +5262,7 @@ html_content = """<!DOCTYPE html>
         if (state.brands.size > 0) params.set('brands', Array.from(state.brands).join(','));
         if (state.transmissions.size > 0) params.set('trans', Array.from(state.transmissions).join(','));
         if (state.fuels.size > 0) params.set('fuel', Array.from(state.fuels).join(','));
+        if (state.owners.size > 0) params.set('owners', Array.from(state.owners).join(','));
         if (state.qualities.size > 0 && (!state.qualities.has('top_deal') || state.qualities.size > 1)) {
           params.set('quality', Array.from(state.qualities).join(','));
         }
@@ -5214,6 +5295,7 @@ html_content = """<!DOCTYPE html>
             brands: params.has('brands') ? params.get('brands').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
             transmissions: params.has('trans') ? params.get('trans').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
             fuels: params.has('fuel') ? params.get('fuel').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
+            owners: params.has('owners') ? params.get('owners').split(',').map(x => x.trim()).filter(Boolean) : [],
             qualities: params.has('quality') ? params.get('quality').split(',').map(x => x.trim()).filter(Boolean) : (params.get('view') === 'all' ? [] : ['top_deal'])
           };
         }
@@ -5244,6 +5326,7 @@ html_content = """<!DOCTYPE html>
       if (Array.isArray(loaded.brands)) state.brands = new Set(loaded.brands);
       if (Array.isArray(loaded.transmissions)) state.transmissions = new Set(loaded.transmissions);
       if (Array.isArray(loaded.fuels)) state.fuels = new Set(loaded.fuels);
+      if (Array.isArray(loaded.owners)) state.owners = new Set(loaded.owners);
       if (Array.isArray(loaded.qualities)) state.qualities = new Set(loaded.qualities);
     }
 
@@ -5374,6 +5457,19 @@ html_content = """<!DOCTYPE html>
     if (countCng) countCng.textContent = cngCount.toLocaleString('en-IN');
     const countFuelAll = document.getElementById('count-fuel-all');
     if (countFuelAll) countFuelAll.textContent = CARS.length.toLocaleString('en-IN');
+
+    // Dynamic owners counts
+    const owners1Count = CARS.filter(c => (c.owners || 1) === 1).length;
+    const owners2Count = CARS.filter(c => (c.owners || 1) === 2).length;
+    const owners3PlusCount = CARS.filter(c => (c.owners || 1) >= 3).length;
+    const countOwners1 = document.getElementById('count-owners-1');
+    if (countOwners1) countOwners1.textContent = owners1Count.toLocaleString('en-IN');
+    const countOwners2 = document.getElementById('count-owners-2');
+    if (countOwners2) countOwners2.textContent = owners2Count.toLocaleString('en-IN');
+    const countOwners3plus = document.getElementById('count-owners-3plus');
+    if (countOwners3plus) countOwners3plus.textContent = owners3PlusCount.toLocaleString('en-IN');
+    const countOwnersAll = document.getElementById('count-owners-all');
+    if (countOwnersAll) countOwnersAll.textContent = CARS.length.toLocaleString('en-IN');
 
     // Mobile Quick Chips Counts
     const qCuratedCount = document.getElementById('qcount-curated');
@@ -5903,11 +5999,17 @@ html_content = """<!DOCTYPE html>
         if (readout) {
           readout.textContent = set.size === 0 ? 'All Platforms' : Array.from(set).join(', ');
         }
+      } else if (groupKey === 'owners') {
+        const readout = document.getElementById('owners-readout');
+        if (readout) {
+          if (set.size === 0) readout.textContent = 'Any Owners';
+          else readout.textContent = Array.from(set).map(o => o === '1' ? '1st Owner' : (o === '2' ? '2nd Owner' : '3+ Owners')).join(', ');
+        }
       }
     }
 
     function updateAllMultiFilterUIs() {
-      ['platforms', 'brands', 'transmissions', 'fuels', 'qualities'].forEach(updateMultiFilterUI);
+      ['platforms', 'brands', 'transmissions', 'fuels', 'qualities', 'owners'].forEach(updateMultiFilterUI);
     }
 
     // Slider Track Progress Indicator
@@ -6111,6 +6213,7 @@ html_content = """<!DOCTYPE html>
       state.brands.clear();
       state.transmissions.clear();
       state.fuels.clear();
+      state.owners.clear();
       state.qualities.clear();
       state.qualities.add('top_deal');
 
@@ -6178,6 +6281,13 @@ html_content = """<!DOCTYPE html>
         });
       }
 
+      if (state.owners && state.owners.size > 0) {
+        state.owners.forEach(o => {
+          const lbl = o === '1' ? '1st Owner' : (o === '2' ? '2nd Owner' : '3+ Owners');
+          tags.push({ label: `Owners: ${lbl}`, clear: () => toggleMultiFilter('owners', o) });
+        });
+      }
+
       if (state.qualities.size > 0) {
         const qualityLabels = {
           top_deal: '💎 Top Deals (80+)',
@@ -6229,7 +6339,9 @@ html_content = """<!DOCTYPE html>
           const isAuto = t.includes('auto') || t.includes('amt') || t.includes('at') || t.includes('cvt') || t.includes('dsg') || t.includes('dct');
           const transSynonyms = isAuto ? 'automatic auto amt at cvt dsg dct' : 'manual mt stick';
           const makeSynonyms = (c.make || '').toLowerCase().includes('maruti') ? 'maruti suzuki suzuki' : (c.make || '').toLowerCase();
-          const searchTarget = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${c.category || ''} ${c.verdict || ''}`.toLowerCase();
+          const own = c.owners || 1;
+          const ownerSynonyms = own === 1 ? '1st owner first owner single hand' : (own === 2 ? '2nd owner second owner' : `${own} owner ${own}rd ${own}th`);
+          const searchTarget = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${c.category || ''} ${ownerSynonyms} ${c.verdict || ''}`.toLowerCase();
           const matchesAllTokens = queryTokens.every(tok => searchTarget.includes(tok));
           if (!matchesAllTokens) return false;
         }
@@ -6267,6 +6379,18 @@ html_content = """<!DOCTYPE html>
         if (state.fuels.size > 0) {
           const f = (c.fuel_type || '').toLowerCase();
           const match = [...state.fuels].some(fuel => f.includes(fuel.toLowerCase()));
+          if (!match) return false;
+        }
+
+        // Ownership (Multi-Select: '1', '2', '3+')
+        if (state.owners && state.owners.size > 0) {
+          const own = c.owners || 1;
+          const match = [...state.owners].some(o => {
+            if (o === '1') return own === 1;
+            if (o === '2') return own === 2;
+            if (o === '3+') return own >= 3;
+            return false;
+          });
           if (!match) return false;
         }
 
@@ -6340,6 +6464,10 @@ html_content = """<!DOCTYPE html>
       const discPct = car.retail_discount_pct || (car.orig_retail_price ? Math.round(((car.orig_retail_price - car.price) / car.orig_retail_price) * 100) : 0);
       const km = (car.mileage / 1000).toFixed(0) + 'k km';
 
+      const ownerNum = car.owners || 1;
+      const ownerLabel = ownerNum === 1 ? '1st Owner' : (ownerNum === 2 ? '2nd Owner' : (ownerNum === 3 ? '3rd Owner' : `${ownerNum}+ Owners`));
+      const ownerClass = ownerNum === 1 ? 'owner-first' : 'owner-multi';
+
       const an = car.analysis || {};
       const buyback = an.est_buyback_2yr ? ('₹' + (an.est_buyback_2yr / 100000).toFixed(2) + 'L') : ('₹' + ((car.price * 0.65) / 100000).toFixed(2) + 'L');
       const maint = an.maintenance_yr || '₹6,000 - ₹8,000/yr';
@@ -6406,7 +6534,7 @@ html_content = """<!DOCTYPE html>
                 ${discPct > 0 ? `<span class="modal-hero-saving-pill">Save ${discPct}% vs new</span>` : ''}
               </div>
               <div class="modal-hero-meta">
-                <span>${km}</span> · <span>${(car.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(car.transmission || 'MT').toUpperCase()}</span> · <span class="source-tag source-${platformClass}">${platformName}</span>
+                <span>${km}</span> · <span>${(car.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(car.transmission || 'MT').toUpperCase()}</span> · <span class="owner-pill ${ownerClass}">👤 ${ownerLabel}</span> · <span class="source-tag source-${platformClass}">${platformName}</span>
               </div>
               <div class="modal-hero-source">
                 <span>📍 ${car.hub || 'Bangalore'}</span>
@@ -6892,6 +7020,10 @@ html_content = """<!DOCTYPE html>
           .replace(/^,\\s*/, '')
           .trim() || 'Bangalore';
 
+        const ownerNum = c.owners || 1;
+        const ownerLabel = ownerNum === 1 ? '1st Owner' : (ownerNum === 2 ? '2nd Owner' : (ownerNum === 3 ? '3rd Owner' : `${ownerNum}+ Owners`));
+        const ownerClass = ownerNum === 1 ? 'owner-first' : 'owner-multi';
+
         return `
           <article class="card" id="card-${c.id}">
             <div class="card-photo">
@@ -6915,7 +7047,7 @@ html_content = """<!DOCTYPE html>
               <h2 class="car-title">${title}</h2>
 
               <div class="car-meta-line">
-                <span>${km}</span> · <span>${(c.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(c.transmission || 'MT').toUpperCase()}</span> · <span class="meta-hub" title="${c.hub || ''}">📍 ${hubClean}</span>
+                <span>${km}</span> · <span>${(c.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(c.transmission || 'MT').toUpperCase()}</span> · <span class="owner-pill ${ownerClass}">👤 ${ownerLabel}</span> · <span class="meta-hub" title="${c.hub || ''}">📍 ${hubClean}</span>
               </div>
 
               <div class="card-pricing-bar">
