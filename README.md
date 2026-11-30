@@ -9,7 +9,7 @@
 [![Alerts](https://img.shields.io/badge/Alerts-Instant%20Phone%20Push-F59E0B?style=for-the-badge&logo=google-cloud&logoColor=white)](https://ntfy.sh/kiran-car-radar)
 [![Theme](https://img.shields.io/badge/UI-Light%20%26%20Dark%20Modes-8B5CF6?style=for-the-badge)](https://kiranpuli.github.io/bangalore-car-radar/)
 
-*The free, fast, and friendly car finder that checks 1,700+ verified used cars across Spinny, Cars24, Truwo, and OLX every hour — with honest price scores, full cost breakdowns, and instant deal alerts.*
+*The free, fast, and friendly car finder that checks 4,000+ verified used cars across Spinny, Cars24, Truwo, and OLX every hour — with honest price scores, full cost breakdowns, ownership history, and instant deal alerts.*
 
 [**🚀 Open Free Dashboard**](https://kiranpuli.github.io/bangalore-car-radar/) &nbsp;•&nbsp; [**📲 Get Phone Push Alerts**](https://ntfy.sh/kiran-car-radar) &nbsp;•&nbsp; [**🎬 1080p Launch Video**](product-launch.mp4) &nbsp;•&nbsp; [**📖 Buyer Guide & FAQs**](documentation.html)
 
@@ -31,8 +31,9 @@ Bangalore Car Radar solves that in one clean screen:
 
 | Traditional Car Shopping | Bangalore Car Radar |
 | :--- | :--- |
-| ❌ Jumping between Spinny, Cars24, Truwo & OLX tabs every day | ✅ **1,700+ verified Bangalore cars unified into one high-speed dashboard** |
+| ❌ Jumping between Spinny, Cars24, Truwo & OLX tabs every day | ✅ **4,000+ verified Bangalore cars unified into one high-speed dashboard** |
 | ❌ Paying dealer markups of ₹1,00,000 to ₹1,50,000 | ✅ **Honest price ratings spotlighting true bargains under ₹4 Lakh** |
+| ❌ Hidden multi-owner history or unverified registration | ✅ **Transparent ownership pills (1st Owner, 2nd Owner) and multi-select filter** |
 | ❌ Hidden unpaid traffic fines or active bank loans discovered late | ✅ **Direct 1-tap links to official Bangalore Police (BTP) & Parivahan checks** |
 | ❌ Guessing future maintenance bills and resale value | ✅ **Transparent 2-year estimated resale value and yearly service budgets** |
 | ❌ Missing good cars because someone else saw them first | ✅ **Free instant push notifications straight to your phone (Android & iOS)** |
@@ -43,10 +44,10 @@ Bangalore Car Radar solves that in one clean screen:
 
 ### 1. 🔍 Four Major Marketplaces in One Radar
 No more tab juggling. Every hour, our scrapers sync live pre-owned cars across all Bangalore hubs:
-- **Spinny (740+ cars):** Whitefield, Yelahanka, Electronic City, and Mantri Mall hubs.
-- **Cars24 (620+ cars):** Assured inspection centers across the city.
-- **Truwo (210+ cars):** Verified direct inventory across Bengaluru South & East.
-- **OLX (210+ cars):** Hand-picked direct private sellers with zero dealer markup.
+- **Spinny (900+ cars):** Whitefield, Yelahanka, Electronic City, and Mantri Mall hubs.
+- **Cars24 (2,200+ cars):** Assured inspection centers across the city.
+- **Truwo (130+ cars):** Verified direct inventory across Bengaluru South & East.
+- **OLX (700+ cars):** Hand-picked direct private sellers with zero dealer markup.
 
 ### 2. 💰 Hand-Picked Deals Under ₹4 Lakh
 Looking for an affordable first car? Tap **🔥 Top Deals** or **💰 Under ₹4L** to instantly see vetted cars with high savings vs new showroom price, low odometer readings, and healthy mechanical life.

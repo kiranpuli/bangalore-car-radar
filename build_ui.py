@@ -35,6 +35,19 @@ if os.path.exists(alerts_path):
 else:
     alerts_list = []
 
+from datetime import datetime
+mtime = os.path.getmtime(json_path) if os.path.exists(json_path) else None
+if mtime:
+    sync_dt = datetime.fromtimestamp(mtime)
+    sync_time_str = sync_dt.strftime("%d %b, %I:%M %p")
+else:
+    sync_time_str = datetime.now().strftime("%d %b, %I:%M %p")
+
+spinny_total = len([c for c in cars if c.get('platform') == 'Spinny'])
+cars24_total = len([c for c in cars if c.get('platform') == 'Cars24'])
+truwo_total = len([c for c in cars if c.get('platform') == 'Truwo'])
+olx_total = len([c for c in cars if c.get('platform') == 'OLX'])
+
 import re
 
 MODEL_NEW_RETAIL_BASE = {
@@ -1186,6 +1199,19 @@ html_content = """<!DOCTYPE html>
       border: 1px solid var(--accent-emerald-border);
       padding: 4px 10px;
       border-radius: var(--radius-pill);
+    }
+    .hero-sync-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .hero-heading {
       font-size: clamp(28px, 4.2vw, 42px);
@@ -3329,7 +3355,18 @@ html_content = """<!DOCTYPE html>
         text-align: left;
       }
       .hero-badge-row {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+        justify-content: flex-start;
+      }
+      .tagline-badge {
         display: none !important;
+      }
+      .hero-live-pill, .hero-sync-pill {
+        font-size: 11px !important;
+        padding: 3px 8px !important;
       }
       .hero-tagline-wrap {
         display: none !important;
@@ -4144,17 +4181,18 @@ html_content = """<!DOCTYPE html>
     <header class="hero-section">
       <div class="hero-badge-row">
         <span class="tagline-badge">🚗 Bangalore Car Radar</span>
-        <span class="hero-live-pill">● 1,700+ verified cars live</span>
+        <span class="hero-live-pill" id="hero-live-pill">● <span id="hero-live-count">""" + f"{len(cars):,}" + """</span> verified cars live</span>
+        <span class="hero-sync-pill" id="hero-sync-pill">⏱️ Synced <span id="hero-sync-time">""" + sync_time_str + """</span></span>
       </div>
       <h1 class="heading-1 hero-heading">Find your dream car in Bangalore — without the headache ✨</h1>
       <p class="body-3 hero-subhead">
         Honest price ratings, clean service history, and zero sales pressure. Pick a car below or use the quick filters.
       </p>
       <div class="hero-platforms-bar">
-        <span class="hero-plat-badge"><span class="source-dot spinny-dot"></span><strong>Spinny</strong> (740+)</span>
-        <span class="hero-plat-badge"><span class="source-dot cars24-dot"></span><strong>Cars24</strong> (620+)</span>
-        <span class="hero-plat-badge"><span class="source-dot truwo-dot"></span><strong>Truwo</strong> (210+)</span>
-        <span class="hero-plat-badge"><span class="source-dot olx-dot"></span><strong>OLX</strong> (210+)</span>
+        <span class="hero-plat-badge"><span class="source-dot spinny-dot"></span><strong>Spinny</strong><span class="hero-plat-count">(<span id="hero-count-spinny">""" + f"{spinny_total:,}" + """</span>)</span></span>
+        <span class="hero-plat-badge"><span class="source-dot cars24-dot"></span><strong>Cars24</strong><span class="hero-plat-count">(<span id="hero-count-cars24">""" + f"{cars24_total:,}" + """</span>)</span></span>
+        <span class="hero-plat-badge"><span class="source-dot truwo-dot"></span><strong>Truwo</strong><span class="hero-plat-count">(<span id="hero-count-truwo">""" + f"{truwo_total:,}" + """</span>)</span></span>
+        <span class="hero-plat-badge"><span class="source-dot olx-dot"></span><strong>OLX</strong><span class="hero-plat-count">(<span id="hero-count-olx">""" + f"{olx_total:,}" + """</span>)</span></span>
       </div>
     </header>
 
@@ -4585,7 +4623,7 @@ html_content = """<!DOCTYPE html>
             Independent Bangalore pre-owned car aggregator &amp; deal discovery engine. Track honest market values, compare across 4 top platforms, and avoid overpaying.
           </p>
           <div class="footer-live-stats">
-            <span class="footer-stat-pill"><span class="pulse-dot"></span>1,700+ Verified Cars</span>
+            <span class="footer-stat-pill"><span class="pulse-dot"></span><span id="footer-count">""" + f"{len(cars):,}+" + """</span> Verified Cars</span>
             <span class="footer-stat-pill">⚡ Hourly Scan Sync</span>
           </div>
         </div>
@@ -5421,6 +5459,20 @@ html_content = """<!DOCTYPE html>
     if (countTruwo) countTruwo.textContent = truwoCount.toLocaleString('en-IN');
     const countOlx = document.getElementById('count-olx');
     if (countOlx) countOlx.textContent = olxCount.toLocaleString('en-IN');
+
+    // Hero live pill & platform counts
+    const heroLiveCount = document.getElementById('hero-live-count');
+    if (heroLiveCount) heroLiveCount.textContent = CARS.length.toLocaleString('en-IN');
+    const heroCountSpinny = document.getElementById('hero-count-spinny');
+    if (heroCountSpinny) heroCountSpinny.textContent = spinnyCount.toLocaleString('en-IN');
+    const heroCountCars24 = document.getElementById('hero-count-cars24');
+    if (heroCountCars24) heroCountCars24.textContent = cars24Count.toLocaleString('en-IN');
+    const heroCountTruwo = document.getElementById('hero-count-truwo');
+    if (heroCountTruwo) heroCountTruwo.textContent = truwoCount.toLocaleString('en-IN');
+    const heroCountOlx = document.getElementById('hero-count-olx');
+    if (heroCountOlx) heroCountOlx.textContent = olxCount.toLocaleString('en-IN');
+    const footerCount = document.getElementById('footer-count');
+    if (footerCount) footerCount.textContent = `${CARS.length.toLocaleString('en-IN')}+`;
 
 
     // Dynamic brand counts

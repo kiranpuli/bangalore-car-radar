@@ -25,7 +25,7 @@ Bangalore Car Radar aggregates and evaluates pre-owned vehicle inventory across 
 
 | Metric | Live Count / Frequency | Description |
 | :--- | :--- | :--- |
-| **Tracked Bangalore Cars** | **1,700+** | Live verified inventory across all Bengaluru hubs |
+| **Tracked Bangalore Cars** | **4,000+** | Live verified inventory across all Bengaluru hubs |
 | **Integrated Marketplaces** | **4** | Spinny, Cars24, Truwo, and OLX Bangalore |
 | **Sync & Scrape Cadence** | **Hourly (24/7)** | Autonomous background scraping & deal detection |
 | **Safe Buying Integration** | **3 Portals** | BTP Police Fines, MoRTH e-Challan, Parivahan VAHAN |
@@ -38,10 +38,10 @@ The monitoring pipeline pulls verified inventory with direct vehicle listing URL
 
 | Platform | Type | Inspection Guarantee | Hubs Covered |
 | :--- | :--- | :--- | :--- |
-| **Spinny (740+ cars)** | Direct Hub Feeds & APIs | 200-Point Spinny Assured & Max | Whitefield, Yelahanka, Electronic City, Mantri Mall |
-| **Cars24 (620+ cars)** | Search API Endpoints | 140-Point Cars24 Assured Warranty | All Bangalore Mega Hubs & Centers |
-| **Truwo (210+ cars)** | Curated Hub Inventory | Verified Direct Hub Inspection | Bengaluru South & East Hubs |
-| **OLX (210+ cars)** | Direct Private Sellers | Verified Direct Seller Listings | Bengaluru Metropolitan Area |
+| **Spinny (900+ cars)** | Direct Hub Feeds & APIs | 200-Point Spinny Assured & Max | Whitefield, Yelahanka, Electronic City, Mantri Mall |
+| **Cars24 (2,200+ cars)** | Search API Endpoints | 140-Point Cars24 Assured Warranty | All Bangalore Mega Hubs & Centers |
+| **Truwo (130+ cars)** | Curated Hub Inventory | Verified Direct Hub Inspection | Bengaluru South & East Hubs |
+| **OLX (700+ cars)** | Direct Private Sellers | Verified Direct Seller Listings | Bengaluru Metropolitan Area |
 
 ---
 
