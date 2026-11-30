@@ -588,7 +588,7 @@ for c in cars:
     final_score, deal_grade, score_factors, score_rationale = calculate_score_and_breakdown(c, orig_p, discount_pct)
     c["deal_score"] = final_score
     c["deal_grade"] = deal_grade
-    c["is_top_deal"] = final_score >= 68
+    c["is_top_deal"] = final_score >= 80
     c["score_breakdown"] = score_factors
     c["score_rationale"] = score_rationale
 
@@ -1547,14 +1547,14 @@ html_content = """<!DOCTYPE html>
     /* Simplified Clean Filter Grids */
     .deck-metrics-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr 1fr 1fr;
       gap: 16px;
       border-top: none;
       padding-top: 0;
     }
     .deck-facets-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1.15fr;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
     /* Owner badge pill styling */
@@ -1728,6 +1728,12 @@ html_content = """<!DOCTYPE html>
       justify-content: center;
       text-align: center;
       box-sizing: border-box;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-group-row-pills .ctrl-btn > * {
+      pointer-events: none;
     }
 
     /* Visual Continuous Range Slider */
@@ -4538,10 +4544,51 @@ html_content = """<!DOCTYPE html>
             <button type="button" class="ctrl-btn pill-item" data-val="100000" onclick="setMaxKm(100000, this)">≤ 100k</button>
           </div>
         </div>
+
+        <!-- Metric 4: On-Road Savings % -->
+        <div class="filter-panel panel-discount">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-label">🏷️ On-Road Savings</span>
+              <span class="range-readout-badge" id="discount-readout">Any Savings</span>
+            </div>
+            <button type="button" class="btn-panel-action" onclick="clearDiscount()" title="Clear discount filter">Any</button>
+          </div>
+          <div class="btn-group-row-pills" id="discount-pills">
+            <button type="button" class="ctrl-btn pill-all active" data-val="0" onclick="setDiscount(0, this)">All</button>
+            <button type="button" class="ctrl-btn pill-item" data-val="20" onclick="setDiscount(20, this)">20%+</button>
+            <button type="button" class="ctrl-btn pill-item" data-val="35" onclick="setDiscount(35, this)">35%+</button>
+            <button type="button" class="ctrl-btn pill-item" data-val="50" onclick="setDiscount(50, this)">50%+</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Symmetrical 3-Card Facets Grid (Transmission, Fuel, Sources) -->
+      <!-- Symmetrical Facets Grid (Quality, Transmission, Fuel, Owners, Sources) -->
       <div class="deck-facets-grid">
+        <!-- Control: Dedicated Deal Quality Filter -->
+        <div class="filter-panel panel-quality">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-label">⭐ Deal Quality</span>
+              <span class="range-readout-badge" id="qualities-readout">Any Quality</span>
+            </div>
+            <button type="button" class="btn-panel-action" onclick="clearMultiFilter('qualities')" title="Reset quality filter">All</button>
+          </div>
+          <div class="btn-group-row-pills" id="qualities-pills" role="radiogroup" aria-label="Deal Quality">
+            <button type="button" class="ctrl-btn pill-all active" onclick="clearMultiFilter('qualities')">
+              All <span class="btn-count" id="count-quality-all">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="top_deal" onclick="toggleMultiFilter('qualities', 'top_deal')">
+              <span class="btn-icon-symbol">🔥</span><span>Top Deals</span> <span class="btn-count" id="count-quality-top">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="assured" onclick="toggleMultiFilter('qualities', 'assured')">
+              <span class="btn-icon-symbol">🛡️</span><span>Assured</span> <span class="btn-count" id="count-quality-assured">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="high_discount" onclick="toggleMultiFilter('qualities', 'high_discount')">
+              <span class="btn-icon-symbol">💰</span><span>50%+ Off</span> <span class="btn-count" id="count-quality-discount">0</span>
+            </button>
+          </div>
+        </div>
         <!-- Control 5: Dedicated Transmission Filter (elayadesign/ai-design-skills) -->
         <div class="filter-panel panel-transmission">
           <div class="panel-header">
@@ -5058,6 +5105,14 @@ html_content = """<!DOCTYPE html>
       if (!query) {
         container.innerHTML = `
           <div class="cmdk-group-title">Popular Quick Choices</div>
+          <div class="cmdk-item" onclick="executeCmdkAction('filter_top_deals')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">🔥</span>
+              <span class="cmdk-item-label">Top Deals Only</span>
+              <span class="cmdk-item-sub">Score 80+ · low depreciation &amp; verified health</span>
+            </div>
+            <span class="cmdk-item-badge">Quick Filter</span>
+          </div>
           <div class="cmdk-item" onclick="executeCmdkAction('filter_under4l')">
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">💰</span>
@@ -5144,7 +5199,10 @@ html_content = """<!DOCTYPE html>
         const isAuto = t.includes('auto') || t.includes('amt') || t.includes('at') || t.includes('cvt') || t.includes('dsg') || t.includes('dct');
         const transSynonyms = isAuto ? 'automatic auto amt at cvt dsg dct' : 'manual mt stick';
         const makeSynonyms = (c.make || '').toLowerCase().includes('maruti') ? 'maruti suzuki suzuki' : (c.make || '').toLowerCase();
-        const text = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''}`.toLowerCase();
+        const dealGrade = (c.deal_grade || '').toLowerCase();
+        const isTopDeal = (c.deal_score || 0) >= 80 || dealGrade.includes('top');
+        const dealSynonyms = isTopDeal ? 'top deal top deals top-deal best value top pick' : '';
+        const text = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${dealGrade} ${dealSynonyms}`.toLowerCase();
         return queryTokens.every(tok => text.includes(tok));
       }).slice(0, 8);
 
@@ -5211,7 +5269,13 @@ html_content = """<!DOCTYPE html>
 
     function executeCmdkAction(action) {
       closeCmdk();
-      if (action === 'filter_under4l') {
+      if (action === 'filter_top_deals') {
+        clearAllFilters();
+        state.qualities.add('top_deal');
+        syncAllFilterUIsFromState();
+        applyFilters();
+        showToast('Filtered to Top Deals (Score 80+)');
+      } else if (action === 'filter_under4l') {
         clearAllFilters();
         state.max_price = 400000;
         syncAllFilterUIsFromState();
@@ -5604,6 +5668,20 @@ html_content = """<!DOCTYPE html>
     const countOwnersAll = document.getElementById('count-owners-all');
     if (countOwnersAll) countOwnersAll.textContent = CARS.length.toLocaleString('en-IN');
 
+    // Dynamic deal qualities counts
+    const qualityAllCount = CARS.length;
+    const qualityTopCount = CARS.filter(c => (c.deal_score || 0) >= 80).length;
+    const qualityAssuredCount = CARS.filter(c => c.category === 'assured').length;
+    const qualityDiscountCount = CARS.filter(c => (c.retail_discount_pct || 0) >= 50).length;
+    const countQualityAll = document.getElementById('count-quality-all');
+    if (countQualityAll) countQualityAll.textContent = qualityAllCount.toLocaleString('en-IN');
+    const countQualityTop = document.getElementById('count-quality-top');
+    if (countQualityTop) countQualityTop.textContent = qualityTopCount.toLocaleString('en-IN');
+    const countQualityAssured = document.getElementById('count-quality-assured');
+    if (countQualityAssured) countQualityAssured.textContent = qualityAssuredCount.toLocaleString('en-IN');
+    const countQualityDiscount = document.getElementById('count-quality-discount');
+    if (countQualityDiscount) countQualityDiscount.textContent = qualityDiscountCount.toLocaleString('en-IN');
+
     // Mobile Quick Chips Counts
     const qCuratedCount = document.getElementById('qcount-curated');
     if (qCuratedCount) qCuratedCount.textContent = curatedCount.toLocaleString('en-IN');
@@ -5707,9 +5785,14 @@ html_content = """<!DOCTYPE html>
       } else if (type === 'fuel') {
         toggleMultiFilter('fuels', val);
       } else if (type === 'budget4l') {
-        if (state.max_price === 400000 && state.viewMode !== 'curated') {
+        if (state.max_price === 400000) {
           state.max_price = 0;
           syncPriceUI(state.min_price, 0);
+          if (state.viewMode === 'curated') {
+            state.viewMode = 'custom';
+            const btnCurated = document.getElementById('btn-mode-curated');
+            if (btnCurated) btnCurated.classList.remove('active', 'curated');
+          }
         } else {
           state.max_price = 400000;
           syncPriceUI(state.min_price, 400000);
@@ -5739,16 +5822,18 @@ html_content = """<!DOCTYPE html>
     }
 
     function updateQuickChips() {
+      const isCuratedActive = state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.qualities.has('top_deal');
+
       // Mobile Quick Chips (Simplified)
       const qCurated = document.getElementById('qchip-curated');
       const qAuto = document.getElementById('qchip-auto');
       const qUnder4L = document.getElementById('qchip-under4l');
       const qAll = document.getElementById('qchip-all');
 
-      if (qCurated) qCurated.classList.toggle('active', state.viewMode === 'curated');
+      if (qCurated) qCurated.classList.toggle('active', isCuratedActive);
       if (qAuto) qAuto.classList.toggle('active', state.transmissions.has('automatic'));
-      if (qUnder4L) qUnder4L.classList.toggle('active', state.max_price === 400000 && state.viewMode !== 'curated');
-      if (qAll) qAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.max_price === 0 && state.max_km === 0);
+      if (qUnder4L) qUnder4L.classList.toggle('active', state.max_price === 400000 && !isCuratedActive);
+      if (qAll) qAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
 
       // Desktop Scope & Quick Buttons (Simplified)
       const btnCurated = document.getElementById('btn-mode-curated');
@@ -5756,10 +5841,10 @@ html_content = """<!DOCTYPE html>
       const btn4L = document.getElementById('btn-quick-4l');
       const btnAll = document.getElementById('btn-mode-all');
 
-      if (btnCurated) btnCurated.classList.toggle('active', state.viewMode === 'curated');
+      if (btnCurated) btnCurated.classList.toggle('active', isCuratedActive);
       if (btnAuto) btnAuto.classList.toggle('active', state.transmissions.has('automatic'));
-      if (btn4L) btn4L.classList.toggle('active', state.max_price === 400000 && state.viewMode !== 'curated');
-      if (btnAll) btnAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.max_price === 0 && state.max_km === 0);
+      if (btn4L) btn4L.classList.toggle('active', state.max_price === 400000 && !isCuratedActive);
+      if (btnAll) btnAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
     }
 
     /* Light / Dark Dual Theme Engine */
@@ -5864,6 +5949,10 @@ html_content = """<!DOCTYPE html>
 
     // View Mode Switcher (Curated Top Deals vs All Market vs German vs BMW)
     function setViewMode(mode) {
+      if (mode === 'curated' && state.viewMode === 'curated') {
+        setViewMode('all');
+        return;
+      }
       state.viewMode = mode;
       const btnCurated = document.getElementById('btn-mode-curated');
       const btnAll = document.getElementById('btn-mode-all');
@@ -6138,6 +6227,8 @@ html_content = """<!DOCTYPE html>
           if (set.size === 0) readout.textContent = 'Any Owners';
           else readout.textContent = Array.from(set).map(o => o === '1' ? '1st Owner' : (o === '2' ? '2nd Owner' : '3+ Owners')).join(', ');
         }
+      } else if (groupKey === 'qualities') {
+        updateQualitiesReadout();
       }
     }
 
@@ -6323,6 +6414,26 @@ html_content = """<!DOCTYPE html>
       applyFilters();
     }
 
+    function setDiscount(val, btn) {
+      state.min_discount = val;
+      syncDiscountUI(val);
+      applyFilters();
+    }
+
+    function updateQualitiesReadout() {
+      const el = document.getElementById('qualities-readout');
+      if (!el) return;
+      if (state.qualities.size === 0) {
+        el.textContent = 'Any Quality';
+      } else if (state.qualities.size === 1) {
+        if (state.qualities.has('top_deal')) el.textContent = 'Top Deals (80+)';
+        else if (state.qualities.has('assured')) el.textContent = 'Certified Assured';
+        else if (state.qualities.has('high_discount')) el.textContent = '50%+ Off New';
+      } else {
+        el.textContent = `${state.qualities.size} selected`;
+      }
+    }
+
     function clearDiscount() {
       state.min_discount = 0;
       syncDiscountUI(0);
@@ -6474,7 +6585,10 @@ html_content = """<!DOCTYPE html>
           const makeSynonyms = (c.make || '').toLowerCase().includes('maruti') ? 'maruti suzuki suzuki' : (c.make || '').toLowerCase();
           const own = c.owners || 1;
           const ownerSynonyms = own === 1 ? '1st owner first owner single hand' : (own === 2 ? '2nd owner second owner' : `${own} owner ${own}rd ${own}th`);
-          const searchTarget = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${c.category || ''} ${ownerSynonyms} ${c.verdict || ''}`.toLowerCase();
+          const dealGrade = (c.deal_grade || '').toLowerCase();
+          const isTopDeal = (c.deal_score || 0) >= 80 || dealGrade.includes('top');
+          const dealSynonyms = isTopDeal ? 'top deal top deals top-deal best value top pick highest score 80+' : ((c.deal_score || 0) >= 68 ? 'value pick good deal' : '');
+          const searchTarget = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${c.category || ''} ${ownerSynonyms} ${dealGrade} ${dealSynonyms} ${c.verdict || ''}`.toLowerCase();
           const matchesAllTokens = queryTokens.every(tok => searchTarget.includes(tok));
           if (!matchesAllTokens) return false;
         }
@@ -6612,11 +6726,11 @@ html_content = """<!DOCTYPE html>
       let gradeColor = 'var(--text-body)';
       if (car.deal_score >= 80) {
         gradeClass = 'top';
-        gradeLabel = 'Great Price';
+        gradeLabel = 'Top Deal';
         gradeColor = 'var(--accent-amber)';
       } else if (car.deal_score >= 68) {
         gradeClass = 'value';
-        gradeLabel = 'Good Value';
+        gradeLabel = 'Value Pick';
         gradeColor = 'var(--accent-emerald)';
       }
 
@@ -7092,6 +7206,7 @@ html_content = """<!DOCTYPE html>
               <h3>Oops! No cars match "${state.search}"</h3>
               <p>Check the spelling or tap one of these popular choices to explore:</p>
               <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0;">
+                <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_top_deals')">🔥 Top Deals (80+)</button>
                 <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_under4l')">💰 Under ₹4 Lakh</button>
                 <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_auto')">⚡ Automatic Cars</button>
                 <button type="button" class="ctrl-btn" onclick="onSearchInput('Swift')">🚗 Maruti Swift</button>
@@ -7140,10 +7255,10 @@ html_content = """<!DOCTYPE html>
         let gradeLabel = `${c.deal_score} · Fair Price`;
         if (c.deal_score >= 80) {
           gradeClass = 'top';
-          gradeLabel = `${c.deal_score} · Great Price`;
+          gradeLabel = `${c.deal_score} · Top Deal`;
         } else if (c.deal_score >= 68) {
           gradeClass = 'value';
-          gradeLabel = `${c.deal_score} · Good Value`;
+          gradeLabel = `${c.deal_score} · Value Pick`;
         }
 
         const verdictText = (c.verdict || (an.pros && an.pros[0]) || 'Inspected car with clean verified service record.');

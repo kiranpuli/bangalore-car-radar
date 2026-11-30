@@ -685,7 +685,7 @@ def enrich_cars(cars):
             "url": f"https://www.spinny.com{c.get('permanent_url', '')}",
             "deal_score": final_score,
             "deal_grade": deal_grade,
-            "is_top_deal": final_score >= 68,
+            "is_top_deal": final_score >= 80,
             "verdict": verdict,
             "analysis": {
                 "pros": matched["pros"],
@@ -934,7 +934,7 @@ def enrich_cars24(cars):
             "url": f"https://www.cars24.com/{c.get('cdpRelativeUrl', '')}",
             "deal_score": final_score,
             "deal_grade": deal_grade,
-            "is_top_deal": final_score >= 68,
+            "is_top_deal": final_score >= 80,
             "verdict": verdict,
             "analysis": {
                 "pros": matched["pros"],
@@ -1166,7 +1166,7 @@ def enrich_truwo(cars):
             "url": url,
             "deal_score": final_score,
             "deal_grade": deal_grade,
-            "is_top_deal": final_score >= 68,
+            "is_top_deal": final_score >= 80,
             "verdict": verdict,
             "analysis": {
                 "pros": matched["pros"],
@@ -1410,7 +1410,7 @@ def enrich_olx(cars):
             "url": c.get("ad_url") or f"https://www.olx.in/item/iid-{c['id']}",
             "deal_score": final_score,
             "deal_grade": deal_grade,
-            "is_top_deal": final_score >= 68,
+            "is_top_deal": final_score >= 80,
             "verdict": verdict,
             "analysis": {
                 "pros": matched["pros"],

@@ -67,9 +67,10 @@ Never pay a booking deposit without checking the car's legal status:
 
 ### 5. ⚡ ⌘K Command Search & Quick Choices
 Press `⌘K` (or tap `Find`) anytime for lightning-fast search:
-- **Instant Quick Choices:** 1-Click buttons for *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage (< 40,000 km)*, and *German Cars*.
+- **Instant Quick Choices:** 1-Click buttons for *🔥 Top Deals (80+)*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage (< 40,000 km)*, and *German Cars*.
+- **Smart Deal & Value Filters:** Dedicated controls for Top Deals (80+ rating), 50%+ Savings vs New, Certified Assured, and Single-Owner history.
 - **Trusted Brands:** Jump straight to *Maruti Suzuki*, *Hyundai*, *Tata Motors*, or *Honda*.
-- **Multi-Word Instant Search:** Search "Swift Automatic" or "Honda City Petrol" in real time.
+- **Multi-Word Instant Search:** Search "Top Deal Swift", "Automatic Creta", or "1st Owner City" in real time.
 
 ### 6. 📲 1-Tap Mobile Push Notifications
 Top Bangalore deals get booked in under 3 hours. Connect your phone via **ntfy.sh** (free, open source, zero signups) to get pinged the second a matching deal drops:

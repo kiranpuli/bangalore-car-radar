@@ -88,7 +88,10 @@ The dashboard provides a responsive, dual-mode filter architecture designed for 
 - **Light & Dark Theme Toggle:** Theme toggle available on both mobile header and desktop nav.
 
 ### Desktop Viewport (≥ 768px): Symmetrical Filter Deck
-- **⌘K Command Menu:** Keyboard-accessible command palette with instant quick choices (*Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage*, *Brand Shortcuts*).
+- **⌘K Command Menu:** Keyboard-accessible command palette with instant quick choices (*🔥 Top Deals*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage*, *1st Owner*, *Brand Shortcuts*).
+- **Deal Quality & Value Panel:** Dedicated filter panel with real-time inventory counts for `🔥 Top Deals (80+)`, `🛡️ Certified Assured`, and `💰 50%+ Off New`.
+- **On-Road Savings % Panel:** Direct savings tier selector (`20%+`, `35%+`, `50%+` savings vs Bangalore brand new on-road price).
+- **Ownership History Panel:** Direct ownership filter with counts for `🥇 1st Owner`, `🥈 2nd Owner`, and `🥉 3+ Owners`.
 - **Budget Slider & Number Fields:** Exact numerical input boxes for Minimum and Maximum price in Lakhs (₹ L), paired with a continuous scrub slider.
 - **Transmission Panel:** Dedicated gearbox facet panel with live count badges for `All`, `⚡ Automatic`, and `🕹️ Manual`.
 - **Fuel Type Panel:** Discrete counts for `Petrol`, `Diesel`, and `CNG`.
