@@ -358,133 +358,208 @@ def record_alerts(new_good_deals):
         json.dump(combined[:30], f, indent=2)
 
 
-MODEL_NEW_RETAIL_BASE = {
+MODEL_ON_ROAD_BASE = {
     # Maruti Suzuki
-    "alto": 380000, "alto k10": 440000, "a-star": 440000, "astar": 440000, "wagon r": 540000, "celerio": 560000,
-    "ignis": 680000, "swift": 740000, "dzire": 780000, "swift dzire": 760000, "baleno": 820000,
-    "fronx": 980000, "brezza": 1080000, "vitara brezza": 1020000, "grand vitara": 1420000, "jimny": 1380000,
-    "scross": 1080000, "s-cross": 1080000, "s cross": 1080000, "ciaz": 1150000, "ertiga": 1120000, "xl6": 1320000,
-    "ritz": 580000, "eeco": 540000, "invicto": 2850000, "esteem": 480000,
+    "alto 800": 420000, "alto k10": 520000, "alto": 440000, "a-star": 480000, "astar": 480000,
+    "s-presso": 560000, "spresso": 560000, "s presso": 560000, "omni": 350000, "eeco": 620000,
+    "wagon r": 680000, "wagonr": 680000, "new wagon-r": 720000, "celerio": 660000, "celerio x": 700000,
+    "ignis": 760000, "swift": 840000, "swift dzire": 880000, "dzire": 880000, "baleno": 920000, "baleno rs": 1050000,
+    "fronx": 1080000, "brezza": 1220000, "vitara brezza": 1150000, "grand vitara": 1650000, "jimny": 1550000,
+    "scross": 1220000, "s-cross": 1220000, "s cross": 1220000, "ciaz": 1280000, "ertiga": 1250000, "xl6": 1480000,
+    "ritz": 620000, "invicto": 3200000, "esteem": 450000, "zen": 380000, "zen estilo": 460000, "stingray": 550000,
+    
     # Hyundai
-    "eon": 390000, "santro": 520000, "i10": 540000, "grand i10": 720000, "grand i10 nios": 740000, "aura": 820000,
-    "xcent": 760000, "i20": 880000, "elite i20": 890000, "i20 active": 940000, "exter": 840000, "venue": 1080000,
-    "verna": 1380000, "creta": 1540000, "alcazar": 2050000, "tucson": 3100000, "elantra": 1950000, "getz": 450000,
-    # Honda
-    "brio": 590000, "amaze": 840000, "jazz": 900000, "wr-v": 1080000, "city": 1420000, "br-v": 1180000, "mobilio": 940000,
-    "civic": 2250000, "cr-v": 3200000, "elevate": 1420000,
-    # Volkswagen & Skoda
-    "polo": 860000, "ameo": 800000, "vento": 1250000, "virtus": 1480000, "taigun": 1580000, "tiguan": 3600000,
-    "rapid": 1220000, "slavia": 1450000, "kushaq": 1550000, "kodiaq": 3900000, "octavia": 2850000, "superb": 3600000, "fabia": 620000,
+    "eon": 440000, "santro": 590000, "santro xing": 450000, "i10": 620000, "grand i10": 780000,
+    "grand i10 nios": 820000, "aura": 860000, "xcent": 820000, "getz": 480000,
+    "i20": 950000, "elite i20": 950000, "i20 active": 1020000, "i20 n line": 1280000,
+    "exter": 860000, "venue": 1180000, "venue n line": 1480000,
+    "verna": 1480000, "creta": 1680000, "creta n line": 2150000, "alcazar": 2250000,
+    "tucson": 3450000, "elantra": 2150000, "santa fe": 3100000, "kona": 2650000, "ioniq 5": 4900000,
+
     # Tata
-    "nano": 240000, "tiago": 650000, "tigor": 760000, "zest": 780000, "bolt": 690000,
-    "altroz": 880000, "punch": 840000, "curvv": 1550000, "nexon": 1150000, "harrier": 2050000, "safari": 2280000, "hexa": 1650000, "sierra": 1600000,
+    "nano": 280000, "tiago": 720000, "tiago nrg": 760000, "tiago ev": 950000,
+    "tigor": 820000, "tigor ev": 1350000, "zest": 820000, "bolt": 720000, "indica": 480000, "indigo": 550000,
+    "altroz": 880000, "altroz racer": 1150000, "punch": 820000, "punch ev": 1250000,
+    "curvv": 1650000, "curvv ev": 2150000, "nexon": 1250000, "nexon ev": 1680000,
+    "harrier": 2150000, "safari": 2350000, "hexa": 1850000, "aria": 1650000, "sierra": 1750000,
+
+    # Honda
+    "brio": 660000, "amaze": 890000, "jazz": 960000, "wr-v": 1180000, "city": 1520000,
+    "br-v": 1280000, "mobilio": 1050000, "civic": 2450000, "cr-v": 3450000, "elevate": 1520000, "accord": 3800000,
+
+    # Volkswagen & Skoda
+    "polo": 950000, "cross polo": 1020000, "ameo": 860000, "vento": 1420000, "virtus": 1650000,
+    "taigun": 1750000, "tiguan": 3950000, "t-roc": 2650000, "troc": 2650000, "passat": 3400000, "jetta": 1950000, "gti": 3200000,
+    "fabia": 680000, "rapid": 1350000, "slavia": 1620000, "kushaq": 1720000, "kylaq": 1150000,
+    "kodiaq": 4400000, "octavia": 3200000, "superb": 4100000, "yeti": 2100000,
+
     # Ford
-    "figo": 680000, "aspire": 800000, "freestyle": 840000, "fiesta": 880000, "ecosport": 1120000, "endeavour": 3600000,
+    "figo": 750000, "new figo": 780000, "aspire": 860000, "figo aspire": 860000,
+    "freestyle": 890000, "fiesta": 950000, "fiesta classic": 750000, "classic": 750000, "fusion": 720000,
+    "ecosport": 1180000, "endeavour": 4100000, "mustang": 8500000,
+
     # Toyota
-    "etios liva": 690000, "etios": 820000, "glanza": 840000, "yaris": 1180000, "rumion": 1180000,
-    "urban cruiser": 1150000, "hyryder": 1580000, "urban cruiser hyryder": 1580000, "taisor": 1050000,
-    "corolla": 1780000, "corolla altis": 1920000, "camry": 4400000, "innova": 2150000, "innova crysta": 2550000, "innova hycross": 2850000,
-    "fortuner": 4100000, "qualis": 550000,
-    # Renault & Nissan
-    "kwid": 490000, "triber": 780000, "kiger": 840000, "captur": 1250000, "lodgy": 1080000, "duster": 1220000,
-    "magnite": 840000, "micra": 640000, "micra active": 580000, "kicks": 1280000, "terrano": 1220000, "sunny": 920000,
+    "etios liva": 750000, "etios": 850000, "glanza": 920000, "yaris": 1280000, "rumion": 1280000,
+    "urban cruiser": 1220000, "urban cruiser taisor": 1150000, "taisor": 1150000,
+    "urban cruiser hyryder": 1720000, "hyryder": 1720000,
+    "corolla": 1650000, "corolla altis": 2150000, "camry": 4900000, "prius": 4400000,
+    "innova": 1850000, "innova crysta": 2750000, "innova hycross": 3150000, "qualis": 550000,
+    "fortuner": 4600000, "fortuner legender": 5300000, "hilux": 3800000, "land cruiser": 24000000, "vellfire": 14500000,
+
+    # Renault & Nissan & Datsun
+    "kwid": 560000, "triber": 840000, "kiger": 890000, "captur": 1380000, "lodgy": 1180000,
+    "duster": 1320000, "pulse": 680000, "scala": 980000, "fluence": 1650000, "koleos": 2800000,
+    "magnite": 860000, "micra": 720000, "micra active": 620000, "kicks": 1380000, "terrano": 1350000, "sunny": 1020000, "evalia": 1050000,
+    "redi-go": 420000, "redi go": 420000, "redigo": 420000, "datsun go": 520000, "datsun go plus": 580000, "go": 520000, "go plus": 580000,
+
     # Kia
-    "sonet": 1150000, "seltos": 1580000, "carens": 1420000, "syros": 1250000, "carnival": 3400000, "ev6": 6500000,
+    "sonet": 1250000, "seltos": 1720000, "carens": 1550000, "syros": 1350000, "carnival": 3800000, "ev6": 6800000, "ev9": 14000000,
+
     # Mahindra
-    "kuv100": 740000, "xuv300": 1180000, "xuv 300": 1180000, "xuv 3xo": 1180000, "3xo": 1180000, "xuv400": 1850000,
-    "thar": 1520000, "scorpio": 1620000, "scorpio n": 1850000, "scorpio classic": 1550000, "xuv500": 1780000, "xuv700": 2250000,
-    "bolero": 980000, "bolero neo": 1020000, "bolero neo plus": 1150000, "tuv300": 980000, "tuv 300": 980000, "verito": 720000, "xev": 2900000,
-    # Jeep
-    "compass": 2450000, "meridian": 3400000, "wrangler": 6800000,
+    "kuv100": 780000, "kuv 100": 780000, "xuv300": 1250000, "xuv 300": 1250000, "3xo": 1250000, "xuv 3xo": 1250000,
+    "xuv400": 1950000, "thar": 1680000, "thar roxx": 1950000, "scorpio": 1680000, "scorpio classic": 1680000, "scorpio n": 2100000, "scorpio-n": 2100000,
+    "xuv500": 1850000, "xuv700": 2450000, "bolero": 1080000, "bolero neo": 1120000, "bolero neo plus": 1250000,
+    "tuv300": 1050000, "tuv 300": 1050000, "marazzo": 1750000, "nuvosport": 1020000, "xylo": 1050000,
+    "verito": 780000, "verito vibe": 720000, "e2o": 750000, "e2o plus": 820000, "willys": 450000, "major": 450000,
+
     # MG
-    "astor": 1420000, "hector": 1820000, "hector plus": 1950000, "gloster": 3950000, "zs ev": 2350000, "comet": 820000,
-    # BMW
-    "bmw 2 series": 4600000, "2 series": 4600000, "2 series gran coupe": 4600000,
-    "bmw 3 series": 5200000, "3 series": 5200000, "320d": 5200000, "330i": 5600000, "m340i": 7400000,
-    "bmw 5 series": 7200000, "5 series": 7200000, "520d": 7200000, "530d": 7800000,
-    "bmw 6 series": 7800000, "6 series": 7800000, "6 series gt": 7800000,
-    "bmw 7 series": 14500000, "7 series": 14500000,
-    "bmw x1": 4900000, "x1": 4900000, "ix1": 6800000,
-    "bmw x3": 6900000, "x3": 6900000, "ix3": 8200000,
-    "bmw x4": 7800000, "x4": 7800000,
-    "bmw x5": 10200000, "x5": 10200000,
-    "bmw x7": 12800000, "x7": 12800000,
-    "bmw ix": 12200000, "ix": 12200000,
-    "bmw z4": 9200000, "z4": 9200000,
-    # Mercedes-Benz
-    "a-class": 4600000, "a class": 4600000, "c-class": 5800000, "c class": 5800000,
-    "e-class": 7800000, "e class": 7800000, "s-class": 17500000, "s class": 17500000,
-    "gla": 5100000, "glb": 6500000, "glc": 7400000, "gle": 9800000, "gls": 13500000,
-    "eqb": 7600000, "eqs": 16500000,
-    # Audi
-    "a3": 3600000, "a4": 4900000, "a6": 6800000, "a8": 13500000,
-    "q2": 3900000, "q3": 4700000, "q5": 6900000, "q7": 8900000, "q8": 11500000,
-    # Land Rover & Jaguar
-    "defender": 9800000, "discovery": 9200000, "discovery sport": 7200000,
-    "range rover evoque": 7200000, "evoque": 7200000,
-    "range rover velar": 8900000, "velar": 8900000,
-    "range rover sport": 16500000, "range rover": 24000000,
-    "xf": 7500000, "xe": 5200000, "f-pace": 7800000,
-    # Volvo & Porsche & Luxury
-    "xc40": 4800000, "xc60": 7100000, "xc90": 10200000, "s60": 4800000, "s90": 7200000,
-    "cayenne": 14200000, "macan": 9200000, "panamera": 16500000, "gallardo": 28000000,
-    "countryman": 4600000, "cooper": 4200000,
-    # Others
-    "beat": 450000, "sail": 620000, "sail uva": 580000, "avventura": 780000, "linea": 920000,
-    "atto 3": 3400000, "c3": 690000
+    "comet": 850000, "comet ev": 850000, "windsor": 1550000, "windsor ev": 1550000,
+    "astor": 1520000, "hector": 1980000, "hector plus": 2150000, "zs ev": 2450000, "gloster": 4250000,
+
+    # Jeep
+    "compass": 2750000, "meridian": 3750000, "wrangler": 7500000, "grand cherokee": 9200000,
+
+    # Chevrolet & Fiat
+    "beat": 520000, "spark": 420000, "sail": 680000, "sail uva": 620000, "aveo": 650000, "aveo u-va": 550000,
+    "optra": 950000, "optra magnum": 1050000, "cruze": 1650000, "enjoy": 850000, "tavera": 980000, "captiva": 2650000, "trailblazer": 2950000,
+    "punto": 720000, "grand punto": 720000, "punto evo": 760000, "avventura": 880000, "linea": 1080000, "palio": 480000, "premier padmini": 250000,
+
+    # Citroen
+    "c3": 780000, "e c3": 1250000, "ec3": 1250000, "c3 aircross": 1350000, "basalt": 1280000, "c5 aircross": 4200000,
+
+    # Luxury - BMW
+    "2 series": 5400000, "2 series gran coupe": 5400000, "3 series": 6800000, "3 series gt": 6500000,
+    "3 series gran limousine": 7400000, "320d": 6500000, "330i": 6800000, "m340i": 8500000,
+    "5 series": 8800000, "520d": 8500000, "530d": 9500000, "6 series": 9500000, "6 series gt": 9500000,
+    "7 series": 21000000, "i7": 23500000, "x1": 5900000, "ix1": 7400000, "x3": 8200000, "ix3": 9200000,
+    "x4": 8800000, "x5": 12500000, "x6": 13500000, "x7": 16500000, "ix": 14500000, "z4": 10500000, "m2": 11500000,
+
+    # Luxury - Mercedes-Benz
+    "a-class": 5400000, "a class": 5400000, "b-class": 4200000, "b class": 4200000, "cla": 4800000,
+    "c-class": 7200000, "c class": 7200000, "e-class": 9500000, "e class": 9500000,
+    "s-class": 22000000, "s class": 22000000, "maybach": 32000000, "v-class": 12500000, "sl-class": 16500000,
+    "gla": 6000000, "glb": 7400000, "glc": 8800000, "gle": 12500000, "gls": 16500000, "g-class": 28500000,
+    "eqb": 8200000, "eqe": 14500000, "eqs": 18500000,
+
+    # Luxury - Audi
+    "a3": 4200000, "a4": 5800000, "a6": 8200000, "a7": 9800000, "a8": 16500000, "a8l": 17500000,
+    "q2": 4500000, "q3": 5600000, "q5": 8200000, "q7": 11500000, "q8": 14500000, "e-tron": 13500000,
+
+    # Luxury - Jaguar, Land Rover, Volvo, Porsche, others
+    "xe": 6200000, "xf": 8500000, "xj": 13500000, "f-pace": 9200000, "f pace": 9200000, "f type": 14500000,
+    "discovery sport": 8500000, "discovery": 11500000, "freelander": 5200000, "freelander 2": 5200000,
+    "range rover evoque": 8500000, "evoque": 8500000, "range rover velar": 11500000, "velar": 11500000,
+    "range rover sport": 21000000, "range rover": 32000000, "defender": 13500000,
+    "s60": 5500000, "s90": 8500000, "xc40": 5800000, "xc40 recharge": 6500000, "xc60": 8500000, "xc90": 13000000,
+    "macan": 11500000, "cayenne": 18500000, "panamera": 21000000, "911": 24000000, "boxster": 10500000,
+    "countryman": 5200000, "cooper": 4800000,
+    "lexus es": 7200000, "lexus nx": 7800000, "lexus rx": 11500000, "lexus lm": 24500000,
+    "levante": 18500000, "ghibli": 15500000, "portofino": 48000000, "ghost": 45000000, "gurkha": 1850000
 }
 
 BRAND_BASE_FALLBACK = {
-    "lamborghini": 32000000, "ferrari": 45000000, "porsche": 13500000,
-    "land rover": 8500000, "range rover": 12000000, "jaguar": 7500000,
-    "mercedes-benz": 6500000, "mercedes": 6500000,
-    "bmw": 5800000, "audi": 5200000, "volvo": 6200000, "mini": 4200000, "lexus": 7200000,
-    "jeep": 2800000, "byd": 3200000,
-    "toyota": 1450000, "mahindra": 1350000, "mg": 1550000, "mg motor": 1550000,
-    "kia": 1350000, "volkswagen": 1250000, "skoda": 1250000,
-    "hyundai": 1050000, "honda": 1150000, "tata": 1050000,
-    "ford": 1050000, "renault": 850000, "nissan": 850000,
-    "maruti suzuki": 780000, "maruti": 780000, "fiat": 750000, "chevrolet": 650000
+    "rolls-royce": 45000000, "ferrari": 45000000, "lamborghini": 35000000, "bentley": 38000000,
+    "porsche": 14500000, "maserati": 16500000, "lexus": 8500000, "land rover": 11500000, "range rover": 16500000,
+    "jaguar": 8500000, "mercedes-benz": 7500000, "mercedes": 7500000, "bmw": 7200000, "audi": 6800000, "volvo": 7500000,
+    "mini": 4800000, "jeep": 3200000, "byd": 3600000, "isuzu": 2600000, "force motors": 1850000, "force": 1850000,
+    "toyota": 1750000, "mahindra": 1650000, "mg": 1850000, "mg motor": 1850000, "mg motors": 1850000,
+    "kia": 1550000, "volkswagen": 1450000, "skoda": 1450000, "honda": 1350000, "hyundai": 1250000,
+    "tata": 1250000, "ford": 1250000, "renault": 950000, "nissan": 950000, "citroen": 1050000,
+    "maruti suzuki": 880000, "maruti": 880000, "fiat": 850000, "chevrolet": 720000, "datsun": 480000
 }
 
-def _clean_str(s):
-    import re
-    return re.sub(r"[\s\-_]+", "", (s or "").lower())
-
-_SORTED_MODEL_ITEMS = sorted(MODEL_NEW_RETAIL_BASE.items(), key=lambda x: len(x[0]), reverse=True)
+_SORTED_ITEMS = sorted(MODEL_ON_ROAD_BASE.items(), key=lambda x: len(x[0]), reverse=True)
 
 
-def estimate_original_retail(make, model, variant, year, transmission):
-    full_str = f"{make} {model} {variant or ''}".lower()
-    full_clean = _clean_str(full_str)
-    
+def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_type=None, price=0):
+    m_clean = (model or "").lower().strip()
+    make_clean = (make or "").lower().strip()
+    v_clean = (variant or "").lower().strip()
+    full_text = f"{make_clean} {m_clean} {v_clean}".strip()
+
     base = None
-    for k, v in _SORTED_MODEL_ITEMS:
-        if _clean_str(k) in full_clean:
+    # 1. Match specifically against model name first
+    for k, v in _SORTED_ITEMS:
+        pattern = r'(?:\b|_|^)' + re.escape(k) + r'(?:\b|_|$)'
+        if re.search(pattern, m_clean):
             base = v
             break
 
+    # 2. Match against full_text with word boundaries
     if not base:
-        m_clean = (make or "").lower().strip()
+        for k, v in _SORTED_ITEMS:
+            pattern = r'(?:\b|_|^)' + re.escape(k) + r'(?:\b|_|$)'
+            if re.search(pattern, full_text):
+                base = v
+                break
+
+    # 3. Fallback to brand base
+    if not base:
         for bk, bv in BRAND_BASE_FALLBACK.items():
-            if bk in m_clean or m_clean in bk:
+            if bk in make_clean or make_clean in bk:
                 base = bv
                 break
         if not base:
-            base = 820000
+            base = 950000
 
-    year_diff = (year or 2016) - 2016
-    multiplier = 1.0 + (year_diff * 0.035)
+    car_yr = year or 2018
+    diff = car_yr - 2024
+    yr_mult = max(0.68, min(1.08, 1.0 + (diff * 0.025)))
 
-    v_lower = (variant or "").lower()
-    if any(top in v_lower for top in ["zxi", "asta", "alpha", "titanium", "highline", "zx", "vx", "xz", "plus", "o", "tech", "luxury", "gt"]):
-        multiplier += 0.10
+    v_mult = 1.0
+    if any(top in v_clean for top in [
+        "zxi+", "zxi plus", "zx+", "zx plus", "asta (o)", "asta opt", "alpha", "alpha plus",
+        "titanium+", "titanium plus", "highline plus", "gt line", "gt-line", "gtx+", "gtx plus",
+        "xz+", "xz plus", "xza+", "xza plus", "luxury line", "m sport", "top model", "tekna",
+        "ax7", "ax7l", "sharp", "savvy", "legender", "rubicon", "longitude"
+    ]):
+        v_mult = 1.15
+    elif any(mid in v_clean for mid in [
+        "zxi", "vxi", "asta", "sportz", "delta", "zeta", "titanium", "highline", "comfortline",
+        "trendline", "vx", "zx", "xz", "xt", "htx", "gt", "super", "smart", "pure", "adventure"
+    ]):
+        v_mult = 1.06
 
+    if "hybrid" in v_clean or "strong hybrid" in full_text:
+        v_mult += 0.20
+    elif "turbo" in v_clean or "tgdi" in v_clean or "tsi" in v_clean:
+        v_mult += 0.10
+    if "4x4" in v_clean or "4wd" in v_clean or "awd" in v_clean or "4x4" in full_text:
+        v_mult += 0.12
+
+    t_mult = 1.0
     t_lower = (transmission or "").lower()
-    if any(a in t_lower for a in ["auto", "amt", "cvt", "dsg", "at", "dct"]):
-        multiplier += 0.08
+    if any(a in t_lower for a in ["auto", "amt", "cvt", "dsg", "at", "dct", "tc"]) or any(a in v_clean for a in ["amt", "cvt", "dsg", "at", "dct", "automatic"]):
+        t_mult = 1.08
 
-    return round(base * multiplier / 10000) * 10000
+    f_mult = 1.0
+    f_lower = (fuel_type or "").lower()
+    if "diesel" in f_lower or "diesel" in full_text:
+        f_mult = 1.07
+
+    est = base * yr_mult * v_mult * t_mult * f_mult
+    est = round(est / 10000) * 10000
+
+    p = price or 0
+    if est <= p * 1.08:
+        age = max(1, 2026 - car_yr)
+        est = round((p * max(1.18, 1.0 + (age * 0.05))) / 10000) * 10000
+
+    return est
+
+
+# Backwards compatibility alias
+estimate_original_retail = estimate_bangalore_on_road
 
 
 def extract_car_image(c):
@@ -550,10 +625,8 @@ def enrich_cars(cars):
         total_loss_2yr = price - retention_val
         monthly_loss = round(total_loss_2yr / 24)
 
-        # Original retail price calculation
-        orig_retail = estimate_original_retail(c.get("make"), c.get("model"), c.get("variant"), year, c.get("transmission"))
-        if orig_retail <= price:
-            orig_retail = round((price * 1.40) / 10000) * 10000
+        # Original Bangalore on-road benchmark calculation
+        orig_retail = estimate_bangalore_on_road(c.get("make"), c.get("model"), c.get("variant"), year, c.get("transmission"), c.get("fuel_type"), price)
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
 
         # Objective Deal Quality Scoring (0 - 100)
@@ -791,10 +864,8 @@ def enrich_cars24(cars):
         total_loss_2yr = price - retention_val
         monthly_loss = round(total_loss_2yr / 24)
 
-        orig_retail = estimate_original_retail(make, model, variant, year, (c.get("transmissionType") or {}).get("value"))
-        if orig_retail <= price:
-            age = max(1, 2026 - year)
-            orig_retail = round((price * max(1.25, 1.0 + (age * 0.07))) / 10000) * 10000
+        fuel = c.get("fuelType") or "Petrol"
+        orig_retail = estimate_bangalore_on_road(make, model, variant, year, (c.get("transmissionType") or {}).get("value"), fuel, price)
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
 
         score = 45
@@ -1019,9 +1090,24 @@ def enrich_truwo(cars):
         total_loss_2yr = price - retention_val
         monthly_loss = round(total_loss_2yr / 24)
 
-        orig_retail = estimate_original_retail(make, model, variant, year, c.get("transmission"))
-        if orig_retail <= price:
-            orig_retail = round((price * 1.40) / 10000) * 10000
+        # Transmission inference if not provided
+        raw_trans = c.get("transmission")
+        if not raw_trans:
+            is_auto = any(k in model_name for k in [" at", "amt", "cvt", "auto", "ivt", "dct"])
+            transmission = "Automatic" if is_auto else "Manual"
+        else:
+            transmission = raw_trans.capitalize()
+
+        raw_fuel = c.get("fuel_type")
+        if not raw_fuel:
+            if "diesel" in model_name: fuel = "Diesel"
+            elif "cng" in model_name: fuel = "CNG"
+            elif "electric" in model_name or " ev" in model_name: fuel = "Electric"
+            else: fuel = "Petrol"
+        else:
+            fuel = raw_fuel.capitalize()
+
+        orig_retail = estimate_bangalore_on_road(make, model, variant, year, transmission, fuel, price)
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
 
         # Deal score calculation
@@ -1058,23 +1144,6 @@ def enrich_truwo(cars):
         slug = c.get("slug")
         url = c.get("url") or (f"https://www.truwo.ai/i/{slug}" if slug else "https://www.truwo.ai/listings")
         cid = c.get("id") or (url.rstrip("/").split("/")[-1] if url else slug)
-
-        # Transmission inference if not provided
-        raw_trans = c.get("transmission")
-        if not raw_trans:
-            is_auto = any(k in model_name for k in [" at", "amt", "cvt", "auto", "ivt", "dct"])
-            transmission = "Automatic" if is_auto else "Manual"
-        else:
-            transmission = raw_trans.capitalize()
-
-        raw_fuel = c.get("fuel_type")
-        if not raw_fuel:
-            if "diesel" in model_name: fuel = "Diesel"
-            elif "cng" in model_name: fuel = "CNG"
-            elif "electric" in model_name or " ev" in model_name: fuel = "Electric"
-            else: fuel = "Petrol"
-        else:
-            fuel = raw_fuel.capitalize()
 
         cleaned.append({
             "id": f"truwo_{cid}",
@@ -1259,9 +1328,7 @@ def enrich_olx(cars):
         total_loss_2yr = price - retention_val
         monthly_loss = round(total_loss_2yr / 24)
 
-        orig_retail = estimate_original_retail(make, model, variant, year, transmission)
-        if orig_retail <= price:
-            orig_retail = round((price * 1.45) / 10000) * 10000
+        orig_retail = estimate_bangalore_on_road(make, model, variant, year, transmission, fuel, price)
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
 
         score = 44

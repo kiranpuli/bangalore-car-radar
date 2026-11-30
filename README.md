@@ -50,13 +50,13 @@ No more tab juggling. Every hour, our scrapers sync live pre-owned cars across a
 - **OLX (700+ cars):** Hand-picked direct private sellers with zero dealer markup.
 
 ### 2. 💰 Hand-Picked Deals Under ₹4 Lakh
-Looking for an affordable first car? Tap **🔥 Top Deals** or **💰 Under ₹4L** to instantly see vetted cars with high savings vs new showroom price, low odometer readings, and healthy mechanical life.
+Looking for an affordable first car? Tap **🔥 Top Deals** or **💰 Under ₹4L** to instantly see vetted cars with high savings vs new Bangalore on-road price, low odometer readings, and healthy mechanical life.
 
 ### 3. ✨ Transparent Price & Cost Breakdown
 Click any vehicle's **Price Details** to see what you'll actually spend:
 - **Estimated 2-Year Resale Value:** Know what you'll get back if you sell in 24 months.
 - **Yearly Service & Upkeep Budget:** Realistic annual estimates for routine oil changes and maintenance.
-- **Savings vs Brand New:** Real price difference compared to original showroom ex-showroom cost.
+- **Savings vs Brand New On-Road:** Real price difference compared to the actual Bangalore on-road price when new (including Karnataka RTO tax ~14-19%, insurance, and registration).
 - **Monthly Depreciation Rate:** Transparent market price drop expectations.
 
 ### 4. 🛡️ Safe Buying Checklist & Official Government Portals

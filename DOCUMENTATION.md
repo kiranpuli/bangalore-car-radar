@@ -51,7 +51,7 @@ Every vehicle receives an objective 0 to 100 score evaluating depreciation, mech
 
 | Component | Weight | Calculation Basis |
 | :--- | :--- | :--- |
-| **Price Discount vs New** | **Up to 18 Points** | High discount percentage vs original new showroom price. |
+| **Bangalore On-Road Price Savings** | **Up to 18 Points** | High discount percentage vs new Bangalore on-road price (accounting for Karnataka RTO tax ~14-19%, insurance, and registration). |
 | **Odometer & Engine Wear** | **Up to 24 Points** | Low odometer readings (< 40k km) indicate low mechanical wear. |
 | **Vehicle Age & Generation** | **Up to 20 Points** | BS6 Phase 2 era (2020+) and modern safety chassis rewarded. |
 | **Warranty & Certification** | **Up to 14 Points** | Certified multi-point inspection warranty or direct seller pricing. |
@@ -68,7 +68,7 @@ Clicking **Price Details** on any car opens a transparent buyer breakdown:
 
 1. **Estimated 2-Year Resale Value:** Data-driven forecast of vehicle market value after 24 months of Bangalore driving (~70-80% retention for trusted brands).
 2. **Yearly Service & Upkeep Budget:** Realistic annual estimates for routine oil changes, filter replacements, and regular brake/tyre upkeep.
-3. **Showroom Price Savings:** Exact rupee difference and percentage saved compared to buying the same model brand new today.
+3. **Bangalore On-Road Price Savings:** Exact rupee difference and percentage saved compared to buying the same model brand new on-road in Bangalore (accounting for Karnataka RTO Life Time Tax of ~14% to 19%, comprehensive insurance, registration, variant tier, and transmission).
 4. **Monthly Value Loss Rate:** Normal market depreciation rate.
 5. **Safe Buying Checklist & Government Portals:**
    - 🚨 **Bangalore Traffic Police (BTP):** Real-time fine checks for signal jumping and speeding cameras.
