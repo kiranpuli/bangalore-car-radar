@@ -83,14 +83,14 @@ The dashboard provides a responsive, dual-mode filter architecture designed for 
 
 ### Mobile Viewport (< 768px): Vaul-Style Bottom Sheet
 - **Sticky Search & Filter Bar:** Instant multi-word search, sort selector, and `⚙️ Filters [count]` trigger button.
-- **Horizontal Quick-Chip Strip:** 1-Touch facet chips (`🔥 Top Deals`, `⚡ Automatic`, `💰 Under ₹4L`, `All Cars`) with real-time inventory counts.
-- **Smooth Bottom Sheet Drawer:** Tapping `Filters` slides up a native-feeling drawer with pull handle, housing budget sliders, age, mileage, transmission, fuel, and brand chips.
+- **Horizontal Quick-Chip Strip:** 1-Touch facet chips (`🎯 ≤₹4L · 80+`, `⚡ Automatic`, `💰 Under ₹4L`, `🏛️ Local RTO`, `All Cars`) with real-time inventory counts.
+- **Smooth Bottom Sheet Drawer:** Tapping `Filters` slides up a native-feeling drawer with pull handle, housing budget sliders, location zone chips, area search, age, mileage, transmission, fuel, and brand chips.
 - **Light & Dark Theme Toggle:** Theme toggle available on both mobile header and desktop nav.
 
 ### Desktop Viewport (≥ 768px): Symmetrical Filter Deck
-- **⌘K Command Menu:** Keyboard-accessible command palette with instant quick choices (*🏙️ Bangalore Only*, *🕌 Hyderabad Only*, *🏛️ Local State RTO Only*, *🔥 Top Deals*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage*, *1st Owner*, *Brand Shortcuts*).
-- **City Switcher & RTO Compliance Panel:** 1-tap city scope (`All Cities`, `Bangalore`, `Hyderabad`) plus a dedicated `🏛️ RTO & State Check` panel separating `Local RTO` (`KA` / `TS` / `TG` / legacy pre-2014 HYD `AP`), `BH Series`, `Out-of-State` (`-12 pts` tax/NOC risk), and `Check RC` listings.
-- **Deal Quality & Value Panel:** Dedicated filter panel with real-time inventory counts for `🔥 Top Deals (80+)`, `🛡️ Certified Assured`, and `💰 50%+ Off New`.
+- **⌘K Command Menu:** Keyboard-accessible command palette with instant quick filters (*🏙️ Bangalore Only*, *🕌 Hyderabad Only*, *📍 Whitefield / East Bengaluru*, *📍 Madhapur / Gachibowli*, *🏛️ Local State RTO Only*, *🎯 Score 80+ Cars*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage*, *1st Owner*, *Brand Shortcuts*).
+- **City Switcher & RTO Compliance Panel:** 1-tap city scope (`All Cities`, `Bangalore`, `Hyderabad`) with animated sliding pill indicator plus a dedicated `🏛️ RTO & State Check` panel separating `Local RTO` (`KA` / `TS` / `TG` / legacy pre-2014 HYD `AP`), `BH Series`, `Out-of-State` (`-12 pts` tax/NOC risk), and `Check RC` listings.
+- **Location & Hub Area Panel:** City-aware multi-select neighborhood zone chips (*Whitefield / KR Puram*, *E-City / HSR / Bellandur*, *Koramangala / Central*, *Yelahanka / Hebbal*, *Madhapur / Gachibowli*, *Kukatpally / Miyapur*, etc.) paired with a real-time hub/mall/locality search input (`#ctrl-location-search`).
 - **On-Road Savings % Panel:** Direct savings tier selector (`20%+`, `35%+`, `50%+` savings vs Bangalore brand new on-road price).
 - **Ownership History Panel:** Direct ownership filter with counts for `🥇 1st Owner`, `🥈 2nd Owner`, and `🥉 3+ Owners`.
 - **Budget Slider & Number Fields:** Exact numerical input boxes for Minimum and Maximum price in Lakhs (₹ L), paired with a continuous scrub slider.

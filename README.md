@@ -51,7 +51,7 @@ No more tab juggling. Every hour, our scrapers sync live pre-owned cars across a
 - **OLX (700+ cars):** Hand-picked direct private sellers with zero dealer markup.
 
 ### 2. 💰 Hand-Picked Deals Under ₹4 Lakh
-Looking for an affordable first car? Tap **🔥 Top Deals** or **💰 Under ₹4L** to instantly see vetted cars with high savings vs new Bangalore on-road price, low odometer readings, and healthy mechanical life.
+Looking for an affordable first car? Tap **🎯 ≤₹4L · Score 80+** or **💰 Under ₹4L** to instantly see vetted cars with high savings vs new on-road price, low odometer readings, and healthy mechanical life.
 
 ### 3. ✨ Transparent Price & Cost Breakdown
 Click any vehicle's **Price Details** to see what you'll actually spend:
@@ -68,8 +68,8 @@ Never pay a booking deposit without checking the car's legal status:
 
 ### 5. ⚡ ⌘K Command Search & Quick Choices
 Press `⌘K` (or tap `Find`) anytime for lightning-fast search:
-- **Instant Quick Choices:** 1-Click buttons for *🔥 Top Deals (80+)*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage (< 40,000 km)*, and *German Cars*.
-- **Smart Deal & Value Filters:** Dedicated controls for Top Deals (80+ rating), 50%+ Savings vs New, Certified Assured, and Single-Owner history.
+- **Instant Quick Filters:** 1-Click buttons for *Score 80+ Cars*, *Whitefield / East Bengaluru*, *Madhapur / Gachibowli (HYD)*, *Local State RTO Only*, *Under ₹4 Lakh*, *Automatic Cars*, and *1st Owner*.
+- **Location & Hub Area Filter:** City-scoped neighborhood zone pills (e.g., *Whitefield / KR Puram*, *E-City / HSR*, *Madhapur / Gachibowli*, *Kukatpally / Miyapur*) plus live locality search across 2,000+ hubs.
 - **Trusted Brands:** Jump straight to *Maruti Suzuki*, *Hyundai*, *Tata Motors*, or *Honda*.
 - **Multi-Word Instant Search:** Search "Top Deal Swift", "Automatic Creta", or "1st Owner City" in real time.
 

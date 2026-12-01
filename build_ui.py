@@ -13,7 +13,7 @@ Visual System:
 import json
 import os
 import shutil
-from rto_utils import parse_rto_info
+from rto_utils import parse_rto_info, classify_location_zone, LOCATION_ZONES
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 json_path = os.path.join(DIR, "clean_bangalore_cars.json")
@@ -621,6 +621,11 @@ for c in cars:
     c["city_slug"] = city_slug
     c["city"] = c.get("city") or ("Hyderabad" if city_slug == "hyderabad" else "Bangalore")
 
+    # Classify canonical neighborhood / hub zone for Location filter
+    loc_zone_id, loc_zone_label = classify_location_zone(c.get("hub"), city_slug=city_slug)
+    c["location_zone"] = loc_zone_id
+    c["location_zone_label"] = loc_zone_label
+
     # Normalize & clean RTO info
     raw_rto = c.get("rto_code") or ""
     if c.get("platform") == "OLX" and raw_rto.startswith(("OR", "AS")):
@@ -690,6 +695,10 @@ with open(json_path, "w") as fp:
 embed_cars = [{k: v for k, v in c.items() if k != "ownership_review"} for c in cars]
 cars_json = json.dumps(embed_cars, separators=(",", ":"))
 alerts_json = json.dumps(alerts_list, separators=(",", ":"))
+loc_zones_json = json.dumps({
+    city: [{"id": zid, "label": zlbl} for zid, zlbl, _ in items] + [{"id": "blr_other" if city == "bangalore" else "hyd_other", "label": "Other Bangalore Areas" if city == "bangalore" else "Other Hyderabad Areas"}]
+    for city, items in LOCATION_ZONES.items()
+}, separators=(",", ":"))
 
 html_content = """<!DOCTYPE html>
 <html lang="en">
@@ -1191,20 +1200,28 @@ html_content = """<!DOCTYPE html>
       color: inherit;
     }
 
-    /* Alerts Drawer / Modal */
+    /* Alerts Drawer / Modal (Split Enter/Exit Transition) */
     .alerts-modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 999;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: var(--sp-200);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 180ms;
     }
     .alerts-modal-backdrop.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     .alerts-modal {
       background: var(--bg-surface);
@@ -1216,7 +1233,14 @@ html_content = """<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--modal-shadow);
+      opacity: 0;
+      transform: translateY(12px) scale(0.975);
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+    }
+    .alerts-modal-backdrop.open .alerts-modal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
     .alerts-modal-header {
       padding: var(--sp-200);
@@ -1380,27 +1404,38 @@ html_content = """<!DOCTYPE html>
       margin-bottom: 8px;
     }
 
-    /* Cohesive Filter Workbench & Mobile Architecture */
+    /* Cohesive Filter Workbench & Mobile Architecture (shadcn Collapsible Accordion) */
     .mobile-command-bar,
     .mobile-filter-backdrop,
     .mobile-drawer-header,
     .mobile-drawer-footer {
       display: none;
     }
-    .drawer-scrollable-body {
-      display: none;
+    .drawer-accordion-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      border-top: 1px solid transparent;
+      padding-top: 0;
+      transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 210ms ease,
+                  padding-top 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 200ms ease;
+      pointer-events: none;
     }
-    .filter-deck.expanded .drawer-scrollable-body {
+    .filter-deck.expanded .drawer-accordion-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      border-top-color: var(--border-subtle);
+      padding-top: 18px;
+      pointer-events: auto;
+    }
+    .drawer-scrollable-body {
+      overflow: hidden;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 18px;
-      animation: filterSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes filterSlideDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .filter-deck {
@@ -1484,6 +1519,7 @@ html_content = """<!DOCTYPE html>
     }
 
     .deck-segmented-scope {
+      position: relative;
       display: inline-flex;
       align-items: center;
       background: var(--bg-subsurface);
@@ -1494,7 +1530,29 @@ html_content = """<!DOCTYPE html>
       height: 44px;
       box-sizing: border-box;
     }
+    .seg-slider-bg {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 150ms ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .city-switcher-bar .seg-slider-bg {
+      border-radius: var(--radius-pill);
+      background: var(--accent-amber-bg);
+      border-color: var(--accent-amber);
+    }
     .scope-segment {
+      position: relative;
+      z-index: 1;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
@@ -1508,7 +1566,7 @@ html_content = """<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition-property: background-color, color, border-color, box-shadow;
+      transition-property: color, transform;
       transition-duration: var(--dur-fast);
       transition-timing-function: var(--ease-base);
       white-space: nowrap;
@@ -1517,10 +1575,15 @@ html_content = """<!DOCTYPE html>
       color: var(--text-primary);
     }
     .scope-segment.active, .scope-segment.active.curated {
-      background: var(--bg-surface);
+      background: transparent;
       color: var(--text-primary);
-      border-color: var(--border-color);
+      border-color: transparent;
       font-weight: 600;
+      box-shadow: none;
+    }
+    .deck-segmented-scope.no-slider .scope-segment.active {
+      background: var(--bg-surface);
+      border-color: var(--border-color);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
     .scope-count {
@@ -1712,10 +1775,11 @@ html_content = """<!DOCTYPE html>
     }
     /* Hero City Switcher Bar */
     .city-switcher-bar {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       margin-top: 14px;
       padding: 4px;
       border-radius: var(--radius-pill);
@@ -1724,6 +1788,8 @@ html_content = """<!DOCTYPE html>
       flex-wrap: wrap;
     }
     .city-seg-btn {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1736,16 +1802,67 @@ html_content = """<!DOCTYPE html>
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all var(--dur-fast) var(--ease-base);
+      transition-property: color, transform, background-color;
+      transition-duration: var(--dur-fast);
+      transition-timing-function: var(--ease-base);
     }
     .city-seg-btn:hover {
       color: var(--text-primary);
-      background: var(--bg-subsurface);
     }
     .city-seg-btn.active {
-      background: var(--accent-amber-bg);
+      background: transparent;
       color: var(--accent-amber-text);
-      box-shadow: inset 0 0 0 1px var(--accent-amber);
+      box-shadow: none;
+    }
+    /* Location Zone & Area Panel */
+    .panel-location {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .loc-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .loc-search-wrap {
+      position: relative;
+      flex: 0 1 320px;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+    }
+    .loc-search-input {
+      width: 100%;
+      height: 36px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 32px 0 34px;
+      outline: none;
+      transition: border-color var(--dur-fast) var(--ease-base), box-shadow var(--dur-fast) var(--ease-base);
+    }
+    .loc-search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-focus);
+    }
+    .loc-search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 12.5px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .loc-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+      align-items: center;
     }
     .city-seg-count {
       font-family: var(--font-mono);
@@ -1816,7 +1933,10 @@ html_content = """<!DOCTYPE html>
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all var(--dur-fast) var(--ease-base);
+      transition: background-color var(--dur-fast) var(--ease-base),
+                  border-color var(--dur-fast) var(--ease-base),
+                  color var(--dur-fast) var(--ease-base),
+                  transform var(--dur-fast) var(--ease-base);
     }
     .btn-load-more:hover {
       border-color: var(--accent-amber);
@@ -1839,13 +1959,15 @@ html_content = """<!DOCTYPE html>
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      height: 22px;
+      min-height: 22px;
     }
     .panel-title-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
     .panel-label {
       font-family: var(--font-sans);
@@ -1854,6 +1976,7 @@ html_content = """<!DOCTYPE html>
       color: var(--text-primary);
       letter-spacing: 0.01em;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .range-readout-badge {
       font-family: var(--font-mono);
@@ -1865,6 +1988,9 @@ html_content = """<!DOCTYPE html>
       border: 1px solid var(--accent-amber);
       color: var(--accent-amber);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .btn-panel-action {
       background: transparent;
@@ -1877,6 +2003,7 @@ html_content = """<!DOCTYPE html>
       border-radius: 4px;
       transition: color var(--dur-fast) var(--ease-base);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-panel-action:hover {
       color: var(--text-primary);
@@ -2256,6 +2383,16 @@ html_content = """<!DOCTYPE html>
       gap: 28px;
     }
 
+    @keyframes shadcnCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
@@ -2264,6 +2401,8 @@ html_content = """<!DOCTYPE html>
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      animation: shadcnCardIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 22ms);
       transition: border-color var(--dur-normal) var(--ease-base),
                   transform var(--dur-normal) var(--ease-base),
                   box-shadow var(--dur-normal) var(--ease-base);
@@ -2707,7 +2846,7 @@ html_content = """<!DOCTYPE html>
       }
     }
 
-    /* cmdk Command Menu Palette */
+    /* cmdk Command Menu Palette (Split Enter/Exit Transition) */
     .cmdk-backdrop {
       position: fixed;
       inset: 0;
@@ -2715,14 +2854,20 @@ html_content = """<!DOCTYPE html>
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 10000;
-      display: none;
+      display: flex;
       align-items: flex-start;
       justify-content: center;
       padding: 60px 16px 20px 16px;
-      animation: modalFadeIn 150ms ease-out;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 160ms;
     }
     .cmdk-backdrop.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     .cmdk-palette {
       background: var(--bg-surface);
@@ -2734,11 +2879,13 @@ html_content = """<!DOCTYPE html>
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      animation: cmdkScale 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: scale(0.965) translateY(-8px);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
     }
-    @keyframes cmdkScale {
-      from { transform: scale(0.96) translateY(-8px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
+    .cmdk-backdrop.open .cmdk-palette {
+      opacity: 1;
+      transform: scale(1) translateY(0);
     }
     .cmdk-header {
       display: flex;
@@ -2885,7 +3032,7 @@ html_content = """<!DOCTYPE html>
       color: var(--text-muted);
     }
 
-    /* Score Calculation Pop-up Modal */
+    /* Score Calculation Pop-up Modal (Split Enter/Exit Transition) */
     .score-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2893,18 +3040,20 @@ html_content = """<!DOCTYPE html>
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 1000;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: var(--sp-200);
-      animation: modalFadeIn 200ms var(--ease-base);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 180ms;
     }
     .score-modal-backdrop.open {
-      display: flex;
-    }
-    @keyframes modalFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     .score-modal {
       background: var(--bg-surface);
@@ -2917,11 +3066,13 @@ html_content = """<!DOCTYPE html>
       flex-direction: column;
       overflow: hidden;
       box-shadow: var(--modal-shadow);
-      animation: modalSlideUp 200ms var(--ease-base);
+      opacity: 0;
+      transform: translateY(14px) scale(0.975);
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
     }
-    @keyframes modalSlideUp {
-      from { transform: translateY(16px) scale(0.98); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+    .score-modal-backdrop.open .score-modal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
     .score-modal-header {
       padding: 18px 24px;
@@ -3582,10 +3733,17 @@ html_content = """<!DOCTYPE html>
       margin-right: auto;
     }
 
-    /* Focus visible rings */
+    /* shadcn Double-Ring Focus & Reduced Motion Safeguard */
     button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
-      outline: 2px solid var(--border-focus);
-      outline-offset: 2px;
+      outline: none;
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-focus);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Mobile & Tablet Responsive Optimization (elayadesign/ai-design-skills) */
@@ -4003,6 +4161,16 @@ html_content = """<!DOCTYPE html>
         display: none !important;
       }
 
+      .drawer-accordion-wrap {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        border-top: none !important;
+        padding-top: 0 !important;
+      }
       .drawer-scrollable-body {
         display: flex !important;
         flex-direction: column !important;
@@ -4304,7 +4472,9 @@ html_content = """<!DOCTYPE html>
       font-size: 11.5px;
       color: var(--text-secondary);
       box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-      transition: all var(--dur-fast) var(--ease-base);
+      transition-property: border-color, transform, box-shadow;
+      transition-duration: var(--dur-fast);
+      transition-timing-function: var(--ease-base);
     }
     .hero-plat-badge:hover {
       border-color: var(--border-hover);
@@ -4467,9 +4637,9 @@ html_content = """<!DOCTYPE html>
         </a>
         <div class="nav-status-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Best Value: <strong id="tele-curated">0</strong></span>
+          <span>Score 80+ (≤₹4L): <strong id="tele-curated">0</strong></span>
           <span class="status-sep">·</span>
-          <span><span id="tele-total">0</span> verified</span>
+          <span><span id="tele-total">0</span> cars</span>
         </div>
       </div>
       <nav class="site-header-actions" aria-label="Main Navigation">
@@ -4512,6 +4682,7 @@ html_content = """<!DOCTYPE html>
         Honest price ratings, live RTO state &amp; tax checks, owner history, and zero sales pressure across 4 top marketplaces.
       </p>
       <div class="city-switcher-bar" id="city-switcher-bar" role="tablist" aria-label="City Filter">
+        <span class="seg-slider-bg" aria-hidden="true"></span>
         <button type="button" class="city-seg-btn active" id="btn-city-all" data-city="all" onclick="setCity('all')" role="tab">
           <span>🌆 All Cities</span>
           <span class="city-seg-count" id="city-count-all">""" + f"{len(cars):,}" + """</span>
@@ -4572,7 +4743,7 @@ html_content = """<!DOCTYPE html>
       <div class="mobile-subbar-row">
         <div class="mobile-quick-chips-strip" id="mobile-quick-strip" role="toolbar" aria-label="Quick Filters">
           <button type="button" class="quick-chip active" id="qchip-curated" onclick="toggleQuickFilter('curated')">
-            <span>🔥 Top Deals</span>
+            <span>🎯 ≤₹4L · 80+</span>
             <span class="qchip-count" id="qcount-curated">0</span>
           </button>
           <button type="button" class="quick-chip" id="qchip-auto" onclick="toggleQuickFilter('transmission', 'automatic')">
@@ -4598,12 +4769,12 @@ html_content = """<!DOCTYPE html>
 
         <div class="mobile-sort-wrap">
           <select id="ctrl-mobile-sort" class="mobile-sort-select" onchange="onSortChange(this.value)" aria-label="Sort cars">
-            <option value="score">Best Value</option>
+            <option value="score">Score: High-Low</option>
             <option value="price_asc">Price: Low-High</option>
             <option value="price_desc">Price: High-Low</option>
-            <option value="discount_desc">Top Discount %</option>
-            <option value="year_desc">Newest</option>
-            <option value="km_asc">Lowest KM</option>
+            <option value="discount_desc">Savings %</option>
+            <option value="year_desc">Year: Newest</option>
+            <option value="km_asc">KM: Lowest</option>
           </select>
         </div>
       </div>
@@ -4652,9 +4823,10 @@ html_content = """<!DOCTYPE html>
           <button type="button" id="btn-clear-search" class="search-clear-btn" onclick="clearSearch()" title="Clear search">✕</button>
         </div>
 
-        <div class="deck-segmented-scope" role="tablist" aria-label="Inventory Scope">
+        <div class="deck-segmented-scope" id="deck-scope-bar" role="tablist" aria-label="Inventory Scope">
+          <span class="seg-slider-bg" aria-hidden="true"></span>
           <button type="button" class="scope-segment active curated" id="btn-mode-curated" onclick="setViewMode('curated')" role="tab">
-            <span>🔥 Top Deals</span>
+            <span>🎯 ≤₹4L · Score 80+</span>
             <span class="scope-count" id="badge-curated-count">0</span>
           </button>
           <button type="button" class="scope-segment" id="btn-quick-auto" onclick="toggleQuickFilter('transmission', 'automatic')" role="tab">
@@ -4672,12 +4844,12 @@ html_content = """<!DOCTYPE html>
         <div class="deck-actions-right">
           <div class="deck-sort-wrap">
             <select id="ctrl-sort" class="deck-select" onchange="onSortChange(this.value)">
-              <option value="score">Best Value First</option>
+              <option value="score">Deal Score (High–Low)</option>
               <option value="price_asc">Price: Low to High</option>
               <option value="price_desc">Price: High to Low</option>
-              <option value="discount_desc">Highest Discount %</option>
-              <option value="year_desc">Newest First</option>
-              <option value="km_asc">Lowest KM</option>
+              <option value="discount_desc">On-Road Savings %</option>
+              <option value="year_desc">Model Year (Newest)</option>
+              <option value="km_asc">Mileage (Lowest KM)</option>
             </select>
           </div>
           <button type="button" class="btn-toggle-filters" id="btn-toggle-desktop-filters" onclick="toggleDesktopFilters()" aria-expanded="false" title="Show or hide advanced filters">
@@ -4693,7 +4865,8 @@ html_content = """<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Drawer Scrollable Body Wrapper (Scrolls smoothly inside drawer on mobile) -->
+      <!-- Smooth CSS Grid Accordion Wrapper on Desktop / Scroll Body on Mobile -->
+      <div class="drawer-accordion-wrap">
       <div class="drawer-scrollable-body">
         <!-- Symmetrical 4-Card Numerical / Continuous Ranges Grid -->
         <div class="deck-metrics-grid">
@@ -4822,32 +4995,35 @@ html_content = """<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Symmetrical Facets Grid (Quality, Transmission, Fuel, Owners, Sources) -->
-      <div class="deck-facets-grid">
-        <!-- Control: Dedicated Deal Quality Filter -->
-        <div class="filter-panel panel-quality">
-          <div class="panel-header">
-            <div class="panel-title-wrap">
-              <span class="panel-label">⭐ Deal Quality</span>
-              <span class="range-readout-badge" id="qualities-readout">Any Quality</span>
-            </div>
-            <button type="button" class="btn-panel-action" onclick="clearMultiFilter('qualities')" title="Reset quality filter">All</button>
+      <!-- Dedicated Concrete Location & Neighborhood Filter (Full Width) -->
+      <div class="filter-panel panel-location">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="panel-label">📍 Location &amp; Hub Area</span>
+            <span class="range-readout-badge" id="locations-readout">All Areas</span>
           </div>
-          <div class="btn-group-row-pills" id="qualities-pills" role="radiogroup" aria-label="Deal Quality">
-            <button type="button" class="ctrl-btn pill-all active" onclick="clearMultiFilter('qualities')">
-              All <span class="btn-count" id="count-quality-all">0</span>
-            </button>
-            <button type="button" class="ctrl-btn pill-item" data-val="top_deal" onclick="toggleMultiFilter('qualities', 'top_deal')">
-              <span class="btn-icon-symbol">🔥</span><span>Top Deals</span> <span class="btn-count" id="count-quality-top">0</span>
-            </button>
-            <button type="button" class="ctrl-btn pill-item" data-val="assured" onclick="toggleMultiFilter('qualities', 'assured')">
-              <span class="btn-icon-symbol">🛡️</span><span>Assured</span> <span class="btn-count" id="count-quality-assured">0</span>
-            </button>
-            <button type="button" class="ctrl-btn pill-item" data-val="high_discount" onclick="toggleMultiFilter('qualities', 'high_discount')">
-              <span class="btn-icon-symbol">💰</span><span>50%+ Off</span> <span class="btn-count" id="count-quality-discount">0</span>
-            </button>
+          <button type="button" class="btn-panel-action" onclick="clearLocationFilter()" title="Reset location selection">All Areas</button>
+        </div>
+        <div class="loc-controls-row">
+          <div class="loc-search-wrap">
+            <span class="loc-search-icon" aria-hidden="true">📍</span>
+            <input
+              type="text"
+              id="ctrl-location-search"
+              class="loc-search-input"
+              placeholder="Filter area, mall, or hub (e.g. Whitefield, Kondapur)..."
+              oninput="onLocationSearchInput(this.value)"
+            />
+            <button type="button" id="btn-clear-location" class="search-clear-btn" onclick="clearLocationSearch()" title="Clear area filter" style="right:4px; width:26px; height:26px;">✕</button>
+          </div>
+          <div class="loc-chips-wrap" id="locations-pills">
+            <!-- Dynamically populated for active city -->
           </div>
         </div>
+      </div>
+
+      <!-- Symmetrical Concrete Specs Grid (Transmission, Fuel, Owners, RTO, Sources) -->
+      <div class="deck-facets-grid">
         <!-- Control 5: Dedicated Transmission Filter (elayadesign/ai-design-skills) -->
         <div class="filter-panel panel-transmission">
           <div class="panel-header">
@@ -4981,8 +5157,8 @@ html_content = """<!DOCTYPE html>
       <div class="filter-panel panel-brands">
         <div class="panel-header">
           <div class="panel-title-wrap">
-            <span class="panel-label">🚘 Popular Brands</span>
-            <span class="caption-5" style="color:var(--text-subtle);">Tap to filter by favorite car brand</span>
+            <span class="panel-label">🚘 Brands</span>
+            <span class="caption-5" style="color:var(--text-subtle);">Select one or more automakers</span>
           </div>
           <button type="button" class="btn-panel-action" onclick="clearMultiFilter('brands')" title="Reset brand selection">All Brands</button>
         </div>
@@ -5002,6 +5178,7 @@ html_content = """<!DOCTYPE html>
         </div>
       </div>
       </div> <!-- end .drawer-scrollable-body -->
+      </div> <!-- end .drawer-accordion-wrap -->
 
       <!-- Mobile Drawer Sticky Footer Action (Hidden on desktop) -->
       <div class="mobile-drawer-footer">
@@ -5257,8 +5434,9 @@ html_content = """<!DOCTYPE html>
   <script>
     const CARS = """ + cars_json + """;
     const ALERTS = """ + alerts_json + """;
+    const LOC_ZONES = """ + loc_zones_json + """;
 
-    // Application state - Defaults strictly to Curated Top Deals to Consider (< ₹5L, Score 80+)
+    // Application state - Defaults strictly to Score 80+ cars under ₹4L and <= 80k km
     function loadExcludedModels() {
       try {
         const saved = localStorage.getItem('spinny_excluded_models');
@@ -5391,7 +5569,7 @@ html_content = """<!DOCTYPE html>
 
       if (!query) {
         container.innerHTML = `
-          <div class="cmdk-group-title">Popular Quick Choices</div>
+          <div class="cmdk-group-title">Quick Filters</div>
           <div class="cmdk-item" onclick="executeCmdkAction('city_bangalore')">
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">🏙️</span>
@@ -5408,6 +5586,22 @@ html_content = """<!DOCTYPE html>
             </div>
             <span class="cmdk-item-badge">City</span>
           </div>
+          <div class="cmdk-item" onclick="executeCmdkAction('loc_blr_whitefield')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">📍</span>
+              <span class="cmdk-item-label">Whitefield / East Bengaluru</span>
+              <span class="cmdk-item-sub">Whitefield, KR Puram, Marathahalli, Brookefield</span>
+            </div>
+            <span class="cmdk-item-badge">Area</span>
+          </div>
+          <div class="cmdk-item" onclick="executeCmdkAction('loc_hyd_hitec')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">📍</span>
+              <span class="cmdk-item-label">Madhapur / Gachibowli (HYD)</span>
+              <span class="cmdk-item-sub">HITEC City, Kondapur, Jubilee Hills, Manikonda</span>
+            </div>
+            <span class="cmdk-item-badge">Area</span>
+          </div>
           <div class="cmdk-item" onclick="executeCmdkAction('filter_local_rto')">
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">🏛️</span>
@@ -5418,11 +5612,11 @@ html_content = """<!DOCTYPE html>
           </div>
           <div class="cmdk-item" onclick="executeCmdkAction('filter_top_deals')">
             <div class="cmdk-item-left">
-              <span class="cmdk-item-icon">🔥</span>
-              <span class="cmdk-item-label">Top Deals Only</span>
-              <span class="cmdk-item-sub">Score 80+ · low depreciation &amp; verified health</span>
+              <span class="cmdk-item-icon">🎯</span>
+              <span class="cmdk-item-label">Score 80+ Cars</span>
+              <span class="cmdk-item-sub">Deal score 80+ · verified value across all prices</span>
             </div>
-            <span class="cmdk-item-badge">Quick Filter</span>
+            <span class="cmdk-item-badge">Score 80+</span>
           </div>
           <div class="cmdk-item" onclick="executeCmdkAction('filter_under4l')">
             <div class="cmdk-item-left">
@@ -5567,6 +5761,7 @@ html_content = """<!DOCTYPE html>
       state.min_year = 0;
       state.max_km = 0;
       state.min_discount = 0;
+      state.min_score = 0;
       state.sort = 'score';
 
       state.platforms.clear();
@@ -5575,7 +5770,8 @@ html_content = """<!DOCTYPE html>
       state.fuels.clear();
       state.owners.clear();
       state.rtos.clear();
-      state.qualities.clear();
+      state.locations.clear();
+      state.locationQuery = '';
 
       syncAllFilterUIsFromState();
     }
@@ -5588,6 +5784,24 @@ html_content = """<!DOCTYPE html>
       } else if (action === 'city_hyderabad') {
         setCity('hyderabad');
         showToast('Switched to Hyderabad cars (TS/TG RTO benchmark)');
+      } else if (action === 'loc_blr_whitefield') {
+        clearAllFilters();
+        state.city = 'bangalore';
+        state.locations.add('blr_whitefield');
+        syncCityUI();
+        refreshCityFacetCounts();
+        syncAllFilterUIsFromState();
+        applyFilters();
+        showToast('Filtered to Whitefield / East Bengaluru');
+      } else if (action === 'loc_hyd_hitec') {
+        clearAllFilters();
+        state.city = 'hyderabad';
+        state.locations.add('hyd_hitec');
+        syncCityUI();
+        refreshCityFacetCounts();
+        syncAllFilterUIsFromState();
+        applyFilters();
+        showToast('Filtered to Madhapur / Gachibowli (HYD)');
       } else if (action === 'filter_local_rto') {
         clearAllFilters();
         state.rtos.add('local');
@@ -5596,10 +5810,10 @@ html_content = """<!DOCTYPE html>
         showToast('Filtered to Local State RTO cars (zero NOC / tax risk)');
       } else if (action === 'filter_top_deals') {
         clearAllFilters();
-        state.qualities.add('top_deal');
+        state.min_score = 80;
         syncAllFilterUIsFromState();
         applyFilters();
-        showToast('Filtered to Top Deals (Score 80+)');
+        showToast('Filtered to Score 80+ cars');
       } else if (action === 'filter_under4l') {
         clearAllFilters();
         state.max_price = 400000;
@@ -5726,7 +5940,9 @@ html_content = """<!DOCTYPE html>
       fuels: new Set(),
       owners: new Set(),
       rtos: new Set(),
-      qualities: new Set(['top_deal']),
+      locations: new Set(),
+      locationQuery: '',
+      min_score: 80,
       min_discount: 0,
       renderLimit: 180,
       excludedModels: loadExcludedModels()
@@ -5755,7 +5971,9 @@ html_content = """<!DOCTYPE html>
           fuels: Array.from(state.fuels),
           owners: Array.from(state.owners),
           rtos: Array.from(state.rtos),
-          qualities: Array.from(state.qualities)
+          locations: Array.from(state.locations || []),
+          locationQuery: state.locationQuery || '',
+          min_score: state.min_score || 0
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
@@ -5778,9 +5996,9 @@ html_content = """<!DOCTYPE html>
         if (state.fuels.size > 0) params.set('fuel', Array.from(state.fuels).join(','));
         if (state.owners.size > 0) params.set('owners', Array.from(state.owners).join(','));
         if (state.rtos.size > 0) params.set('rto', Array.from(state.rtos).join(','));
-        if (state.qualities.size > 0 && (!state.qualities.has('top_deal') || state.qualities.size > 1)) {
-          params.set('quality', Array.from(state.qualities).join(','));
-        }
+        if (state.locations && state.locations.size > 0) params.set('loc', Array.from(state.locations).join(','));
+        if (state.locationQuery) params.set('area', state.locationQuery);
+        if (state.min_score > 0 && state.viewMode !== 'curated') params.set('score', state.min_score);
 
         const qs = params.toString();
         const targetSearch = qs ? `?${qs}` : '';
@@ -5813,7 +6031,9 @@ html_content = """<!DOCTYPE html>
             fuels: params.has('fuel') ? params.get('fuel').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
             owners: params.has('owners') ? params.get('owners').split(',').map(x => x.trim()).filter(Boolean) : [],
             rtos: params.has('rto') ? params.get('rto').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
-            qualities: params.has('quality') ? params.get('quality').split(',').map(x => x.trim()).filter(Boolean) : (params.get('view') === 'all' ? [] : ['top_deal'])
+            locations: params.has('loc') ? params.get('loc').split(',').map(x => x.trim()).filter(Boolean) : [],
+            locationQuery: params.get('area') || '',
+            min_score: params.has('score') ? (parseInt(params.get('score'), 10) || 0) : (params.get('view') === 'all' ? 0 : 80)
           };
         }
       } catch (e) {}
@@ -5846,7 +6066,9 @@ html_content = """<!DOCTYPE html>
       if (Array.isArray(loaded.fuels)) state.fuels = new Set(loaded.fuels);
       if (Array.isArray(loaded.owners)) state.owners = new Set(loaded.owners);
       if (Array.isArray(loaded.rtos)) state.rtos = new Set(loaded.rtos);
-      if (Array.isArray(loaded.qualities)) state.qualities = new Set(loaded.qualities);
+      if (Array.isArray(loaded.locations)) state.locations = new Set(loaded.locations);
+      if (typeof loaded.locationQuery === 'string') state.locationQuery = loaded.locationQuery;
+      if (typeof loaded.min_score === 'number') state.min_score = loaded.min_score;
     }
 
     function syncAllFilterUIsFromState() {
@@ -5958,10 +6180,111 @@ html_content = """<!DOCTYPE html>
       setTxt('count-rto-bh', cityCars.filter(c => c.rto_status === 'bh').length.toLocaleString('en-IN'));
       setTxt('count-rto-unknown', cityCars.filter(c => !c.rto_status || c.rto_status === 'unknown').length.toLocaleString('en-IN'));
 
-      setTxt('count-quality-all', cityCars.length.toLocaleString('en-IN'));
-      setTxt('count-quality-top', cityCars.filter(c => (c.deal_score || 0) >= 80).length.toLocaleString('en-IN'));
-      setTxt('count-quality-assured', cityCars.filter(c => c.category === 'assured').length.toLocaleString('en-IN'));
-      setTxt('count-quality-discount', cityCars.filter(c => (c.retail_discount_pct || 0) >= 50).length.toLocaleString('en-IN'));
+      renderLocationZonePills(cityCars);
+    }
+
+    function updateSegmentedSlider(containerId) {
+      const bar = document.getElementById(containerId);
+      if (!bar) return;
+      const slider = bar.querySelector('.seg-slider-bg');
+      if (!slider) return;
+      const activeBtn = bar.querySelector('.active');
+      if (!activeBtn || activeBtn.offsetWidth === 0) {
+        slider.style.opacity = '0';
+        return;
+      }
+      slider.style.opacity = '1';
+      slider.style.width = `${activeBtn.offsetWidth}px`;
+      slider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+    }
+
+    function getLocationZoneLabel(zoneId) {
+      for (const list of Object.values(LOC_ZONES || {})) {
+        const hit = list.find(z => z.id === zoneId);
+        if (hit) return hit.label;
+      }
+      return zoneId;
+    }
+
+    function renderLocationZonePills(cityCars) {
+      const container = document.getElementById('locations-pills');
+      if (!container) return;
+      const scopedCars = cityCars || (!state.city || state.city === 'all' ? CARS : CARS.filter(c => (c.city_slug || 'bangalore') === state.city));
+      let zones = [];
+      if (state.city === 'bangalore') {
+        zones = (LOC_ZONES.bangalore || []).map(z => ({ ...z, prefix: '' }));
+      } else if (state.city === 'hyderabad') {
+        zones = (LOC_ZONES.hyderabad || []).map(z => ({ ...z, prefix: '' }));
+      } else {
+        const blr = (LOC_ZONES.bangalore || []).filter(z => z.id !== 'blr_other').map(z => ({ ...z, prefix: 'BLR · ' }));
+        const hyd = (LOC_ZONES.hyderabad || []).filter(z => z.id !== 'hyd_other').map(z => ({ ...z, prefix: 'HYD · ' }));
+        zones = blr.concat(hyd);
+      }
+
+      const zoneCounts = {};
+      scopedCars.forEach(c => {
+        const z = c.location_zone || '';
+        if (z) zoneCounts[z] = (zoneCounts[z] || 0) + 1;
+      });
+
+      const allActive = (!state.locations || state.locations.size === 0) ? ' active' : '';
+      let html = `<button type="button" class="ctrl-btn pill-all${allActive}" onclick="clearMultiFilter('locations')">All Areas <span class="btn-count">${scopedCars.length.toLocaleString('en-IN')}</span></button>`;
+      zones.forEach(z => {
+        const cnt = zoneCounts[z.id] || 0;
+        if (cnt === 0 && (!state.locations || !state.locations.has(z.id))) return;
+        const activeCls = (state.locations && state.locations.has(z.id)) ? ' active' : '';
+        html += `<button type="button" class="ctrl-btn pill-item${activeCls}" data-val="${z.id}" onclick="toggleMultiFilter('locations', '${z.id}')">${z.prefix}${z.label} <span class="btn-count">${cnt.toLocaleString('en-IN')}</span></button>`;
+      });
+      container.innerHTML = html;
+      updateLocationsReadout();
+    }
+
+    function updateLocationsReadout() {
+      const inp = document.getElementById('ctrl-location-search');
+      if (inp && inp.value !== (state.locationQuery || '')) {
+        inp.value = state.locationQuery || '';
+      }
+      const clr = document.getElementById('btn-clear-location');
+      if (clr) clr.style.display = state.locationQuery ? 'flex' : 'none';
+      const readout = document.getElementById('locations-readout');
+      if (!readout) return;
+      const parts = [];
+      if (state.locations && state.locations.size > 0) {
+        parts.push(Array.from(state.locations).map(getLocationZoneLabel).join(', '));
+      }
+      if (state.locationQuery) {
+        parts.push(`"${state.locationQuery}"`);
+      }
+      readout.textContent = parts.length > 0 ? parts.join(' + ') : 'All Areas';
+    }
+
+    function onLocationSearchInput(val) {
+      state.locationQuery = (val || '').trim();
+      const btn = document.getElementById('btn-clear-location');
+      if (btn) btn.style.display = state.locationQuery ? 'flex' : 'none';
+      updateLocationsReadout();
+      applyFilters();
+    }
+
+    function clearLocationSearch() {
+      state.locationQuery = '';
+      const inp = document.getElementById('ctrl-location-search');
+      if (inp) inp.value = '';
+      const btn = document.getElementById('btn-clear-location');
+      if (btn) btn.style.display = 'none';
+      updateLocationsReadout();
+      applyFilters();
+    }
+
+    function clearLocationFilter() {
+      if (state.locations) state.locations.clear();
+      state.locationQuery = '';
+      const inp = document.getElementById('ctrl-location-search');
+      if (inp) inp.value = '';
+      const btn = document.getElementById('btn-clear-location');
+      if (btn) btn.style.display = 'none';
+      updateMultiFilterUI('locations');
+      applyFilters();
     }
 
     function syncCityUI() {
@@ -5973,11 +6296,18 @@ html_content = """<!DOCTYPE html>
       const qHyd = document.getElementById('qchip-city-hyd');
       if (qBlr) qBlr.classList.toggle('active', state.city === 'bangalore');
       if (qHyd) qHyd.classList.toggle('active', state.city === 'hyderabad');
+      requestAnimationFrame(() => updateSegmentedSlider('city-switcher-bar'));
     }
 
     function setCity(citySlug) {
       const nextCity = (citySlug && state.city === citySlug && citySlug !== 'all') ? 'all' : (citySlug || 'all');
       state.city = nextCity;
+      if (nextCity !== 'all' && state.locations && state.locations.size > 0) {
+        const validIds = new Set((LOC_ZONES[nextCity] || []).map(z => z.id));
+        Array.from(state.locations).forEach(z => {
+          if (!validIds.has(z)) state.locations.delete(z);
+        });
+      }
       syncCityUI();
       refreshCityFacetCounts();
       applyFilters();
@@ -6126,7 +6456,7 @@ html_content = """<!DOCTYPE html>
     }
 
     function updateQuickChips() {
-      const isCuratedActive = state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.qualities.has('top_deal');
+      const isCuratedActive = state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.min_score >= 80;
 
       // Mobile Quick Chips (Simplified)
       const qCurated = document.getElementById('qchip-curated');
@@ -6139,7 +6469,8 @@ html_content = """<!DOCTYPE html>
       if (qUnder4L) qUnder4L.classList.toggle('active', state.max_price === 400000 && !isCuratedActive);
       const qLocalRto = document.getElementById('qchip-local-rto');
       if (qLocalRto) qLocalRto.classList.toggle('active', state.rtos.has('local'));
-      if (qAll) qAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.rtos.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
+      const isCleanAll = state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.rtos.size === 0 && state.locations.size === 0 && !state.locationQuery && state.max_price === 0 && state.max_km === 0 && state.min_score === 0;
+      if (qAll) qAll.classList.toggle('active', isCleanAll);
 
       // Desktop Scope & Quick Buttons (Simplified)
       const btnCurated = document.getElementById('btn-mode-curated');
@@ -6150,8 +6481,9 @@ html_content = """<!DOCTYPE html>
       if (btnCurated) btnCurated.classList.toggle('active', isCuratedActive);
       if (btnAuto) btnAuto.classList.toggle('active', state.transmissions.has('automatic'));
       if (btn4L) btn4L.classList.toggle('active', state.max_price === 400000 && !isCuratedActive);
-      if (btnAll) btnAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.rtos.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
+      if (btnAll) btnAll.classList.toggle('active', isCleanAll || (!isCuratedActive && state.viewMode === 'all'));
       syncCityUI();
+      requestAnimationFrame(() => updateSegmentedSlider('deck-scope-bar'));
     }
 
     /* Light / Dark Dual Theme Engine */
@@ -6192,6 +6524,8 @@ html_content = """<!DOCTYPE html>
     function updateFilterBadge() {
       let count = 0;
       if (state.city && state.city !== 'all') count += 1;
+      if (state.locations && state.locations.size > 0) count += state.locations.size;
+      if (state.locationQuery) count += 1;
       if (state.platforms.size > 0) count += state.platforms.size;
       if (state.brands.size > 0) count += state.brands.size;
       if (state.transmissions.size > 0) count += state.transmissions.size;
@@ -6202,9 +6536,7 @@ html_content = """<!DOCTYPE html>
       if (state.max_km > 0 && !(state.viewMode === 'curated' && state.max_km === 80000)) count += 1;
       if (state.min_price > 0 || (state.max_price > 0 && !(state.viewMode === 'curated' && state.max_price === 400000))) count += 1;
       if (state.min_discount > 0) count += 1;
-      if (state.qualities.size > 0 && !(state.viewMode === 'curated' && state.qualities.size === 1 && state.qualities.has('top_deal'))) {
-        count += state.qualities.size;
-      }
+      if (state.min_score > 0 && state.viewMode !== 'curated') count += 1;
 
       const badge = document.getElementById('filter-active-count');
       if (badge) badge.textContent = count;
@@ -6282,9 +6614,8 @@ html_content = """<!DOCTYPE html>
         state.max_km = 80000;
         state.min_year = 0;
         state.min_discount = 0;
+        state.min_score = 80;
         state.brands.clear();
-        state.qualities.clear();
-        state.qualities.add('top_deal');
 
         const minInput = document.getElementById('ctrl-min-price');
         if (minInput) minInput.value = '';
@@ -6304,8 +6635,8 @@ html_content = """<!DOCTYPE html>
         state.max_km = 0;
         state.min_year = 0;
         state.min_discount = 0;
+        state.min_score = 0;
         state.brands.clear();
-        state.qualities.delete('top_deal');
 
         const minInput = document.getElementById('ctrl-min-price');
         if (minInput) minInput.value = '';
@@ -6320,6 +6651,7 @@ html_content = """<!DOCTYPE html>
       }
       updatePriceReadout();
       updateAllMultiFilterUIs();
+      requestAnimationFrame(() => updateSegmentedSlider('deck-scope-bar'));
       applyFilters();
     }
 
@@ -6425,7 +6757,7 @@ html_content = """<!DOCTYPE html>
           state._previousViewMode = 'curated';
           state.viewMode = 'all';
           state.max_price = 0;
-          state.qualities.delete('top_deal');
+          state.min_score = 0;
           state.max_km = 0;
           const maxInput = document.getElementById('ctrl-max-price');
           if (maxInput) maxInput.value = '';
@@ -6543,13 +6875,13 @@ html_content = """<!DOCTYPE html>
           if (set.size === 0) readout.textContent = 'Any RTO';
           else readout.textContent = Array.from(set).map(r => r === 'local' ? 'Local RTO' : (r === 'out_of_state' ? 'Out-of-State' : (r === 'bh' ? 'BH Series' : 'Check RC'))).join(', ');
         }
-      } else if (groupKey === 'qualities') {
-        updateQualitiesReadout();
+      } else if (groupKey === 'locations') {
+        updateLocationsReadout();
       }
     }
 
     function updateAllMultiFilterUIs() {
-      ['platforms', 'brands', 'transmissions', 'fuels', 'qualities', 'owners', 'rtos'].forEach(updateMultiFilterUI);
+      ['platforms', 'brands', 'transmissions', 'fuels', 'locations', 'owners', 'rtos'].forEach(updateMultiFilterUI);
     }
 
     // Slider Track Progress Indicator
@@ -6736,20 +7068,6 @@ html_content = """<!DOCTYPE html>
       applyFilters();
     }
 
-    function updateQualitiesReadout() {
-      const el = document.getElementById('qualities-readout');
-      if (!el) return;
-      if (state.qualities.size === 0) {
-        el.textContent = 'Any Quality';
-      } else if (state.qualities.size === 1) {
-        if (state.qualities.has('top_deal')) el.textContent = 'Top Deals (80+)';
-        else if (state.qualities.has('assured')) el.textContent = 'Certified Assured';
-        else if (state.qualities.has('high_discount')) el.textContent = '50%+ Off New';
-      } else {
-        el.textContent = `${state.qualities.size} selected`;
-      }
-    }
-
     function clearDiscount() {
       state.min_discount = 0;
       syncDiscountUI(0);
@@ -6768,6 +7086,7 @@ html_content = """<!DOCTYPE html>
       state.max_price = 400000;
       state.max_km = 80000;
       state.min_discount = 0;
+      state.min_score = 80;
       state.sort = 'score';
 
       state.platforms.clear();
@@ -6776,8 +7095,12 @@ html_content = """<!DOCTYPE html>
       state.fuels.clear();
       state.owners.clear();
       state.rtos.clear();
-      state.qualities.clear();
-      state.qualities.add('top_deal');
+      state.locations.clear();
+      state.locationQuery = '';
+      const locInput = document.getElementById('ctrl-location-search');
+      if (locInput) locInput.value = '';
+      const locClr = document.getElementById('btn-clear-location');
+      if (locClr) locClr.style.display = 'none';
 
       try {
         localStorage.removeItem(STORAGE_KEY);
@@ -6801,8 +7124,8 @@ html_content = """<!DOCTYPE html>
         tags.push({ label: state.city === 'hyderabad' ? '🕌 Hyderabad' : '🏙️ Bangalore', clear: () => setCity('all') });
       }
 
-      if (state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.qualities.has('top_deal')) {
-        tags.push({ label: '🔥 Curated: Under ₹4L & Score 80+', clear: () => setViewMode('all') });
+      if (state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.min_score >= 80) {
+        tags.push({ label: '🎯 ≤₹4L · Score 80+', clear: () => setViewMode('all') });
       }
 
       if (state.excludedModels && state.excludedModels.size > 0) {
@@ -6863,16 +7186,18 @@ html_content = """<!DOCTYPE html>
         });
       }
 
-      if (state.qualities.size > 0) {
-        const qualityLabels = {
-          top_deal: '💎 Top Deals (80+)',
-          assured: '🛡️ Certified Assured',
-          high_discount: '💰 50%+ Off New'
-        };
-        state.qualities.forEach(q => {
-          if (state.viewMode === 'curated' && q === 'top_deal') return;
-          tags.push({ label: qualityLabels[q] || q, clear: () => toggleMultiFilter('qualities', q) });
+      if (state.locations && state.locations.size > 0) {
+        state.locations.forEach(loc => {
+          tags.push({ label: `📍 ${getLocationZoneLabel(loc)}`, clear: () => toggleMultiFilter('locations', loc) });
         });
+      }
+
+      if (state.locationQuery) {
+        tags.push({ label: `📍 Area: "${state.locationQuery}"`, clear: clearLocationSearch });
+      }
+
+      if (state.min_score > 0 && state.viewMode !== 'curated') {
+        tags.push({ label: `🎯 Score ${state.min_score}+`, clear: () => { state.min_score = 0; applyFilters(); } });
       }
 
       if (state.min_year > 0) {
@@ -6986,11 +7311,19 @@ html_content = """<!DOCTYPE html>
           if (!state.rtos.has(rStat)) return false;
         }
 
-        // Quality (Multi-Select: satisfies all selected criteria)
-        if (state.qualities.size > 0) {
-          if (state.qualities.has('top_deal') && (c.deal_score || 0) < 80) return false;
-          if (state.qualities.has('assured') && (c.category !== 'assured')) return false;
-          if (state.qualities.has('high_discount') && (c.retail_discount_pct || 0) < 50) return false;
+        // Minimum Score Threshold (default curated = 80+)
+        if (state.min_score > 0 && (c.deal_score || 0) < state.min_score) return false;
+
+        // Location Zone Filter (Multi-Select)
+        if (state.locations && state.locations.size > 0) {
+          if (!state.locations.has(c.location_zone)) return false;
+        }
+
+        // Locality / Hub Area Search
+        if (state.locationQuery) {
+          const lq = state.locationQuery.toLowerCase();
+          const hubStr = `${c.hub || ''} ${c.location_zone_label || ''} ${c.rto_location || ''} ${c.city || ''}`.toLowerCase();
+          if (!hubStr.includes(lq)) return false;
         }
 
         // Discount on Top Price
@@ -7523,7 +7856,7 @@ html_content = """<!DOCTYPE html>
       state.max_km = 0;
       state.min_year = 0;
       state.min_discount = 0;
-      state.qualities.clear();
+      state.min_score = 0;
       state.platforms.clear();
       state.transmissions.clear();
       state.fuels.clear();
@@ -7581,7 +7914,7 @@ html_content = """<!DOCTYPE html>
       state.max_km = 0;
       state.min_year = 0;
       state.min_discount = 0;
-      state.qualities.clear();
+      state.min_score = 0;
       state.platforms.clear();
       state.transmissions.clear();
       state.fuels.clear();
@@ -7650,7 +7983,7 @@ html_content = """<!DOCTYPE html>
       const visibleList = list.slice(0, state.renderLimit || 180);
       const remaining = list.length - visibleList.length;
 
-      let cardsHtml = visibleList.map(c => {
+      let cardsHtml = visibleList.map((c, idx) => {
         const plat = (c.platform || '').toLowerCase();
         const isTruwo = plat === 'truwo';
         const isCars24 = plat === 'cars24';
@@ -7710,7 +8043,7 @@ html_content = """<!DOCTYPE html>
         }
 
         return `
-          <article class="card" id="card-${c.id}">
+          <article class="card" id="card-${c.id}" style="--stagger:${Math.min(idx, 10)};">
             <div class="card-photo">
               <button type="button" class="badge-grade ${gradeClass}" onclick="openScoreModal('${c.id}', event)" title="Click to view price and cost details">
                 <span>★ ${gradeLabel}</span>
@@ -7787,6 +8120,15 @@ html_content = """<!DOCTYPE html>
     refreshCityFacetCounts();
     syncAllFilterUIsFromState();
     applyFilters();
+    requestAnimationFrame(() => {
+      updateSegmentedSlider('city-switcher-bar');
+      updateSegmentedSlider('deck-scope-bar');
+    });
+
+    window.addEventListener('resize', () => {
+      updateSegmentedSlider('city-switcher-bar');
+      updateSegmentedSlider('deck-scope-bar');
+    });
 
     window.addEventListener('popstate', () => {
       loadFilterState();
