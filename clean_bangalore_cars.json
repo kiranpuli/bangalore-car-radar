@@ -86516,103 +86516,6 @@
     }
   },
   {
-    "id": 32140340,
-    "platform": "Spinny",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Tata",
-    "model": "Altroz",
-    "variant": "Accomplished S Petrol 6DCT",
-    "make_year": 2026,
-    "mileage": 4762,
-    "price": 1112942.0,
-    "orig_retail_price": 1310000,
-    "retail_discount_pct": 15,
-    "fuel_type": "petrol",
-    "transmission": "automatic",
-    "category": "assured",
-    "owners": 1,
-    "rto_code": "TG08",
-    "rto_state": "Telangana",
-    "rto_location": "Medchal / Malkajgiri, Telangana",
-    "rto_status": "local",
-    "rto_note": "Local Telangana (TG08) registration \u2014 smooth RC transfer at local RTA with zero inter-state road tax.",
-    "hub": "Spinny Car Hub, Forum Sujana Mall, Hyderabad",
-    "img": "https://assets.spinny.com/sp-file-system/public/2026-09-27/833fd6fb27a3477fa4821ccbccf7708a/raw/file.JPG",
-    "url": "https://www.spinny.com/buy-used-cars/hyderabad/tata/altroz/accomplished-s-petrol-6dct-2026/32140340/",
-    "deal_score": 99,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Reliable brand backing with steady resale demand",
-    "analysis": {
-      "pros": [
-        "Reliable brand backing with steady resale demand",
-        "Smooth city drivability",
-        "Predictable routine service upkeep"
-      ],
-      "cons": [
-        "Regular periodic maintenance required"
-      ],
-      "maintenance_yr": "\u20b95,500 - \u20b97,500",
-      "retention_pct": 0.72,
-      "est_buyback_2yr": 801318,
-      "total_loss_2yr": 311624.0,
-      "monthly_loss": 12984
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (4k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2026 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "15% savings vs new Hyderabad on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "Certified Assured \u00b7 200-pt mechanical inspection & 1-year warranty",
-        "pts": "+14 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "RTO & Registration Status",
-        "detail": "Local TG08 (Telangana) \u00b7 Clean local transfer, no NOC/re-tax needed",
-        "pts": "+2 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,500 - \u20b97,500 / yr",
-      "ride_comfort": "5-Star safety chassis with doors opening 90 degrees; planted European high-speed stability.",
-      "known_issues": "Naturally aspirated petrol feels relaxed on overtakes; verify clutch cable smoothness.",
-      "bangalore_verdict": "Top choice for safety-conscious buyers wanting a stylish, rock-solid premium hatchback."
-    }
-  },
-  {
     "id": 33074935,
     "platform": "Spinny",
     "city": "Hyderabad",
@@ -364255,6 +364158,103 @@
     }
   },
   {
+    "id": 33231568,
+    "platform": "Spinny",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Hyundai",
+    "model": "Elite i20",
+    "variant": "Asta 1.2 AT",
+    "make_year": 2018,
+    "mileage": 52640,
+    "price": 529000.0,
+    "orig_retail_price": 910000,
+    "retail_discount_pct": 42,
+    "fuel_type": "petrol",
+    "transmission": "automatic",
+    "category": "auction",
+    "owners": 1,
+    "rto_code": "TS03",
+    "rto_state": "Telangana",
+    "rto_location": "Warangal, Telangana",
+    "rto_status": "local",
+    "rto_note": "Local Telangana (TS03) registration \u2014 smooth RC transfer at local RTA with zero inter-state road tax.",
+    "hub": "Spinny Park, Kompally, Hyderabad",
+    "img": "https://assets.spinny.com/sp-file-system/public/2026-10-16/421ad141d62347b3bb64eb0180527d7d/raw/file.JPG",
+    "url": "https://www.spinny.com/buy-used-cars/hyderabad/hyundai/elite-i20/asta-12-at-kompally-2018/33231568/",
+    "deal_score": 82,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Reliable brand backing with steady resale demand",
+    "analysis": {
+      "pros": [
+        "Reliable brand backing with steady resale demand",
+        "Smooth city drivability",
+        "Predictable routine service upkeep"
+      ],
+      "cons": [
+        "Regular periodic maintenance required"
+      ],
+      "maintenance_yr": "\u20b95,500 - \u20b97,500",
+      "retention_pct": 0.65,
+      "est_buyback_2yr": 343850,
+      "total_loss_2yr": 185150.0,
+      "monthly_loss": 7715
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Moderate mileage (52k km) \u00b7 healthy mechanical life",
+        "pts": "+12 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
+        "pts": "+11 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 42% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "Standard verification checklist \u00b7 independent inspection recommended",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "RTO & Registration Status",
+        "detail": "Local TS03 (Telangana) \u00b7 Clean local transfer, no NOC/re-tax needed",
+        "pts": "+2 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 82/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
+      "annual_maintenance": "\u20b96,000 - \u20b98,000 / yr",
+      "ride_comfort": "Solid European-like highway composure and well-damped suspension; comfortable rear bench with rear AC vents.",
+      "known_issues": "Slightly thirsty 1.2L petrol in Silk Board traffic (9-10 km/l); check steering rack end play.",
+      "bangalore_verdict": "Feature-packed premium hatchback that feels like a segment above on Mysore highway road trips."
+    }
+  },
+  {
     "id": 33892480,
     "platform": "Spinny",
     "city": "Hyderabad",
@@ -521087,6 +521087,99 @@
       "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
       "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
       "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": 33832024,
+    "platform": "Spinny",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Tata",
+    "model": "Tiago",
+    "variant": "XZA Plus",
+    "make_year": 2021,
+    "mileage": 94321,
+    "price": 493000.0,
+    "orig_retail_price": 810000,
+    "retail_discount_pct": 39,
+    "fuel_type": "petrol",
+    "transmission": "automatic",
+    "category": "auction",
+    "owners": 1,
+    "rto_code": "TS08",
+    "rto_state": "Telangana",
+    "rto_location": "Medchal / Malkajgiri, Telangana",
+    "rto_status": "local",
+    "rto_note": "Local Telangana (TS08) registration \u2014 smooth RC transfer at local RTA with zero inter-state road tax.",
+    "hub": "Spinny Park, Kompally, Hyderabad",
+    "img": "https://assets.spinny.com/sp-file-system/public/2026-11-16/ad1d5898188849b2970a7496a29e9473/raw/file.JPG",
+    "url": "https://www.spinny.com/buy-used-cars/hyderabad/tata/tiago/xza-plus-kompally-2021/33832024/",
+    "deal_score": 67,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Solid 4-star Global NCAP crash safety",
+    "analysis": {
+      "pros": [
+        "Solid 4-star Global NCAP crash safety",
+        "Best-in-class 8-speaker Harman sound system",
+        "Thick European sheet metal feel"
+      ],
+      "cons": [
+        "3-cylinder Revotron engine vibrates at idle",
+        "Tata service center experience varies",
+        "Clutch has slightly long travel"
+      ],
+      "maintenance_yr": "\u20b95,000 - \u20b96,500",
+      "retention_pct": 0.65,
+      "est_buyback_2yr": 320450,
+      "total_loss_2yr": 172550.0,
+      "monthly_loss": 7190
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (94k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Modern 2021 model \u00b7 BS6 Phase 2 era & updated safety",
+        "pts": "+20 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 39% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "Standard verification checklist \u00b7 independent inspection recommended",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "RTO & Registration Status",
+        "detail": "Local TS08 (Telangana) \u00b7 Clean local transfer, no NOC/re-tax needed",
+        "pts": "+2 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 67/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 18-20 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Solid build quality that feels much safer than Maruti rivals; stable at highway speeds.",
+      "known_issues": "3-cylinder engine vibration at idle; check power window switches and front suspension bushes.",
+      "bangalore_verdict": "Safe, sturdy entry hatchback that offers great value and peace of mind on both city and highway trips."
     }
   },
   {
