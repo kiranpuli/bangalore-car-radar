@@ -693,5 +693,30 @@
     "registration_number": "KA51******",
     "registration_state": "Karnataka",
     "registered_place": "ELECTRONIC CITY  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-jeep-compass-model-s-o-diesel-4x4-at-40d824b4": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2023-kia-carens-x-line-1-5-diesel-at-6-str-bengaluru-eaf9dd7e": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-mahindra-marazzo-m-6-8-str-767f1cbd": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": "JNANABHARATHI  RTO(KA41)"
+  },
+  "https://www.truwo.ai/i/2025-hyundai-i20-i20-n-line-n8-1-0-turbo-mt-e764ad19": {
+    "registration_number": "KA53******",
+    "registration_state": "KA",
+    "registered_place": "KRISHNARAJAPURAM  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2019-honda-wr-v-1-2l-i-vtec-vx-mt-cd789864": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
   }
 }
