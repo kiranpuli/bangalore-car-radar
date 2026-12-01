@@ -1,44 +1,4 @@
 {
-  "https://www.truwo.ai/i/2022-kia-sonet-htx-1-5-b029bedc": {
-    "registration_number": "KA03******",
-    "registration_state": "KA",
-    "registered_place": "BENGALURU EAST  RTO, Karnataka"
-  },
-  "https://www.truwo.ai/i/2022-jeep-compass-model-s-o-diesel-4x4-at-40d824b4": {
-    "registration_number": "KA01******",
-    "registration_state": "KA",
-    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
-  },
-  "https://www.truwo.ai/i/2023-kia-carens-x-line-1-5-diesel-at-6-str-bengaluru-eaf9dd7e": {
-    "registration_number": "KA01******",
-    "registration_state": "KA",
-    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
-  },
-  "https://www.truwo.ai/i/2021-mahindra-marazzo-m-6-8-str-767f1cbd": {
-    "registration_number": "KA41******",
-    "registration_state": "KA",
-    "registered_place": "JNANABHARATHI  RTO(KA41)"
-  },
-  "https://www.truwo.ai/i/2025-hyundai-i20-i20-n-line-n8-1-0-turbo-mt-e764ad19": {
-    "registration_number": "KA53******",
-    "registration_state": "KA",
-    "registered_place": "KRISHNARAJAPURAM  RTO, KARNATAKA"
-  },
-  "https://www.truwo.ai/i/2023-tata-tiago-xza-plus-petrol-2020-2026-bangalore-54727383": {
-    "registration_number": "KA53******",
-    "registration_state": "Karnataka",
-    "registered_place": "KRISHNARAJAPURAM  RTO, KARNATAKA"
-  },
-  "https://www.truwo.ai/i/2022-volkswagen-taigun-topline-1-0-tsi-mt-ee5f8e82": {
-    "registration_number": "KA01******",
-    "registration_state": "KA",
-    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
-  },
-  "https://www.truwo.ai/i/2019-honda-wr-v-1-2l-i-vtec-vx-mt-cd789864": {
-    "registration_number": "KA05******",
-    "registration_state": "KA",
-    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
-  },
   "https://www.truwo.ai/i/2022-honda-amaze-1-2l-i-vtec-vx-2021-2024-bangalore-f55b8b67": {
     "registration_number": "KA19******",
     "registration_state": "Karnataka",
@@ -58,6 +18,11 @@
     "registration_number": "KA05******",
     "registration_state": "KA",
     "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-tata-nexon-ev-xz-plus-lux-b8e0a5ad": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": ""
   },
   "https://www.truwo.ai/i/2024-hyundai-venue-venue-n-line-n6-1-0-turbo-dct-fe4a6dc1": {
     "registration_number": "KA51******",
@@ -454,6 +419,11 @@
     "registration_state": "KA",
     "registered_place": "ELECTRONIC CITY  RTO, KARNATAKA"
   },
+  "https://www.truwo.ai/i/2023-tata-tiago-xza-plus-petrol-2020-2026-bangalore-54727383": {
+    "registration_number": "KA53******",
+    "registration_state": "Karnataka",
+    "registered_place": "KRISHNARAJAPURAM  RTO, KARNATAKA"
+  },
   "https://www.truwo.ai/i/2022-mahindra-xuv300-w6-1-5-diesel-3c9cc75d": {
     "registration_number": "KA50******",
     "registration_state": "KA",
@@ -649,6 +619,11 @@
     "registration_state": "KA",
     "registered_place": "JNANABHARATHI  RTO, KARNATAKA"
   },
+  "https://www.truwo.ai/i/2022-volkswagen-taigun-topline-1-0-tsi-mt-ee5f8e82": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
   "https://www.truwo.ai/i/2025-hyundai-i20-n-line-n8-1-0-turbo-mt-3705ce6d": {
     "registration_number": "25BH*****",
     "registration_state": "KA",
@@ -718,5 +693,30 @@
     "registration_number": "KA51******",
     "registration_state": "Karnataka",
     "registered_place": "ELECTRONIC CITY  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-jeep-compass-model-s-o-diesel-4x4-at-40d824b4": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2023-kia-carens-x-line-1-5-diesel-at-6-str-bengaluru-eaf9dd7e": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-mahindra-marazzo-m-6-8-str-767f1cbd": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": "JNANABHARATHI  RTO(KA41)"
+  },
+  "https://www.truwo.ai/i/2025-hyundai-i20-i20-n-line-n8-1-0-turbo-mt-e764ad19": {
+    "registration_number": "KA53******",
+    "registration_state": "KA",
+    "registered_place": "KRISHNARAJAPURAM  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2019-honda-wr-v-1-2l-i-vtec-vx-mt-cd789864": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
   }
 }

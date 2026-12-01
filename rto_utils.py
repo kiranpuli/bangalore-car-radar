@@ -248,34 +248,3 @@ def parse_rto_info(
         "rto_status": "out_of_state",
         "rto_note": f"Out-of-state vehicle ({code} · {rto_state or prefix}). Keeping it in Bangalore requires Form 28 NOC from {rto_state or prefix} and paying ~14-18% Karnataka Life-Time Road Tax within 12 months.",
     }
-
-
-LOCATION_ZONES = {
-    "bangalore": [
-        ("blr_whitefield", "Whitefield / KR Puram", ["whitefield", "kr puram", "shanti niketan", "vr mall", "hoodi", "mahadevapura", "varthur", "marathahalli", "brookefield", "bhoruka", "itpl", "kadugodi", "kundalahalli"]),
-        ("blr_ecity", "E-City / HSR / Bellandur", ["electronic city", "hsr", "bellandur", "bommasandra", "sarjapur", "hosur road", "singasandra", "kudlu", "haralur", "chandapura", "bommanahalli", "anekal"]),
-        ("blr_central", "Koramangala / Central", ["koramangala", "indiranagar", "mantri", "richmond", "sadashiva", "shivaji", "mg road", "domlur", "ulsoor", "frazer", "benson", "vasanth", "langford", "gandhi nagar", "malleshwaram", "rajamahal", "lavelle", "cunningham", "halasuru", "wilson garden", "shantinagar"]),
-        ("blr_north", "Yelahanka / Hebbal", ["yelahanka", "hebbal", "bellahalli", "jakkur", "sahakar", "thanisandra", "kogilu", "devanahalli", "hennur", "kalyan nagar", "hrbr", "horamavu", "vidyaranyapura", "bagalur", "chikkabanavara", "rt nagar", "sanjay nagar", "banaswadi", "kalkere"]),
-        ("blr_west", "Yeshwanthpur / West", ["yeshwanthpur", "rajaji", "mysore road", "kengeri", "vijayanagar", "kamakshipalya", "basaveshwara", "peenya", "nagarbhavi", "gt world", "vaishnavi", "mahalakshmi", "rr nagar", "rajarajeshwari", "nandini", "tumkur", "dasarahalli", "heggadahalli", "nelamangala"]),
-        ("blr_south", "JP Nagar / South BLR", ["vega mall", "jayanagar", "jp nagar", "banashankari", "btm", "bannerghatta", "arekere", "uttarahalli", "kanakapura", "basavanagudi", "hulimavu", "gottigere", "kumaraswamy", "padmanabhanagar", "begur", "j.p. nagar", "bilekahalli"]),
-    ],
-    "hyderabad": [
-        ("hyd_hitec", "Madhapur / Gachibowli", ["madhapur", "gachibowli", "financial district", "hitec", "kondapur", "ace tech", "nanakramguda", "manikonda", "jubilee hills", "tolichowki", "mehdipatnam", "shaikpet", "raidurg", "film nagar"]),
-        ("hyd_west", "Kukatpally / Miyapur", ["kukatpally", "sujana", "miyapur", "nizampet", "bachupally", "chandanagar", "lingampally", "pragathi", "moosapet", "balkampet", "kphb", "hafeezpet", "madinaguda", "chanda nagar", "ameenpur"]),
-        ("hyd_north", "Kompally / Medchal", ["kompally", "medchal", "jeedimetla", "alwal", "bowenpally", "suchitra", "quthbullapur", "dundigal", "balanagar", "yapral", "sainikpuri", "ecil", "kapra", "as rao nagar", "neredmet"]),
-        ("hyd_central", "Banjara Hills / Central", ["banjara", "gvk", "ameerpet", "begumpet", "somajiguda", "khairatabad", "secunderabad", "himayat", "abids", "kundanbagh", "punjagutta", "panjagutta", "nampally", "tarnaka", "musheerabad", "malkajgiri", "zahra", "venktagiri", "sr nagar", "sanath nagar", "kavadiguda", "kachiguda", "malakpet"]),
-        ("hyd_east", "Uppal / Attapur / East", ["uppal", "dsl virtue", "lb nagar", "attapur", "upperpally", "dilsukhnagar", "nagole", "habsiguda", "nacharam", "vanasthalipuram", "shamshabad", "rajendranagar", "kothapet", "boduppal", "amberpet", "chaitanyapuri", "saroornagar", "hayathnagar", "meerkhanpet"]),
-    ],
-}
-
-
-def classify_location_zone(hub, city_slug="bangalore"):
-    """Classify a listing hub string into a canonical neighborhood zone tuple (zone_id, zone_label)."""
-    city = (city_slug or "bangalore").lower()
-    text = (hub or "").lower()
-    for zone_id, zone_label, keywords in LOCATION_ZONES.get(city, LOCATION_ZONES["bangalore"]):
-        if any(kw in text for kw in keywords):
-            return zone_id, zone_label
-    if city == "hyderabad":
-        return "hyd_other", "Other Hyderabad Areas"
-    return "blr_other", "Other Bangalore Areas"
