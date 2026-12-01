@@ -13,9 +13,30 @@ import re
 import subprocess
 import sys
 import requests
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from rto_utils import parse_rto_info
 
 API_URL = "https://api.spinny.com/v3/api/listing/v7/"
+
+CITY_CONFIG = {
+    "bangalore": {
+        "city_name": "Bangalore",
+        "spinny_city": "bangalore",
+        "cars24_id": "4709",
+        "olx_loc": "4058803",
+        "has_truwo": True,
+        "on_road_mult": 1.0,
+    },
+    "hyderabad": {
+        "city_name": "Hyderabad",
+        "spinny_city": "hyderabad",
+        "cars24_id": "3686",
+        "olx_loc": "4058526",
+        "has_truwo": False,
+        "on_road_mult": 0.98,
+    },
+}
 
 PRESTIGE_MODELS = [
     # German / European
@@ -481,7 +502,7 @@ BRAND_BASE_FALLBACK = {
 _SORTED_ITEMS = sorted(MODEL_ON_ROAD_BASE.items(), key=lambda x: len(x[0]), reverse=True)
 
 
-def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_type=None, price=0):
+def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_type=None, price=0, city_slug="bangalore"):
     m_clean = (model or "").lower().strip()
     make_clean = (make or "").lower().strip()
     v_clean = (variant or "").lower().strip()
@@ -547,7 +568,8 @@ def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_ty
     if "diesel" in f_lower or "diesel" in full_text:
         f_mult = 1.07
 
-    est = base * yr_mult * v_mult * t_mult * f_mult
+    city_mult = CITY_CONFIG.get((city_slug or "bangalore").lower(), {}).get("on_road_mult", 1.0)
+    est = base * yr_mult * v_mult * t_mult * f_mult * city_mult
     est = round(est / 10000) * 10000
 
     p = price or 0
@@ -595,7 +617,9 @@ def is_prestige_car(car):
     return any(rm in make for rm in reputable_makes)
 
 
-def enrich_cars(cars):
+def enrich_cars(cars, city_slug="bangalore"):
+    city_cfg = CITY_CONFIG.get((city_slug or "bangalore").lower(), CITY_CONFIG["bangalore"])
+    city_name = city_cfg["city_name"]
     cleaned = []
     for c in cars:
         model_name = (c.get("model") or "").lower()
@@ -625,9 +649,14 @@ def enrich_cars(cars):
         total_loss_2yr = price - retention_val
         monthly_loss = round(total_loss_2yr / 24)
 
-        # Original Bangalore on-road benchmark calculation
-        orig_retail = estimate_bangalore_on_road(c.get("make"), c.get("model"), c.get("variant"), year, c.get("transmission"), c.get("fuel_type"), price)
+        # Original on-road benchmark calculation
+        orig_retail = estimate_bangalore_on_road(
+            c.get("make"), c.get("model"), c.get("variant"), year,
+            c.get("transmission"), c.get("fuel_type"), price, city_slug=city_slug
+        )
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
+
+        rto_info = parse_rto_info(raw_rto=c.get("rto"), city_slug=city_slug, year=year)
 
         # Objective Deal Quality Scoring (0 - 100)
         score = 45
@@ -647,6 +676,9 @@ def enrich_cars(cars):
 
         # Value density bonus (low km relative to age)
         if year >= 2018 and km <= 40000: score += 6
+
+        if rto_info["rto_status"] == "out_of_state":
+            score -= 10
 
         final_score = min(99, max(40, score))
         if final_score >= 80:
@@ -668,6 +700,8 @@ def enrich_cars(cars):
         cleaned.append({
             "id": c.get("id"),
             "platform": "Spinny",
+            "city": city_name,
+            "city_slug": city_slug,
             "make": c.get("make"),
             "model": c.get("model"),
             "variant": c.get("variant"),
@@ -680,7 +714,12 @@ def enrich_cars(cars):
             "transmission": c.get("transmission"),
             "category": tier,
             "owners": owners,
-            "hub": c.get("hub") or "Bangalore Hub",
+            "rto_code": rto_info["rto_code"],
+            "rto_state": rto_info["rto_state"],
+            "rto_location": rto_info["rto_location"],
+            "rto_status": rto_info["rto_status"],
+            "rto_note": rto_info["rto_note"],
+            "hub": c.get("hub") or f"{city_name} Hub",
             "img": extract_car_image(c),
             "url": f"https://www.spinny.com{c.get('permanent_url', '')}",
             "deal_score": final_score,
@@ -829,7 +868,9 @@ def fetch_cars24_cars(city_id="4709", max_pages=80, max_price=None):
     return cars
 
 
-def enrich_cars24(cars):
+def enrich_cars24(cars, city_slug="bangalore"):
+    city_cfg = CITY_CONFIG.get((city_slug or "bangalore").lower(), CITY_CONFIG["bangalore"])
+    city_name = city_cfg["city_name"]
     cleaned = []
     for c in cars:
         make = c.get("make") or ""
@@ -865,8 +906,18 @@ def enrich_cars24(cars):
         monthly_loss = round(total_loss_2yr / 24)
 
         fuel = c.get("fuelType") or "Petrol"
-        orig_retail = estimate_bangalore_on_road(make, model, variant, year, (c.get("transmissionType") or {}).get("value"), fuel, price)
+        orig_retail = estimate_bangalore_on_road(
+            make, model, variant, year,
+            (c.get("transmissionType") or {}).get("value"), fuel, price, city_slug=city_slug
+        )
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
+
+        rto_info = parse_rto_info(
+            raw_rto=c.get("cityRto"),
+            masked_reg=c.get("maskedRegNum"),
+            city_slug=city_slug,
+            year=year,
+        )
 
         score = 45
         if km <= 25000: score += 24
@@ -883,6 +934,9 @@ def enrich_cars24(cars):
 
         if is_assured: score += 15
         if year >= 2018 and km <= 40000: score += 6
+
+        if rto_info["rto_status"] == "out_of_state":
+            score -= 10
 
         final_score = min(99, max(40, score))
         deal_grade = "TOP DEAL" if final_score >= 80 else ("VALUE PICK" if final_score >= 68 else "FAIR")
@@ -917,6 +971,8 @@ def enrich_cars24(cars):
         cleaned.append({
             "id": f"c24_{c.get('appointmentId')}",
             "platform": "Cars24",
+            "city": city_name,
+            "city_slug": city_slug,
             "make": make,
             "model": model,
             "variant": variant,
@@ -929,7 +985,12 @@ def enrich_cars24(cars):
             "transmission": (c.get("transmissionType") or {}).get("value") or "Manual",
             "category": tier,
             "owners": owners,
-            "hub": (c.get("address") or {}).get("locality") or "Cars24 Bangalore Hub",
+            "rto_code": rto_info["rto_code"],
+            "rto_state": rto_info["rto_state"],
+            "rto_location": rto_info["rto_location"],
+            "rto_status": rto_info["rto_status"],
+            "rto_note": rto_info["rto_note"],
+            "hub": (c.get("address") or {}).get("locality") or f"Cars24 {city_name} Hub",
             "img": img_url,
             "url": f"https://www.cars24.com/{c.get('cdpRelativeUrl', '')}",
             "deal_score": final_score,
@@ -1045,7 +1106,71 @@ def fetch_truwo_cars(max_price=None):
     return filtered
 
 
-def enrich_truwo(cars):
+def _fetch_truwo_rto_entry(url):
+    """Fetch registration_number, registration_state, registered_place from a Truwo detail page."""
+    if not url or "truwo.ai/i/" not in url:
+        return {}
+    try:
+        try:
+            from scrapling.fetchers import Fetcher
+            res = Fetcher.get(url, timeout=10)
+            html = res.body.decode("utf-8", errors="ignore") if hasattr(res, "body") else (res.html_content or "")
+        except Exception:
+            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            html = r.text
+        m_num = re.search(r'\\?"registration_number\\?"\s*:\s*\\?"([^"\\]+)', html)
+        m_st = re.search(r'\\?"registration_state\\?"\s*:\s*\\?"([^"\\]+)', html)
+        m_pl = re.search(r'\\?"registered_place\\?"\s*:\s*\\?"([^"\\]+)', html)
+        return {
+            "registration_number": m_num.group(1) if m_num else "",
+            "registration_state": m_st.group(1) if m_st else "",
+            "registered_place": m_pl.group(1) if m_pl else "",
+        }
+    except Exception:
+        return {}
+
+
+def _attach_truwo_rtos(cars):
+    """Attach Truwo RTO metadata using a persistent cache so only new listings are fetched."""
+    cur_dir = os.path.dirname(os.path.abspath(__file__))
+    cache_path = os.path.join(cur_dir, "truwo_rto_cache.json")
+    cache = {}
+    if os.path.exists(cache_path):
+        try:
+            with open(cache_path) as f:
+                cache = json.load(f)
+        except Exception:
+            cache = {}
+
+    urls_to_fetch = []
+    for c in cars:
+        slug = c.get("slug")
+        url = c.get("url") or (f"https://www.truwo.ai/i/{slug}" if slug else "")
+        if url and url not in cache:
+            urls_to_fetch.append(url)
+
+    if urls_to_fetch:
+        with ThreadPoolExecutor(max_workers=10) as ex:
+            for url, entry in zip(urls_to_fetch, ex.map(_fetch_truwo_rto_entry, urls_to_fetch)):
+                if entry:
+                    cache[url] = entry
+        try:
+            with open(cache_path, "w") as f:
+                json.dump(cache, f, indent=2)
+        except Exception:
+            pass
+
+    for c in cars:
+        slug = c.get("slug")
+        url = c.get("url") or (f"https://www.truwo.ai/i/{slug}" if slug else "")
+        if url and url in cache:
+            c["_rto_meta"] = cache[url]
+
+
+def enrich_truwo(cars, city_slug="bangalore"):
+    city_cfg = CITY_CONFIG.get((city_slug or "bangalore").lower(), CITY_CONFIG["bangalore"])
+    city_name = city_cfg["city_name"]
+    _attach_truwo_rtos(cars)
     cleaned = []
     for c in cars:
         make = c.get("make") or ""
@@ -1107,8 +1232,19 @@ def enrich_truwo(cars):
         else:
             fuel = raw_fuel.capitalize()
 
-        orig_retail = estimate_bangalore_on_road(make, model, variant, year, transmission, fuel, price)
+        orig_retail = estimate_bangalore_on_road(
+            make, model, variant, year, transmission, fuel, price, city_slug=city_slug
+        )
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
+
+        rto_meta = c.get("_rto_meta") or {}
+        rto_info = parse_rto_info(
+            raw_rto=rto_meta.get("registration_number"),
+            city_slug=city_slug,
+            year=year,
+            registered_place=rto_meta.get("registered_place"),
+            registration_state=rto_meta.get("registration_state"),
+        )
 
         # Deal score calculation
         score = 48  # Direct owner verified baseline
@@ -1131,14 +1267,17 @@ def enrich_truwo(cars):
         if dealer_p > price and (dealer_p - price) >= 50000:
             score += 4
 
+        if rto_info["rto_status"] == "out_of_state":
+            score -= 10
+
         final_score = min(99, max(40, score))
         deal_grade = "TOP DEAL" if final_score >= 80 else ("VALUE PICK" if final_score >= 68 else "FAIR")
 
         pros = matched.get("pros", [])
         verdict = pros[0] if pros else "Inspected direct-owner vehicle benchmarked below dealer price."
 
-        locality = c.get("locality") or c.get("area") or "Bangalore"
-        hub = f"{locality}, Bangalore" if "bangalore" not in locality.lower() else locality
+        locality = c.get("locality") or c.get("area") or city_name
+        hub = f"{locality}, {city_name}" if city_name.lower() not in locality.lower() else locality
 
         img_url = c.get("hero_photo") or c.get("image")
         slug = c.get("slug")
@@ -1148,6 +1287,8 @@ def enrich_truwo(cars):
         cleaned.append({
             "id": f"truwo_{cid}",
             "platform": "Truwo",
+            "city": city_name,
+            "city_slug": city_slug,
             "make": make,
             "model": model,
             "variant": variant,
@@ -1161,6 +1302,11 @@ def enrich_truwo(cars):
             "transmission": transmission,
             "category": tier,
             "owners": 1,
+            "rto_code": rto_info["rto_code"],
+            "rto_state": rto_info["rto_state"],
+            "rto_location": rto_info["rto_location"],
+            "rto_status": rto_info["rto_status"],
+            "rto_note": rto_info["rto_note"],
             "hub": hub,
             "img": img_url,
             "url": url,
@@ -1180,7 +1326,7 @@ def enrich_truwo(cars):
         })
     return cleaned
 
-def fetch_olx_cars(max_pages=15, max_price=None, make=None):
+def fetch_olx_cars(max_pages=15, max_price=None, make=None, location_id="4058803", default_city="Bangalore"):
     headers = {
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
@@ -1196,7 +1342,7 @@ def fetch_olx_cars(max_pages=15, max_price=None, make=None):
         Fetcher = None
 
     for page in range(max_pages):
-        url = f"https://www.olx.in/api/relevance/v4/search?category=84&facet_limit=1000&location=4058803&location_facet_limit=40&platform=web-desktop&pttEnabled=true&relaxedFilters=true&size=40&user=anonymous&lang=en-IN&page={page}{price_param}{make_param}"
+        url = f"https://www.olx.in/api/relevance/v4/search?category=84&facet_limit=1000&location={location_id}&location_facet_limit=40&platform=web-desktop&pttEnabled=true&relaxedFilters=true&size=40&user=anonymous&lang=en-IN&page={page}{price_param}{make_param}"
         try:
             if Fetcher:
                 res = Fetcher.get(url, headers=headers, timeout=15)
@@ -1238,7 +1384,7 @@ def fetch_olx_cars(max_pages=15, max_price=None, make=None):
                         params[k] = v
 
                 loc = it.get("locations_resolved") or {}
-                subloc = loc.get("SUBLOCALITY_LEVEL_1_name") or "Bangalore"
+                subloc = loc.get("SUBLOCALITY_LEVEL_1_name") or loc.get("ADMIN_LEVEL_3_name") or default_city
 
                 imgs = [img.get("url") for img in it.get("images", []) if img.get("url")]
                 hero_img = imgs[0] if imgs else ""
@@ -1248,6 +1394,7 @@ def fetch_olx_cars(max_pages=15, max_price=None, make=None):
                 cars.append({
                     "id": ad_id,
                     "title": it.get("title", ""),
+                    "description": it.get("description", ""),
                     "price": float(raw_price),
                     "params": params,
                     "sublocality": subloc,
@@ -1263,7 +1410,9 @@ def fetch_olx_cars(max_pages=15, max_price=None, make=None):
     return cars
 
 
-def enrich_olx(cars):
+def enrich_olx(cars, city_slug="bangalore"):
+    city_cfg = CITY_CONFIG.get((city_slug or "bangalore").lower(), CITY_CONFIG["bangalore"])
+    city_name = city_cfg["city_name"]
     cleaned = []
     for c in cars:
         params = c.get("params", {})
@@ -1313,7 +1462,7 @@ def enrich_olx(cars):
                 break
         if not matched:
             matched = {
-                "pros": ["Direct seller listing with zero platform surcharge", "Real-world negotiation margin in Bangalore local market", "Complete maintenance and service history reviewable with owner"],
+                "pros": [f"Direct seller listing with zero platform surcharge", f"Real-world negotiation margin in {city_name} local market", "Complete maintenance and service history reviewable with owner"],
                 "cons": ["Direct buyer-seller diligence and RTO name transfer verification recommended"],
                 "maintenance_yr": "₹6,000 - ₹9,000",
                 "retention_pct": 0.68,
@@ -1328,8 +1477,16 @@ def enrich_olx(cars):
         total_loss_2yr = price - retention_val
         monthly_loss = round(total_loss_2yr / 24)
 
-        orig_retail = estimate_bangalore_on_road(make, model, variant, year, transmission, fuel, price)
+        orig_retail = estimate_bangalore_on_road(
+            make, model, variant, year, transmission, fuel, price, city_slug=city_slug
+        )
         retail_discount_pct = max(5, min(85, round((1.0 - (price / orig_retail)) * 100)))
+
+        rto_info = parse_rto_info(
+            fallback_text=f"{c.get('title', '')} {c.get('description', '')}",
+            city_slug=city_slug,
+            year=year,
+        )
 
         score = 44
         if km <= 25000: score += 24
@@ -1348,11 +1505,14 @@ def enrich_olx(cars):
         if not is_business: score += 5
         if year >= 2018 and km <= 40000: score += 5
 
+        if rto_info["rto_status"] == "out_of_state":
+            score -= 10
+
         final_score = min(99, max(40, score))
         deal_grade = "TOP DEAL" if final_score >= 80 else ("VALUE PICK" if final_score >= 68 else "FAIR")
 
         breakdown = [
-            {"pillar": "Base Inventory Baseline", "detail": "Direct Bangalore classified listing", "pts": "+40 pts", "type": "base"}
+            {"pillar": "Base Inventory Baseline", "detail": f"Direct {city_name} classified listing", "pts": "+40 pts", "type": "base"}
         ]
         if km <= 35000:
             breakdown.append({"pillar": "Odometer & Engine Wear", "detail": f"Low mileage ({km//1000}k km) · well below market wear", "pts": "+18 pts", "type": "pos"})
@@ -1377,22 +1537,27 @@ def enrich_olx(cars):
         if not is_business:
             breakdown.append({"pillar": "Direct Seller Liquidity", "detail": "Private seller deal · zero dealership inventory markup", "pts": "+5 pts", "type": "pos"})
 
+        if rto_info["rto_status"] == "out_of_state":
+            breakdown.append({"pillar": "Out-of-State RTO Risk", "detail": f"{rto_info['rto_code']} ({rto_info['rto_state']}) — Form 28 NOC & local tax risk", "pts": "-10 pts", "type": "neg"})
+
         rationale_reasons = []
         if km <= 35000: rationale_reasons.append("low odometer wear")
         if year >= 2019: rationale_reasons.append("recent generation")
         if retail_discount_pct >= 30: rationale_reasons.append("strong depreciation arbitrage")
         if not is_business: rationale_reasons.append("private seller value pricing")
-        score_rationale = f"Rated {final_score}/100 primarily driven by " + (", ".join(rationale_reasons) if rationale_reasons else "Bangalore market pricing and mechanical baseline") + "."
+        score_rationale = f"Rated {final_score}/100 primarily driven by " + (", ".join(rationale_reasons) if rationale_reasons else f"{city_name} market pricing and mechanical baseline") + "."
 
         pros = matched.get("pros", [])
         verdict = pros[0] if pros else "Direct private seller listing with high price arbitrage."
 
-        subloc = c.get("sublocality") or "Bangalore"
-        hub = f"{subloc}, Bangalore" if "bangalore" not in subloc.lower() else subloc
+        subloc = c.get("sublocality") or city_name
+        hub = f"{subloc}, {city_name}" if city_name.lower() not in subloc.lower() else subloc
 
         cleaned.append({
             "id": f"olx_{c['id']}",
             "platform": "OLX",
+            "city": city_name,
+            "city_slug": city_slug,
             "make": make,
             "model": model,
             "variant": variant,
@@ -1405,6 +1570,11 @@ def enrich_olx(cars):
             "transmission": transmission,
             "category": "direct_owner" if not is_business else "dealer",
             "owners": owners,
+            "rto_code": rto_info["rto_code"],
+            "rto_state": rto_info["rto_state"],
+            "rto_location": rto_info["rto_location"],
+            "rto_status": rto_info["rto_status"],
+            "rto_note": rto_info["rto_note"],
             "hub": hub,
             "img": c.get("hero_img") or "",
             "url": c.get("ad_url") or f"https://www.olx.in/item/iid-{c['id']}",
@@ -1456,43 +1626,64 @@ def update_deals_html(cleaned_cars):
         subprocess.run([sys.executable, script_path], capture_output=True)
 
 
-def run_monitor(city="bangalore", max_price=None):
-    cache_file = get_cache_file(city)
-    seen_ids = load_seen_ids(cache_file)
-    is_initial_run = len(seen_ids) == 0
+def run_city_scrape(city_slug, max_price=None):
+    cfg = CITY_CONFIG.get(city_slug, CITY_CONFIG["bangalore"])
+    city_name = cfg["city_name"]
 
-    print(f"[{datetime.now()}] Fetching Bangalore cars from Spinny API...")
-    spinny_matching = fetch_cheapest_cars(city=city, max_price=max_price)
-    cleaned_spinny = enrich_cars(spinny_matching)
-    print(f"[{datetime.now()}] Fetched {len(cleaned_spinny)} Spinny cars.")
+    print(f"[{datetime.now()}] Fetching {city_name} cars from Spinny API...")
+    spinny_matching = fetch_cheapest_cars(city=cfg["spinny_city"], max_price=max_price)
+    cleaned_spinny = enrich_cars(spinny_matching, city_slug=city_slug)
+    print(f"[{datetime.now()}] Fetched {len(cleaned_spinny)} Spinny {city_name} cars.")
 
-    print(f"[{datetime.now()}] Fetching Bangalore cars from Cars24 API (REA reverse-engineered)...")
-    cars24_raw = fetch_cars24_cars(city_id="4709", max_pages=75, max_price=max_price)
-    cleaned_cars24 = enrich_cars24(cars24_raw)
-    print(f"[{datetime.now()}] Fetched {len(cleaned_cars24)} Cars24 cars.")
+    print(f"[{datetime.now()}] Fetching {city_name} cars from Cars24 API...")
+    cars24_raw = fetch_cars24_cars(city_id=cfg["cars24_id"], max_pages=75, max_price=max_price)
+    cleaned_cars24 = enrich_cars24(cars24_raw, city_slug=city_slug)
+    print(f"[{datetime.now()}] Fetched {len(cleaned_cars24)} Cars24 {city_name} cars.")
 
-    print(f"[{datetime.now()}] Fetching Bangalore cars from Truwo (Direct Owner Verified)...")
-    truwo_raw = fetch_truwo_cars(max_price=max_price)
-    cleaned_truwo = enrich_truwo(truwo_raw)
-    print(f"[{datetime.now()}] Fetched {len(cleaned_truwo)} Truwo cars.")
+    cleaned_truwo = []
+    if cfg.get("has_truwo"):
+        print(f"[{datetime.now()}] Fetching {city_name} cars from Truwo (Direct Owner Verified)...")
+        truwo_raw = fetch_truwo_cars(max_price=max_price)
+        cleaned_truwo = enrich_truwo(truwo_raw, city_slug=city_slug)
+        print(f"[{datetime.now()}] Fetched {len(cleaned_truwo)} Truwo {city_name} cars.")
 
-    print(f"[{datetime.now()}] Fetching Bangalore cars from OLX API (Direct Seller Classifieds)...")
-    olx_raw = fetch_olx_cars(max_pages=15, max_price=max_price)
-    cleaned_olx = enrich_olx(olx_raw)
-    print(f"[{datetime.now()}] Fetched {len(cleaned_olx)} OLX cars.")
+    print(f"[{datetime.now()}] Fetching {city_name} cars from OLX API (Direct Seller Classifieds)...")
+    olx_raw = fetch_olx_cars(max_pages=12, max_price=max_price, location_id=cfg["olx_loc"], default_city=city_name)
+    cleaned_olx = enrich_olx(olx_raw, city_slug=city_slug)
+    print(f"[{datetime.now()}] Fetched {len(cleaned_olx)} OLX {city_name} cars.")
 
-    print(f"[{datetime.now()}] Fetching Bangalore BMW inventory from OLX API (Targeted Luxury Pipeline)...")
-    olx_bmw_raw = fetch_olx_cars(max_pages=4, make="bmw")
-    cleaned_olx_bmw = enrich_olx(olx_bmw_raw)
-    print(f"[{datetime.now()}] Fetched {len(cleaned_olx_bmw)} targeted BMW cars from OLX.")
+    print(f"[{datetime.now()}] Fetching {city_name} BMW inventory from OLX API...")
+    olx_bmw_raw = fetch_olx_cars(max_pages=3, make="bmw", location_id=cfg["olx_loc"], default_city=city_name)
+    cleaned_olx_bmw = enrich_olx(olx_bmw_raw, city_slug=city_slug)
+    print(f"[{datetime.now()}] Fetched {len(cleaned_olx_bmw)} targeted BMW cars from OLX ({city_name}).")
 
-    # Deduplicate OLX inventory by ad id
     olx_dedup_map = {}
     for c in (cleaned_olx + cleaned_olx_bmw):
         olx_dedup_map[c.get("id")] = c
     total_olx = list(olx_dedup_map.values())
 
-    combined_cars = cleaned_spinny + cleaned_cars24 + cleaned_truwo + total_olx
+    city_cars = cleaned_spinny + cleaned_cars24 + cleaned_truwo + total_olx
+    return city_cars, len(cleaned_spinny), len(cleaned_cars24), len(cleaned_truwo), len(total_olx)
+
+
+def run_monitor(city="all", max_price=None):
+    target_cities = ["bangalore", "hyderabad"] if city == "all" else [city.lower()]
+    cache_file = get_cache_file(city)
+    seen_ids = load_seen_ids(cache_file)
+    is_initial_run = len(seen_ids) == 0
+
+    combined_map = {}
+    totals = {"spinny": 0, "cars24": 0, "truwo": 0, "olx": 0}
+    for c_slug in target_cities:
+        city_cars, s_cnt, c24_cnt, t_cnt, o_cnt = run_city_scrape(c_slug, max_price=max_price)
+        totals["spinny"] += s_cnt
+        totals["cars24"] += c24_cnt
+        totals["truwo"] += t_cnt
+        totals["olx"] += o_cnt
+        for car in city_cars:
+            combined_map[str(car.get("id"))] = car
+
+    combined_cars = list(combined_map.values())
     combined_cars.sort(key=lambda x: x.get("deal_score", 0), reverse=True)
 
     new_cars = []
@@ -1508,13 +1699,16 @@ def run_monitor(city="bangalore", max_price=None):
     update_deals_html(combined_cars)
 
     price_label = f"<= ₹{max_price//100000}L" if (max_price and max_price > 0) else "All Budgets"
-    print(f"[{datetime.now()}] === Bangalore Combined Deals Screener ({price_label}) — Found {len(combined_cars)} Cars ({len(cleaned_spinny)} Spinny + {len(cleaned_cars24)} Cars24 + {len(cleaned_truwo)} Truwo + {len(total_olx)} OLX) ===")
+    city_label = "Bangalore & Hyderabad" if city == "all" else city.title()
+    print(f"[{datetime.now()}] === {city_label} Combined Deals Screener ({price_label}) — Found {len(combined_cars)} Cars ({totals['spinny']} Spinny + {totals['cars24']} Cars24 + {totals['truwo']} Truwo + {totals['olx']} OLX) ===")
     for idx, car in enumerate(combined_cars[:5], 1):
         title = f"{car.get('make_year')} {car.get('make')} {car.get('model')} {car.get('variant')}"
         price = f"₹{int(car.get('price', 0)):,}"
         km = f"{car.get('mileage', 0):,} km"
+        rto = car.get('rto_code') or 'Check RC'
+        c_city = car.get('city', 'Bangalore')
         url = car.get('url', '')
-        print(f"{idx}. {title} | {price} | {km}\n   {url}")
+        print(f"{idx}. [{c_city} · {rto}] {title} | {price} | {km}\n   {url}")
 
     good_deals = [c for c in new_cars if is_good_deal(c)]
     if good_deals:
@@ -1524,18 +1718,19 @@ def run_monitor(city="bangalore", max_price=None):
             price_l = f"₹{d.get('price')/100000:.2f}L"
             km_k = f"{d.get('mileage')//1000}k km"
             plat = d.get('platform', 'Spinny')
+            c_city = d.get('city', 'Bangalore')
             score = d.get('deal_score', 0)
             url = d.get('url', '')
-            notify_mac(f"Top {plat} Deal Alert!", f"{title} for {price_l} ({km_k}, Score {score})")
-            send_mobile_push(f"Top {plat} Deal: {title}", f"{price_l} · {km_k} · Score {score}/100", click_url=url)
+            notify_mac(f"Top {c_city} {plat} Deal!", f"{title} for {price_l} ({km_k}, Score {score})")
+            send_mobile_push(f"Top {c_city} Deal: {title}", f"{price_l} · {km_k} · Score {score}/100 ({plat})", click_url=url)
         print(f"[{datetime.now()}] Alert & mobile push dispatched for {len(good_deals)} high-conviction deal(s).")
     elif not is_initial_run:
         print(f"[{datetime.now()}] Inventory refreshed. No new qualifying top deals (< ₹4L, Score 80+).")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Bangalore Used Car Deals Screener & Monitor")
-    parser.add_argument("--city", default="bangalore", help="Target city")
+    parser = argparse.ArgumentParser(description="Bangalore & Hyderabad Used Car Deals Screener & Monitor")
+    parser.add_argument("--city", default="all", help="Target city: bangalore, hyderabad, or all")
     parser.add_argument("--max-price", type=int, default=0, help="Max budget threshold (0 for unlimited)")
     parser.add_argument("--test-notify", action="store_true", help="Dispatch a test macOS notification")
     parser.add_argument("--test-push", action="store_true", help="Dispatch a test mobile push notification via ntfy")

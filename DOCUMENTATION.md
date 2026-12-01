@@ -88,7 +88,8 @@ The dashboard provides a responsive, dual-mode filter architecture designed for 
 - **Light & Dark Theme Toggle:** Theme toggle available on both mobile header and desktop nav.
 
 ### Desktop Viewport (≥ 768px): Symmetrical Filter Deck
-- **⌘K Command Menu:** Keyboard-accessible command palette with instant quick choices (*🔥 Top Deals*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage*, *1st Owner*, *Brand Shortcuts*).
+- **⌘K Command Menu:** Keyboard-accessible command palette with instant quick choices (*🏙️ Bangalore Only*, *🕌 Hyderabad Only*, *🏛️ Local State RTO Only*, *🔥 Top Deals*, *Under ₹4 Lakh*, *Automatic Cars*, *Low Mileage*, *1st Owner*, *Brand Shortcuts*).
+- **City Switcher & RTO Compliance Panel:** 1-tap city scope (`All Cities`, `Bangalore`, `Hyderabad`) plus a dedicated `🏛️ RTO & State Check` panel separating `Local RTO` (`KA` / `TS` / `TG` / legacy pre-2014 HYD `AP`), `BH Series`, `Out-of-State` (`-12 pts` tax/NOC risk), and `Check RC` listings.
 - **Deal Quality & Value Panel:** Dedicated filter panel with real-time inventory counts for `🔥 Top Deals (80+)`, `🛡️ Certified Assured`, and `💰 50%+ Off New`.
 - **On-Road Savings % Panel:** Direct savings tier selector (`20%+`, `35%+`, `50%+` savings vs Bangalore brand new on-road price).
 - **Ownership History Panel:** Direct ownership filter with counts for `🥇 1st Owner`, `🥈 2nd Owner`, and `🥉 3+ Owners`.

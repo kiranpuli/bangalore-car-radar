@@ -15,12 +15,12 @@ fi
 git fetch origin main 2>/dev/null || true
 git pull --rebase origin main 2>/dev/null || true
 
-echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting hourly car monitor sweep..."
-/opt/homebrew/anaconda3/bin/python3 spinny_checker.py --city bangalore --max-price 0
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting hourly car monitor sweep (Bangalore + Hyderabad)..."
+/opt/homebrew/anaconda3/bin/python3 spinny_checker.py --city all --max-price 0
 
-if [[ -n $(git status --porcelain clean_bangalore_cars.json deals.html index.html) ]]; then
+if [[ -n $(git status --porcelain clean_bangalore_cars.json deals.html index.html truwo_rto_cache.json) ]]; then
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Changes detected. Committing and pushing to website..."
-    git add clean_bangalore_cars.json deals.html index.html latest_alerts.json
+    git add clean_bangalore_cars.json deals.html index.html latest_alerts.json truwo_rto_cache.json
     git commit -m "chore(auto): hourly deals sync [$(date '+%Y-%m-%d %H:%M')]"
     git pull --rebase origin main 2>/dev/null || true
     git push origin main

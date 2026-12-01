@@ -29,12 +29,13 @@ Buying a used car in Bangalore usually means opening 4 different apps every day,
 
 Bangalore Car Radar solves that in one clean screen:
 
-| Traditional Car Shopping | Bangalore Car Radar |
+| Traditional Car Shopping | BLR · HYD Car Radar |
 | :--- | :--- |
-| ❌ Jumping between Spinny, Cars24, Truwo & OLX tabs every day | ✅ **4,000+ verified Bangalore cars unified into one high-speed dashboard** |
+| ❌ Jumping between Spinny, Cars24, Truwo & OLX tabs every day | ✅ **7,500+ verified Bangalore & Hyderabad cars unified into one dashboard** |
+| ❌ Buying an out-of-state car by accident (`UP16`, `HR26`, `AP39`) | ✅ **Live RTO badges (`KA51`, `TS10`, `Out-of-State`), `-12 pts` tax risk penalty & Form 28 alerts** |
 | ❌ Paying dealer markups of ₹1,00,000 to ₹1,50,000 | ✅ **Honest price ratings spotlighting true bargains under ₹4 Lakh** |
 | ❌ Hidden multi-owner history or unverified registration | ✅ **Transparent ownership pills (1st Owner, 2nd Owner) and multi-select filter** |
-| ❌ Hidden unpaid traffic fines or active bank loans discovered late | ✅ **Direct 1-tap links to official Bangalore Police (BTP) & Parivahan checks** |
+| ❌ Hidden unpaid traffic fines or active bank loans discovered late | ✅ **Direct 1-tap links to BTP, Telangana e-Challan, RTA & Parivahan checks** |
 | ❌ Guessing future maintenance bills and resale value | ✅ **Transparent 2-year estimated resale value and yearly service budgets** |
 | ❌ Missing good cars because someone else saw them first | ✅ **Free instant push notifications straight to your phone (Android & iOS)** |
 

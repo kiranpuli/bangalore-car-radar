@@ -13,6 +13,7 @@ Visual System:
 import json
 import os
 import shutil
+from rto_utils import parse_rto_info
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 json_path = os.path.join(DIR, "clean_bangalore_cars.json")
@@ -47,6 +48,8 @@ spinny_total = len([c for c in cars if c.get('platform') == 'Spinny'])
 cars24_total = len([c for c in cars if c.get('platform') == 'Cars24'])
 truwo_total = len([c for c in cars if c.get('platform') == 'Truwo'])
 olx_total = len([c for c in cars if c.get('platform') == 'OLX'])
+blr_total = len([c for c in cars if (c.get('city_slug') or 'bangalore') == 'bangalore'])
+hyd_total = len([c for c in cars if c.get('city_slug') == 'hyderabad'])
 
 import re
 
@@ -173,7 +176,7 @@ BRAND_BASE_FALLBACK = {
 _SORTED_ITEMS = sorted(MODEL_ON_ROAD_BASE.items(), key=lambda x: len(x[0]), reverse=True)
 
 
-def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_type=None, price=0):
+def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_type=None, price=0, city_slug="bangalore"):
     m_clean = (model or "").lower().strip()
     make_clean = (make or "").lower().strip()
     v_clean = (variant or "").lower().strip()
@@ -247,7 +250,8 @@ def estimate_bangalore_on_road(make, model, variant, year, transmission, fuel_ty
     if "diesel" in f_lower or "diesel" in full_text:
         f_mult = 1.07
 
-    est = base * yr_mult * v_mult * t_mult * f_mult
+    city_mult = 0.98 if (city_slug or "").lower() == "hyderabad" else 1.0
+    est = base * yr_mult * v_mult * t_mult * f_mult * city_mult
     est = round(est / 10000) * 10000
 
     # Ensure on-road is strictly above used car asking price
@@ -484,7 +488,8 @@ def calculate_score_and_breakdown(car, orig_retail, discount_pct):
         "type": "pos" if yr_pts > 0 else "neg"
     })
 
-    # 3. Price Discount vs New Bangalore On-Road Price
+    # 3. Price Discount vs New City On-Road Price
+    city_name = car.get("city") or "Bangalore"
     if discount_pct >= 55:
         disc_pts = 18
         disc_desc = f"Steep {discount_pct}% discount vs ₹{orig_retail/100000:.2f}L new on-road price"
@@ -493,12 +498,12 @@ def calculate_score_and_breakdown(car, orig_retail, discount_pct):
         disc_desc = f"High {discount_pct}% savings vs ₹{orig_retail/100000:.2f}L new on-road price"
     elif discount_pct >= 35:
         disc_pts = 9
-        disc_desc = f"Healthy {discount_pct}% savings from new Bangalore on-road price"
+        disc_desc = f"Healthy {discount_pct}% savings from new {city_name} on-road price"
     else:
         disc_pts = 4
-        disc_desc = f"{discount_pct}% savings vs new Bangalore on-road price"
+        disc_desc = f"{discount_pct}% savings vs new {city_name} on-road price"
     factors.append({
-        "pillar": "Bangalore On-Road Price Savings",
+        "pillar": f"{city_name} On-Road Price Savings",
         "detail": disc_desc,
         "pts": f"+{disc_pts} pts",
         "type": "pos"
@@ -541,14 +546,44 @@ def calculate_score_and_breakdown(car, orig_retail, discount_pct):
             sweet_reasons.append(f"₹{dealer_save//1000}k below local dealer price")
     if extra_pts > 0:
         factors.append({
-            "pillar": "Bangalore Popular Demand",
+            "pillar": f"{city_name} Popular Demand",
             "detail": f"Great combination: {', '.join(sweet_reasons)}",
             "pts": f"+{extra_pts} pts",
             "type": "pos"
         })
 
-    raw_total = base_score + km_pts + yr_pts + disc_pts + cert_pts + extra_pts
-    final_score = min(99, max(40, raw_total))
+    # 6. RTO Registration & Inter-State Road Tax Compliance
+    rto_status = car.get("rto_status") or "unknown"
+    rto_code = car.get("rto_code") or ""
+    rto_state = car.get("rto_state") or ""
+    rto_pts = 0
+    if rto_status == "out_of_state":
+        rto_pts = -12
+        factors.append({
+            "pillar": "Out-of-State RTO Tax & NOC Risk",
+            "detail": f"{rto_code} ({rto_state}) · Requires Form 28 NOC & ~12-18% {city_name} road tax re-registration",
+            "pts": f"{rto_pts} pts",
+            "type": "neg"
+        })
+    elif rto_status == "bh":
+        rto_pts = 2
+        factors.append({
+            "pillar": "RTO & Registration Status",
+            "detail": "BH Series · Valid All-India, zero inter-state road tax liability",
+            "pts": "+2 pts",
+            "type": "pos"
+        })
+    elif rto_status == "local":
+        rto_pts = 2
+        factors.append({
+            "pillar": "RTO & Registration Status",
+            "detail": f"Local {rto_code} ({rto_state}) · Clean local transfer, no NOC/re-tax needed",
+            "pts": "+2 pts",
+            "type": "pos"
+        })
+
+    positive_capped = min(99, base_score + km_pts + yr_pts + disc_pts + cert_pts + extra_pts)
+    final_score = min(99, max(40, positive_capped + rto_pts))
 
     if final_score >= 80:
         deal_grade = "TOP DEAL"
@@ -578,8 +613,37 @@ for c in cars:
     price = c.get("price", 500000)
     is_assured = c.get("category") == "assured"
 
-    # Bangalore On-Road Benchmark (Accounting for Karnataka RTO tax ~14-19%, insurance, year & variant)
-    orig_p = estimate_bangalore_on_road(c.get("make"), c.get("model"), c.get("variant"), year, c.get("transmission"), c.get("fuel_type"), price)
+    # Normalize city metadata
+    city_slug = (c.get("city_slug") or "").lower()
+    if not city_slug:
+        hub_low = (c.get("hub") or "").lower()
+        city_slug = "hyderabad" if ("hyderabad" in hub_low or "secunderabad" in hub_low or "ts" in (c.get("rto_code") or "").lower()) else "bangalore"
+    c["city_slug"] = city_slug
+    c["city"] = c.get("city") or ("Hyderabad" if city_slug == "hyderabad" else "Bangalore")
+
+    # Normalize & clean RTO info
+    raw_rto = c.get("rto_code") or ""
+    if c.get("platform") == "OLX" and raw_rto.startswith(("OR", "AS")):
+        raw_rto = ""
+    if raw_rto or not c.get("rto_status"):
+        rto_info = parse_rto_info(
+            raw_rto=raw_rto,
+            city_slug=city_slug,
+            year=year,
+            registered_place=c.get("rto_location"),
+            registration_state=c.get("rto_state"),
+        )
+        c["rto_code"] = rto_info["rto_code"]
+        c["rto_state"] = rto_info["rto_state"]
+        c["rto_location"] = rto_info["rto_location"]
+        c["rto_status"] = rto_info["rto_status"]
+        c["rto_note"] = rto_info["rto_note"]
+
+    # City On-Road Benchmark (Accounting for Karnataka/Telangana RTO tax ~12-19%, insurance, year & variant)
+    orig_p = estimate_bangalore_on_road(
+        c.get("make"), c.get("model"), c.get("variant"), year,
+        c.get("transmission"), c.get("fuel_type"), price, city_slug=city_slug
+    )
     c["orig_retail_price"] = orig_p
     discount_pct = max(5, min(85, round((1.0 - (price / orig_p)) * 100)))
     c["retail_discount_pct"] = discount_pct
@@ -616,11 +680,16 @@ for c in cars:
     else:
         c["verdict"] = c["ownership_review"]["bangalore_verdict"]
 
+# Sort globally by deal_score so out-of-state cars settle appropriately in rank
+cars.sort(key=lambda x: x.get("deal_score", 0), reverse=True)
+
 with open(json_path, "w") as fp:
     json.dump(cars, fp, indent=2)
 
-cars_json = json.dumps(cars)
-alerts_json = json.dumps(alerts_list)
+# Build compact embedded dataset (excludes unused ownership_review blobs) for ultra-fast browser load
+embed_cars = [{k: v for k, v in c.items() if k != "ownership_review"} for c in cars]
+cars_json = json.dumps(embed_cars, separators=(",", ":"))
+alerts_json = json.dumps(alerts_list, separators=(",", ":"))
 
 html_content = """<!DOCTYPE html>
 <html lang="en">
@@ -1586,6 +1655,173 @@ html_content = """<!DOCTYPE html>
       background: rgba(59, 130, 246, 0.16);
       color: #60a5fa;
       border-color: rgba(59, 130, 246, 0.30);
+    }
+    /* RTO & State Risk Badges */
+    .rto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      line-height: 1.4;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .rto-pill.rto-local {
+      background: rgba(16, 185, 129, 0.09);
+      color: #059669;
+      border-color: rgba(16, 185, 129, 0.22);
+    }
+    [data-theme="dark"] .rto-pill.rto-local {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    .rto-pill.rto-bh {
+      background: rgba(59, 130, 246, 0.10);
+      color: #2563eb;
+      border-color: rgba(59, 130, 246, 0.24);
+    }
+    [data-theme="dark"] .rto-pill.rto-bh {
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.30);
+    }
+    .rto-pill.rto-oos {
+      background: rgba(239, 68, 68, 0.11);
+      color: #dc2626;
+      border-color: rgba(239, 68, 68, 0.28);
+      font-weight: 700;
+    }
+    [data-theme="dark"] .rto-pill.rto-oos {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.34);
+    }
+    .rto-pill.rto-unknown {
+      background: rgba(245, 158, 11, 0.10);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.24);
+    }
+    [data-theme="dark"] .rto-pill.rto-unknown {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+    /* Hero City Switcher Bar */
+    .city-switcher-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+    .city-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease-base);
+    }
+    .city-seg-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-subsurface);
+    }
+    .city-seg-btn.active {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber-text);
+      box-shadow: inset 0 0 0 1px var(--accent-amber);
+    }
+    .city-seg-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.8;
+    }
+    /* Modal RTO Advisory Box */
+    .modal-rto-box {
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subsurface);
+    }
+    .modal-rto-box.rto-alert-oos {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.30);
+    }
+    .modal-rto-box.rto-alert-local {
+      background: rgba(16, 185, 129, 0.07);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .modal-rto-box.rto-alert-bh {
+      background: rgba(59, 130, 246, 0.08);
+      border-color: rgba(59, 130, 246, 0.26);
+    }
+    .modal-rto-box.rto-alert-unknown {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.26);
+    }
+    .modal-rto-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .modal-rto-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    /* Load More Pagination Bar */
+    .load-more-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 0 8px 0;
+      flex-wrap: wrap;
+    }
+    .btn-load-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease-base);
+    }
+    .btn-load-more:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber-text);
+      background: var(--accent-amber-bg);
     }
     .filter-panel {
       background: var(--bg-subsurface);
@@ -4224,9 +4460,9 @@ html_content = """<!DOCTYPE html>
   <header class="site-header" role="banner">
     <div class="site-header-inner">
       <div class="site-header-left">
-        <a href="#" class="nav-brand" title="Bangalore Car Radar — Verified Used Cars">
-          <img src="favicon.svg" alt="Bangalore Car Radar" class="nav-brand-icon" />
-          <span class="nav-brand-name">Bangalore Car Radar</span>
+        <a href="#" class="nav-brand" title="Bangalore & Hyderabad Car Radar — Verified Used Cars">
+          <img src="favicon.svg" alt="Car Radar" class="nav-brand-icon" />
+          <span class="nav-brand-name">BLR · HYD Car Radar</span>
           <span class="nav-brand-pill">LIVE RADAR</span>
         </a>
         <div class="nav-status-badge">
@@ -4267,14 +4503,28 @@ html_content = """<!DOCTYPE html>
     <!-- Hero Section (Playful & Friendly) -->
     <header class="hero-section">
       <div class="hero-badge-row">
-        <span class="tagline-badge">🚗 Bangalore Car Radar</span>
+        <span class="tagline-badge">🚗 BLR &amp; HYD Car Radar</span>
         <span class="hero-live-pill" id="hero-live-pill">● <span id="hero-live-count">""" + f"{len(cars):,}" + """</span> verified cars live</span>
         <span class="hero-sync-pill" id="hero-sync-pill">⏱️ Synced <span id="hero-sync-time">""" + sync_time_str + """</span></span>
       </div>
-      <h1 class="heading-1 hero-heading">Find your dream car in Bangalore — without the headache ✨</h1>
+      <h1 class="heading-1 hero-heading">Find verified cars in Bangalore &amp; Hyderabad — zero RTO surprises ✨</h1>
       <p class="body-3 hero-subhead">
-        Honest price ratings, clean service history, and zero sales pressure. Pick a car below or use the quick filters.
+        Honest price ratings, live RTO state &amp; tax checks, owner history, and zero sales pressure across 4 top marketplaces.
       </p>
+      <div class="city-switcher-bar" id="city-switcher-bar" role="tablist" aria-label="City Filter">
+        <button type="button" class="city-seg-btn active" id="btn-city-all" data-city="all" onclick="setCity('all')" role="tab">
+          <span>🌆 All Cities</span>
+          <span class="city-seg-count" id="city-count-all">""" + f"{len(cars):,}" + """</span>
+        </button>
+        <button type="button" class="city-seg-btn" id="btn-city-bangalore" data-city="bangalore" onclick="setCity('bangalore')" role="tab">
+          <span>🏙️ Bangalore</span>
+          <span class="city-seg-count" id="city-count-blr">""" + f"{blr_total:,}" + """</span>
+        </button>
+        <button type="button" class="city-seg-btn" id="btn-city-hyderabad" data-city="hyderabad" onclick="setCity('hyderabad')" role="tab">
+          <span>🕌 Hyderabad</span>
+          <span class="city-seg-count" id="city-count-hyd">""" + f"{hyd_total:,}" + """</span>
+        </button>
+      </div>
       <div class="hero-platforms-bar">
         <span class="hero-plat-badge"><span class="source-dot spinny-dot"></span><strong>Spinny</strong><span class="hero-plat-count">(<span id="hero-count-spinny">""" + f"{spinny_total:,}" + """</span>)</span></span>
         <span class="hero-plat-badge"><span class="source-dot cars24-dot"></span><strong>Cars24</strong><span class="hero-plat-count">(<span id="hero-count-cars24">""" + f"{cars24_total:,}" + """</span>)</span></span>
@@ -4330,6 +4580,15 @@ html_content = """<!DOCTYPE html>
           </button>
           <button type="button" class="quick-chip" id="qchip-under4l" onclick="toggleQuickFilter('budget4l')">
             <span>💰 Under ₹4L</span>
+          </button>
+          <button type="button" class="quick-chip" id="qchip-local-rto" onclick="toggleQuickFilter('rto', 'local')">
+            <span>🏛️ Local RTO</span>
+          </button>
+          <button type="button" class="quick-chip" id="qchip-city-blr" onclick="setCity('bangalore')">
+            <span>🏙️ Bangalore</span>
+          </button>
+          <button type="button" class="quick-chip" id="qchip-city-hyd" onclick="setCity('hyderabad')">
+            <span>🕌 Hyderabad</span>
           </button>
           <button type="button" class="quick-chip" id="qchip-all" onclick="setViewMode('all')">
             <span>All Cars</span>
@@ -4661,6 +4920,34 @@ html_content = """<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- Control 7b: RTO Registration & Out-of-State Compliance Filter -->
+        <div class="filter-panel panel-rto">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-label">🏛️ RTO &amp; State Check</span>
+              <span class="range-readout-badge" id="rtos-readout">Any RTO</span>
+            </div>
+            <button type="button" class="btn-panel-action" onclick="clearMultiFilter('rtos')" title="Reset RTO filter">All</button>
+          </div>
+          <div class="btn-group-row-pills" id="rtos-pills" role="radiogroup" aria-label="RTO State Compliance">
+            <button type="button" class="ctrl-btn pill-all active" onclick="clearMultiFilter('rtos')">
+              All <span class="btn-count" id="count-rto-all">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="local" onclick="toggleMultiFilter('rtos', 'local')" title="Same-state KA/TS/TG registration — zero NOC or road tax headache">
+              <span class="btn-icon-symbol">🏛️</span><span>Local RTO</span> <span class="btn-count" id="count-rto-local">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="out_of_state" onclick="toggleMultiFilter('rtos', 'out_of_state')" title="Other-state plate — requires Form 28 NOC & local road tax">
+              <span class="btn-icon-symbol">⚠️</span><span>Out-of-State</span> <span class="btn-count" id="count-rto-oos">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="bh" onclick="toggleMultiFilter('rtos', 'bh')" title="All-India Bharat Series registration">
+              <span class="btn-icon-symbol">🪪</span><span>BH</span> <span class="btn-count" id="count-rto-bh">0</span>
+            </button>
+            <button type="button" class="ctrl-btn pill-item" data-val="unknown" onclick="toggleMultiFilter('rtos', 'unknown')" title="Plate state not listed by seller">
+              <span class="btn-icon-symbol">🔎</span><span>Check RC</span> <span class="btn-count" id="count-rto-unknown">0</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Control 8: Discrete Source Multi-Select Buttons -->
         <div class="filter-panel panel-sources">
           <div class="panel-header">
@@ -4730,7 +5017,7 @@ html_content = """<!DOCTYPE html>
     <!-- Results Status Bar -->
     <div class="results-bar">
       <div class="results-meta">
-        Showing <strong id="res-count">0</strong> verified Bangalore cars
+        Showing <strong id="res-count">0</strong> verified <span id="res-city-label">Bangalore &amp; Hyderabad</span> cars
       </div>
       <div id="active-tags-container" class="active-tags-row"></div>
       <button class="btn-reset-all" id="btn-global-reset" onclick="resetAll()">Reset All ✕</button>
@@ -4744,11 +5031,11 @@ html_content = """<!DOCTYPE html>
       <div class="footer-top-grid">
         <div class="footer-brand-wrap">
           <a href="#" class="footer-brand-title">
-            <img src="favicon.svg" alt="Bangalore Car Radar" class="footer-brand-icon" />
-            <span>Bangalore Car Radar</span>
+            <img src="favicon.svg" alt="BLR & HYD Car Radar" class="footer-brand-icon" />
+            <span>BLR · HYD Car Radar</span>
           </a>
           <p class="footer-brand-desc">
-            Independent Bangalore pre-owned car aggregator &amp; deal discovery engine. Track honest market values, compare across 4 top platforms, and avoid overpaying.
+            Independent Bangalore &amp; Hyderabad pre-owned car aggregator &amp; deal discovery engine. Track honest market values, verify local vs out-of-state RTO plates, compare across 4 top platforms, and avoid overpaying.
           </p>
           <div class="footer-live-stats">
             <span class="footer-stat-pill"><span class="pulse-dot"></span><span id="footer-count">""" + f"{len(cars):,}+" + """</span> Verified Cars</span>
@@ -5105,6 +5392,30 @@ html_content = """<!DOCTYPE html>
       if (!query) {
         container.innerHTML = `
           <div class="cmdk-group-title">Popular Quick Choices</div>
+          <div class="cmdk-item" onclick="executeCmdkAction('city_bangalore')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">🏙️</span>
+              <span class="cmdk-item-label">Bangalore Cars Only</span>
+              <span class="cmdk-item-sub">Whitefield, Electronic City, Yelahanka · KA RTO</span>
+            </div>
+            <span class="cmdk-item-badge">City</span>
+          </div>
+          <div class="cmdk-item" onclick="executeCmdkAction('city_hyderabad')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">🕌</span>
+              <span class="cmdk-item-label">Hyderabad Cars Only</span>
+              <span class="cmdk-item-sub">Madhapur, Kondapur, Uppal · TS / TG RTO</span>
+            </div>
+            <span class="cmdk-item-badge">City</span>
+          </div>
+          <div class="cmdk-item" onclick="executeCmdkAction('filter_local_rto')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">🏛️</span>
+              <span class="cmdk-item-label">Local State RTO Only</span>
+              <span class="cmdk-item-sub">Zero Form 28 NOC or inter-state road tax risk</span>
+            </div>
+            <span class="cmdk-item-badge">Safe RC</span>
+          </div>
           <div class="cmdk-item" onclick="executeCmdkAction('filter_top_deals')">
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">🔥</span>
@@ -5125,7 +5436,7 @@ html_content = """<!DOCTYPE html>
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">🚦</span>
               <span class="cmdk-item-label">Automatic Cars</span>
-              <span class="cmdk-item-sub">Easy to drive in Bangalore traffic</span>
+              <span class="cmdk-item-sub">Easy to drive in city traffic</span>
             </div>
             <span class="cmdk-item-badge">Quick Filter</span>
           </div>
@@ -5202,7 +5513,8 @@ html_content = """<!DOCTYPE html>
         const dealGrade = (c.deal_grade || '').toLowerCase();
         const isTopDeal = (c.deal_score || 0) >= 80 || dealGrade.includes('top');
         const dealSynonyms = isTopDeal ? 'top deal top deals top-deal best value top pick' : '';
-        const text = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${dealGrade} ${dealSynonyms}`.toLowerCase();
+        const rtoSyns = c.rto_status === 'out_of_state' ? 'out of state other state non-local noc tax risk' : (c.rto_status === 'local' ? 'local rto same state home state' : '');
+        const text = `${c.id} ${c.city || ''} ${c.city_slug || ''} ${c.rto_code || ''} ${c.rto_state || ''} ${c.rto_location || ''} ${rtoSyns} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${dealGrade} ${dealSynonyms}`.toLowerCase();
         return queryTokens.every(tok => text.includes(tok));
       }).slice(0, 8);
 
@@ -5262,6 +5574,7 @@ html_content = """<!DOCTYPE html>
       state.transmissions.clear();
       state.fuels.clear();
       state.owners.clear();
+      state.rtos.clear();
       state.qualities.clear();
 
       syncAllFilterUIsFromState();
@@ -5269,7 +5582,19 @@ html_content = """<!DOCTYPE html>
 
     function executeCmdkAction(action) {
       closeCmdk();
-      if (action === 'filter_top_deals') {
+      if (action === 'city_bangalore') {
+        setCity('bangalore');
+        showToast('Switched to Bangalore cars (KA RTO benchmark)');
+      } else if (action === 'city_hyderabad') {
+        setCity('hyderabad');
+        showToast('Switched to Hyderabad cars (TS/TG RTO benchmark)');
+      } else if (action === 'filter_local_rto') {
+        clearAllFilters();
+        state.rtos.add('local');
+        syncAllFilterUIsFromState();
+        applyFilters();
+        showToast('Filtered to Local State RTO cars (zero NOC / tax risk)');
+      } else if (action === 'filter_top_deals') {
         clearAllFilters();
         state.qualities.add('top_deal');
         syncAllFilterUIsFromState();
@@ -5385,6 +5710,7 @@ html_content = """<!DOCTYPE html>
     });
 
     const state = {
+      city: 'all',
       viewMode: 'curated',
       density: 'minimal',
       filterDrawerOpen: false,
@@ -5399,8 +5725,10 @@ html_content = """<!DOCTYPE html>
       transmissions: new Set(),
       fuels: new Set(),
       owners: new Set(),
+      rtos: new Set(),
       qualities: new Set(['top_deal']),
       min_discount: 0,
+      renderLimit: 180,
       excludedModels: loadExcludedModels()
     };
     const expandedCards = new Set();
@@ -5412,6 +5740,7 @@ html_content = """<!DOCTYPE html>
       if (isInternalFilterSync) return;
       try {
         const data = {
+          city: state.city,
           viewMode: state.viewMode,
           search: state.search,
           min_price: state.min_price,
@@ -5425,12 +5754,14 @@ html_content = """<!DOCTYPE html>
           transmissions: Array.from(state.transmissions),
           fuels: Array.from(state.fuels),
           owners: Array.from(state.owners),
+          rtos: Array.from(state.rtos),
           qualities: Array.from(state.qualities)
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
         // Sync URL query parameters without reloading
         const params = new URLSearchParams();
+        if (state.city && state.city !== 'all') params.set('city', state.city);
         if (state.search) params.set('q', state.search);
         if (state.viewMode && state.viewMode !== 'curated') params.set('view', state.viewMode);
         if (state.min_price > 0) params.set('min_p', state.min_price);
@@ -5446,6 +5777,7 @@ html_content = """<!DOCTYPE html>
         if (state.transmissions.size > 0) params.set('trans', Array.from(state.transmissions).join(','));
         if (state.fuels.size > 0) params.set('fuel', Array.from(state.fuels).join(','));
         if (state.owners.size > 0) params.set('owners', Array.from(state.owners).join(','));
+        if (state.rtos.size > 0) params.set('rto', Array.from(state.rtos).join(','));
         if (state.qualities.size > 0 && (!state.qualities.has('top_deal') || state.qualities.size > 1)) {
           params.set('quality', Array.from(state.qualities).join(','));
         }
@@ -5466,6 +5798,7 @@ html_content = """<!DOCTYPE html>
         const params = new URLSearchParams(window.location.search);
         if (Array.from(params.keys()).length > 0) {
           loaded = {
+            city: (params.get('city') || 'all').toLowerCase(),
             search: params.get('q') || '',
             viewMode: params.get('view') || (params.has('q') ? 'custom' : 'curated'),
             min_price: params.has('min_p') ? Number(params.get('min_p')) || 0 : 0,
@@ -5479,6 +5812,7 @@ html_content = """<!DOCTYPE html>
             transmissions: params.has('trans') ? params.get('trans').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
             fuels: params.has('fuel') ? params.get('fuel').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
             owners: params.has('owners') ? params.get('owners').split(',').map(x => x.trim()).filter(Boolean) : [],
+            rtos: params.has('rto') ? params.get('rto').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [],
             qualities: params.has('quality') ? params.get('quality').split(',').map(x => x.trim()).filter(Boolean) : (params.get('view') === 'all' ? [] : ['top_deal'])
           };
         }
@@ -5496,6 +5830,7 @@ html_content = """<!DOCTYPE html>
 
       if (!loaded) return;
 
+      if (typeof loaded.city === 'string' && ['all', 'bangalore', 'hyderabad'].includes(loaded.city)) state.city = loaded.city;
       if (typeof loaded.search === 'string') state.search = loaded.search;
       if (typeof loaded.viewMode === 'string') state.viewMode = loaded.viewMode;
       if (typeof loaded.min_price === 'number') state.min_price = loaded.min_price;
@@ -5510,6 +5845,7 @@ html_content = """<!DOCTYPE html>
       if (Array.isArray(loaded.transmissions)) state.transmissions = new Set(loaded.transmissions);
       if (Array.isArray(loaded.fuels)) state.fuels = new Set(loaded.fuels);
       if (Array.isArray(loaded.owners)) state.owners = new Set(loaded.owners);
+      if (Array.isArray(loaded.rtos)) state.rtos = new Set(loaded.rtos);
       if (Array.isArray(loaded.qualities)) state.qualities = new Set(loaded.qualities);
     }
 
@@ -5564,129 +5900,95 @@ html_content = """<!DOCTYPE html>
       }
     }
 
-    // Initialize counts
-    const spinnyCount = CARS.filter(c => (c.platform || '').toLowerCase() === 'spinny').length;
-    const cars24Count = CARS.filter(c => (c.platform || '').toLowerCase() === 'cars24').length;
-    const truwoCount = CARS.filter(c => (c.platform || '').toLowerCase() === 'truwo').length;
-    const olxCount = CARS.filter(c => (c.platform || '').toLowerCase() === 'olx').length;
-    const curatedCars = CARS.filter(c => (c.price || 0) <= 400000 && (c.deal_score || 0) >= 80 && (c.mileage || 0) <= 80000);
-    const curatedCount = curatedCars.length;
+    function refreshCityFacetCounts() {
+      const cityCars = state.city === 'all' ? CARS : CARS.filter(c => (c.city_slug || 'bangalore') === state.city);
+      const curatedSubset = cityCars.filter(c => (c.price || 0) <= 400000 && (c.deal_score || 0) >= 80 && (c.mileage || 0) <= 80000);
 
-    const teleTotal = document.getElementById('tele-total');
-    if (teleTotal) teleTotal.textContent = CARS.length.toLocaleString('en-IN');
-    const teleCurated = document.getElementById('tele-curated');
-    if (teleCurated) teleCurated.textContent = curatedCount.toLocaleString('en-IN');
-    const badgeCurated = document.getElementById('badge-curated-count');
-    if (badgeCurated) badgeCurated.textContent = curatedCount.toLocaleString('en-IN');
-    const badgeAll = document.getElementById('badge-all-count');
-    if (badgeAll) badgeAll.textContent = CARS.length.toLocaleString('en-IN');
+      const spinnyCount = cityCars.filter(c => (c.platform || '').toLowerCase() === 'spinny').length;
+      const cars24Count = cityCars.filter(c => (c.platform || '').toLowerCase() === 'cars24').length;
+      const truwoCount = cityCars.filter(c => (c.platform || '').toLowerCase() === 'truwo').length;
+      const olxCount = cityCars.filter(c => (c.platform || '').toLowerCase() === 'olx').length;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('tele-total', cityCars.length.toLocaleString('en-IN'));
+      setTxt('tele-curated', curatedSubset.length.toLocaleString('en-IN'));
+      setTxt('badge-curated-count', curatedSubset.length.toLocaleString('en-IN'));
+      setTxt('badge-all-count', cityCars.length.toLocaleString('en-IN'));
+      setTxt('qcount-curated', curatedSubset.length.toLocaleString('en-IN'));
+      setTxt('qcount-all', cityCars.length.toLocaleString('en-IN'));
+      setTxt('count-all', cityCars.length.toLocaleString('en-IN'));
+      setTxt('count-spinny', spinnyCount.toLocaleString('en-IN'));
+      setTxt('count-cars24', cars24Count.toLocaleString('en-IN'));
+      setTxt('count-truwo', truwoCount.toLocaleString('en-IN'));
+      setTxt('count-olx', olxCount.toLocaleString('en-IN'));
+      setTxt('hero-live-count', cityCars.length.toLocaleString('en-IN'));
+      setTxt('hero-count-spinny', spinnyCount.toLocaleString('en-IN'));
+      setTxt('hero-count-cars24', cars24Count.toLocaleString('en-IN'));
+      setTxt('hero-count-truwo', truwoCount.toLocaleString('en-IN'));
+      setTxt('hero-count-olx', olxCount.toLocaleString('en-IN'));
+      setTxt('res-city-label', state.city === 'bangalore' ? 'Bangalore' : (state.city === 'hyderabad' ? 'Hyderabad' : 'Bangalore & Hyderabad'));
+
+      ['maruti', 'hyundai', 'tata', 'renault', 'honda', 'volkswagen', 'toyota', 'mahindra', 'ford', 'kia', 'skoda', 'bmw', 'mg', 'jeep'].forEach(b => {
+        setTxt(`count-${b}`, cityCars.filter(c => (c.make || '').toLowerCase().includes(b)).length.toLocaleString('en-IN'));
+      });
+
+      const autoCount = cityCars.filter(c => {
+        const t = (c.transmission || '').toLowerCase();
+        return t.includes('auto') || t.includes('amt') || t.includes('at') || t.includes('cvt') || t.includes('dsg') || t.includes('dct');
+      }).length;
+      setTxt('count-trans-auto', autoCount.toLocaleString('en-IN'));
+      setTxt('count-trans-manual', (cityCars.length - autoCount).toLocaleString('en-IN'));
+      setTxt('count-trans-all', cityCars.length.toLocaleString('en-IN'));
+
+      const petrolCount = cityCars.filter(c => (c.fuel_type || '').toLowerCase().includes('petrol')).length;
+      const dieselCount = cityCars.filter(c => (c.fuel_type || '').toLowerCase().includes('diesel')).length;
+      setTxt('count-petrol', petrolCount.toLocaleString('en-IN'));
+      setTxt('count-diesel', dieselCount.toLocaleString('en-IN'));
+      setTxt('count-cng', (cityCars.length - petrolCount - dieselCount).toLocaleString('en-IN'));
+      setTxt('count-fuel-all', cityCars.length.toLocaleString('en-IN'));
+
+      setTxt('count-owners-1', cityCars.filter(c => (c.owners || 1) === 1).length.toLocaleString('en-IN'));
+      setTxt('count-owners-2', cityCars.filter(c => (c.owners || 1) === 2).length.toLocaleString('en-IN'));
+      setTxt('count-owners-3plus', cityCars.filter(c => (c.owners || 1) >= 3).length.toLocaleString('en-IN'));
+      setTxt('count-owners-all', cityCars.length.toLocaleString('en-IN'));
+
+      setTxt('count-rto-all', cityCars.length.toLocaleString('en-IN'));
+      setTxt('count-rto-local', cityCars.filter(c => c.rto_status === 'local').length.toLocaleString('en-IN'));
+      setTxt('count-rto-oos', cityCars.filter(c => c.rto_status === 'out_of_state').length.toLocaleString('en-IN'));
+      setTxt('count-rto-bh', cityCars.filter(c => c.rto_status === 'bh').length.toLocaleString('en-IN'));
+      setTxt('count-rto-unknown', cityCars.filter(c => !c.rto_status || c.rto_status === 'unknown').length.toLocaleString('en-IN'));
+
+      setTxt('count-quality-all', cityCars.length.toLocaleString('en-IN'));
+      setTxt('count-quality-top', cityCars.filter(c => (c.deal_score || 0) >= 80).length.toLocaleString('en-IN'));
+      setTxt('count-quality-assured', cityCars.filter(c => c.category === 'assured').length.toLocaleString('en-IN'));
+      setTxt('count-quality-discount', cityCars.filter(c => (c.retail_discount_pct || 0) >= 50).length.toLocaleString('en-IN'));
+    }
+
+    function syncCityUI() {
+      ['all', 'bangalore', 'hyderabad'].forEach(c => {
+        const btn = document.getElementById(`btn-city-${c}`);
+        if (btn) btn.classList.toggle('active', state.city === c);
+      });
+      const qBlr = document.getElementById('qchip-city-blr');
+      const qHyd = document.getElementById('qchip-city-hyd');
+      if (qBlr) qBlr.classList.toggle('active', state.city === 'bangalore');
+      if (qHyd) qHyd.classList.toggle('active', state.city === 'hyderabad');
+    }
+
+    function setCity(citySlug) {
+      const nextCity = (citySlug && state.city === citySlug && citySlug !== 'all') ? 'all' : (citySlug || 'all');
+      state.city = nextCity;
+      syncCityUI();
+      refreshCityFacetCounts();
+      applyFilters();
+    }
+
+    // Initialize counts once
     const badgeAlerts = document.getElementById('badge-alerts-count');
     if (badgeAlerts) badgeAlerts.textContent = ALERTS.length.toLocaleString('en-IN');
-
-    const germanCount = CARS.filter(c => {
-      const m = (c.make || '').toLowerCase();
-      return (m.includes('volkswagen') || m.includes('skoda') || m.includes('bmw') || m.includes('audi')) && (c.price || 0) <= 400000;
-    }).length;
-    const badgeGerman = document.getElementById('badge-german-count');
-    if (badgeGerman) badgeGerman.textContent = germanCount.toLocaleString('en-IN');
-
-    const bmwCount = CARS.filter(c => (c.make || '').toLowerCase().includes('bmw')).length;
-    const badgeBmw = document.getElementById('badge-bmw-count');
-    if (badgeBmw) badgeBmw.textContent = bmwCount.toLocaleString('en-IN');
-
-    const countAll = document.getElementById('count-all');
-    if (countAll) countAll.textContent = CARS.length.toLocaleString('en-IN');
-    const countSpinny = document.getElementById('count-spinny');
-    if (countSpinny) countSpinny.textContent = spinnyCount.toLocaleString('en-IN');
-    const countCars24 = document.getElementById('count-cars24');
-    if (countCars24) countCars24.textContent = cars24Count.toLocaleString('en-IN');
-    const countTruwo = document.getElementById('count-truwo');
-    if (countTruwo) countTruwo.textContent = truwoCount.toLocaleString('en-IN');
-    const countOlx = document.getElementById('count-olx');
-    if (countOlx) countOlx.textContent = olxCount.toLocaleString('en-IN');
-
-    // Hero live pill & platform counts
-    const heroLiveCount = document.getElementById('hero-live-count');
-    if (heroLiveCount) heroLiveCount.textContent = CARS.length.toLocaleString('en-IN');
-    const heroCountSpinny = document.getElementById('hero-count-spinny');
-    if (heroCountSpinny) heroCountSpinny.textContent = spinnyCount.toLocaleString('en-IN');
-    const heroCountCars24 = document.getElementById('hero-count-cars24');
-    if (heroCountCars24) heroCountCars24.textContent = cars24Count.toLocaleString('en-IN');
-    const heroCountTruwo = document.getElementById('hero-count-truwo');
-    if (heroCountTruwo) heroCountTruwo.textContent = truwoCount.toLocaleString('en-IN');
-    const heroCountOlx = document.getElementById('hero-count-olx');
-    if (heroCountOlx) heroCountOlx.textContent = olxCount.toLocaleString('en-IN');
     const footerCount = document.getElementById('footer-count');
     if (footerCount) footerCount.textContent = `${CARS.length.toLocaleString('en-IN')}+`;
-
-
-    // Dynamic brand counts
-    ['maruti', 'hyundai', 'tata', 'renault', 'honda', 'volkswagen', 'toyota', 'mahindra', 'ford', 'kia', 'skoda', 'bmw', 'mg', 'jeep'].forEach(b => {
-      const el = document.getElementById(`count-${b}`);
-      if (el) {
-        const cnt = CARS.filter(c => (c.make || '').toLowerCase().includes(b)).length;
-        el.textContent = cnt.toLocaleString('en-IN');
-      }
-    });
-
-    // Dynamic transmission counts
-    const autoCount = CARS.filter(c => {
-      const t = (c.transmission || '').toLowerCase();
-      return t.includes('auto') || t.includes('amt') || t.includes('at') || t.includes('cvt') || t.includes('dsg') || t.includes('dct');
-    }).length;
-    const manualCount = CARS.length - autoCount;
-    const countTransAuto = document.getElementById('count-trans-auto');
-    if (countTransAuto) countTransAuto.textContent = autoCount.toLocaleString('en-IN');
-    const countTransManual = document.getElementById('count-trans-manual');
-    if (countTransManual) countTransManual.textContent = manualCount.toLocaleString('en-IN');
-    const countTransAll = document.getElementById('count-trans-all');
-    if (countTransAll) countTransAll.textContent = CARS.length.toLocaleString('en-IN');
-
-    // Dynamic fuel counts
-    const petrolCount = CARS.filter(c => (c.fuel_type || '').toLowerCase().includes('petrol')).length;
-    const dieselCount = CARS.filter(c => (c.fuel_type || '').toLowerCase().includes('diesel')).length;
-    const cngCount = CARS.length - petrolCount - dieselCount;
-    const countPetrol = document.getElementById('count-petrol');
-    if (countPetrol) countPetrol.textContent = petrolCount.toLocaleString('en-IN');
-    const countDiesel = document.getElementById('count-diesel');
-    if (countDiesel) countDiesel.textContent = dieselCount.toLocaleString('en-IN');
-    const countCng = document.getElementById('count-cng');
-    if (countCng) countCng.textContent = cngCount.toLocaleString('en-IN');
-    const countFuelAll = document.getElementById('count-fuel-all');
-    if (countFuelAll) countFuelAll.textContent = CARS.length.toLocaleString('en-IN');
-
-    // Dynamic owners counts
-    const owners1Count = CARS.filter(c => (c.owners || 1) === 1).length;
-    const owners2Count = CARS.filter(c => (c.owners || 1) === 2).length;
-    const owners3PlusCount = CARS.filter(c => (c.owners || 1) >= 3).length;
-    const countOwners1 = document.getElementById('count-owners-1');
-    if (countOwners1) countOwners1.textContent = owners1Count.toLocaleString('en-IN');
-    const countOwners2 = document.getElementById('count-owners-2');
-    if (countOwners2) countOwners2.textContent = owners2Count.toLocaleString('en-IN');
-    const countOwners3plus = document.getElementById('count-owners-3plus');
-    if (countOwners3plus) countOwners3plus.textContent = owners3PlusCount.toLocaleString('en-IN');
-    const countOwnersAll = document.getElementById('count-owners-all');
-    if (countOwnersAll) countOwnersAll.textContent = CARS.length.toLocaleString('en-IN');
-
-    // Dynamic deal qualities counts
-    const qualityAllCount = CARS.length;
-    const qualityTopCount = CARS.filter(c => (c.deal_score || 0) >= 80).length;
-    const qualityAssuredCount = CARS.filter(c => c.category === 'assured').length;
-    const qualityDiscountCount = CARS.filter(c => (c.retail_discount_pct || 0) >= 50).length;
-    const countQualityAll = document.getElementById('count-quality-all');
-    if (countQualityAll) countQualityAll.textContent = qualityAllCount.toLocaleString('en-IN');
-    const countQualityTop = document.getElementById('count-quality-top');
-    if (countQualityTop) countQualityTop.textContent = qualityTopCount.toLocaleString('en-IN');
-    const countQualityAssured = document.getElementById('count-quality-assured');
-    if (countQualityAssured) countQualityAssured.textContent = qualityAssuredCount.toLocaleString('en-IN');
-    const countQualityDiscount = document.getElementById('count-quality-discount');
-    if (countQualityDiscount) countQualityDiscount.textContent = qualityDiscountCount.toLocaleString('en-IN');
-
-    // Mobile Quick Chips Counts
-    const qCuratedCount = document.getElementById('qcount-curated');
-    if (qCuratedCount) qCuratedCount.textContent = curatedCount.toLocaleString('en-IN');
-    const qAllCount = document.getElementById('qcount-all');
-    if (qAllCount) qAllCount.textContent = CARS.length.toLocaleString('en-IN');
+    refreshCityFacetCounts();
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && document.body.classList.contains('mobile-drawer-open')) {
@@ -5784,6 +6086,8 @@ html_content = """<!DOCTYPE html>
         toggleMultiFilter('transmissions', val);
       } else if (type === 'fuel') {
         toggleMultiFilter('fuels', val);
+      } else if (type === 'rto') {
+        toggleMultiFilter('rtos', val);
       } else if (type === 'budget4l') {
         if (state.max_price === 400000) {
           state.max_price = 0;
@@ -5833,7 +6137,9 @@ html_content = """<!DOCTYPE html>
       if (qCurated) qCurated.classList.toggle('active', isCuratedActive);
       if (qAuto) qAuto.classList.toggle('active', state.transmissions.has('automatic'));
       if (qUnder4L) qUnder4L.classList.toggle('active', state.max_price === 400000 && !isCuratedActive);
-      if (qAll) qAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
+      const qLocalRto = document.getElementById('qchip-local-rto');
+      if (qLocalRto) qLocalRto.classList.toggle('active', state.rtos.has('local'));
+      if (qAll) qAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.rtos.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
 
       // Desktop Scope & Quick Buttons (Simplified)
       const btnCurated = document.getElementById('btn-mode-curated');
@@ -5844,7 +6150,8 @@ html_content = """<!DOCTYPE html>
       if (btnCurated) btnCurated.classList.toggle('active', isCuratedActive);
       if (btnAuto) btnAuto.classList.toggle('active', state.transmissions.has('automatic'));
       if (btn4L) btn4L.classList.toggle('active', state.max_price === 400000 && !isCuratedActive);
-      if (btnAll) btnAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
+      if (btnAll) btnAll.classList.toggle('active', state.viewMode === 'all' && state.transmissions.size === 0 && state.fuels.size === 0 && state.brands.size === 0 && state.rtos.size === 0 && state.max_price === 0 && state.max_km === 0 && state.qualities.size === 0);
+      syncCityUI();
     }
 
     /* Light / Dark Dual Theme Engine */
@@ -5884,10 +6191,13 @@ html_content = """<!DOCTYPE html>
 
     function updateFilterBadge() {
       let count = 0;
+      if (state.city && state.city !== 'all') count += 1;
       if (state.platforms.size > 0) count += state.platforms.size;
       if (state.brands.size > 0) count += state.brands.size;
       if (state.transmissions.size > 0) count += state.transmissions.size;
       if (state.fuels.size > 0) count += state.fuels.size;
+      if (state.owners.size > 0) count += state.owners.size;
+      if (state.rtos.size > 0) count += state.rtos.size;
       if (state.min_year > 0) count += 1;
       if (state.max_km > 0 && !(state.viewMode === 'curated' && state.max_km === 80000)) count += 1;
       if (state.min_price > 0 || (state.max_price > 0 && !(state.viewMode === 'curated' && state.max_price === 400000))) count += 1;
@@ -6227,13 +6537,19 @@ html_content = """<!DOCTYPE html>
           if (set.size === 0) readout.textContent = 'Any Owners';
           else readout.textContent = Array.from(set).map(o => o === '1' ? '1st Owner' : (o === '2' ? '2nd Owner' : '3+ Owners')).join(', ');
         }
+      } else if (groupKey === 'rtos') {
+        const readout = document.getElementById('rtos-readout');
+        if (readout) {
+          if (set.size === 0) readout.textContent = 'Any RTO';
+          else readout.textContent = Array.from(set).map(r => r === 'local' ? 'Local RTO' : (r === 'out_of_state' ? 'Out-of-State' : (r === 'bh' ? 'BH Series' : 'Check RC'))).join(', ');
+        }
       } else if (groupKey === 'qualities') {
         updateQualitiesReadout();
       }
     }
 
     function updateAllMultiFilterUIs() {
-      ['platforms', 'brands', 'transmissions', 'fuels', 'qualities', 'owners'].forEach(updateMultiFilterUI);
+      ['platforms', 'brands', 'transmissions', 'fuels', 'qualities', 'owners', 'rtos'].forEach(updateMultiFilterUI);
     }
 
     // Slider Track Progress Indicator
@@ -6444,6 +6760,7 @@ html_content = """<!DOCTYPE html>
     function syncDiscountButtons() {}
 
     function resetAll() {
+      state.city = 'all';
       state.viewMode = 'curated';
       state.search = '';
       state.min_year = 0;
@@ -6458,6 +6775,7 @@ html_content = """<!DOCTYPE html>
       state.transmissions.clear();
       state.fuels.clear();
       state.owners.clear();
+      state.rtos.clear();
       state.qualities.clear();
       state.qualities.add('top_deal');
 
@@ -6468,6 +6786,8 @@ html_content = """<!DOCTYPE html>
         }
       } catch (e) {}
 
+      syncCityUI();
+      refreshCityFacetCounts();
       syncAllFilterUIsFromState();
       applyFilters();
     }
@@ -6476,6 +6796,10 @@ html_content = """<!DOCTYPE html>
       const container = document.getElementById('active-tags-container');
       if (!container) return;
       const tags = [];
+
+      if (state.city && state.city !== 'all') {
+        tags.push({ label: state.city === 'hyderabad' ? '🕌 Hyderabad' : '🏙️ Bangalore', clear: () => setCity('all') });
+      }
 
       if (state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.qualities.has('top_deal')) {
         tags.push({ label: '🔥 Curated: Under ₹4L & Score 80+', clear: () => setViewMode('all') });
@@ -6532,6 +6856,13 @@ html_content = """<!DOCTYPE html>
         });
       }
 
+      if (state.rtos && state.rtos.size > 0) {
+        const rtoLabels = { local: '🏛️ Local RTO', out_of_state: '⚠️ Out-of-State', bh: '🪪 BH Series', unknown: '🔎 Check RC' };
+        state.rtos.forEach(r => {
+          tags.push({ label: `RTO: ${rtoLabels[r] || r}`, clear: () => toggleMultiFilter('rtos', r) });
+        });
+      }
+
       if (state.qualities.size > 0) {
         const qualityLabels = {
           top_deal: '💎 Top Deals (80+)',
@@ -6555,7 +6886,7 @@ html_content = """<!DOCTYPE html>
       window._activeTags = tags;
 
       if (!tags.length) {
-        container.innerHTML = '<span class="caption-5" style="color:var(--text-subtle);">None (Showing all Bangalore inventory)</span>';
+        container.innerHTML = '<span class="caption-5" style="color:var(--text-subtle);">None (Showing all verified inventory)</span>';
       } else {
         container.innerHTML = tags.map((t, idx) => `
           <span class="active-tag">
@@ -6566,8 +6897,14 @@ html_content = """<!DOCTYPE html>
       }
     }
 
-    function applyFilters() {
+    function applyFilters(preserveRenderLimit = false) {
+      if (!preserveRenderLimit) state.renderLimit = 180;
       let filtered = CARS.filter(c => {
+        // City filter
+        if (state.city && state.city !== 'all') {
+          if ((c.city_slug || 'bangalore') !== state.city) return false;
+        }
+
         // Excluded models check
         if (state.excludedModels && state.excludedModels.size > 0) {
           const fullCarName = `${c.make || ''} ${c.model || ''}`.toLowerCase();
@@ -6576,7 +6913,7 @@ html_content = """<!DOCTYPE html>
           }
         }
 
-        // Search (Multi-token keyword matching across all fields + transmission & brand synonyms)
+        // Search (Multi-token keyword matching across all fields + city & RTO synonyms)
         if (state.search) {
           const queryTokens = state.search.toLowerCase().split(/\\s+/).filter(Boolean);
           const t = (c.transmission || '').toLowerCase();
@@ -6588,7 +6925,9 @@ html_content = """<!DOCTYPE html>
           const dealGrade = (c.deal_grade || '').toLowerCase();
           const isTopDeal = (c.deal_score || 0) >= 80 || dealGrade.includes('top');
           const dealSynonyms = isTopDeal ? 'top deal top deals top-deal best value top pick highest score 80+' : ((c.deal_score || 0) >= 68 ? 'value pick good deal' : '');
-          const searchTarget = `${c.id} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${c.category || ''} ${ownerSynonyms} ${dealGrade} ${dealSynonyms} ${c.verdict || ''}`.toLowerCase();
+          const rtoSyns = c.rto_status === 'out_of_state' ? 'out of state other state non-local noc road tax' : (c.rto_status === 'local' ? 'local rto same state home state' : (c.rto_status === 'bh' ? 'bh bharat series' : ''));
+          const citySyns = (c.city_slug || 'bangalore') === 'hyderabad' ? 'hyderabad hyd secunderabad telangana' : 'bangalore blr bengaluru karnataka';
+          const searchTarget = `${c.id} ${c.city || ''} ${citySyns} ${c.rto_code || ''} ${c.rto_state || ''} ${c.rto_location || ''} ${rtoSyns} ${c.make_year} ${c.make} ${makeSynonyms} ${c.model} ${c.variant || ''} ${c.hub || ''} ${c.transmission || ''} ${transSynonyms} ${c.fuel_type || ''} ${c.platform || ''} ${c.category || ''} ${ownerSynonyms} ${dealGrade} ${dealSynonyms} ${c.verdict || ''}`.toLowerCase();
           const matchesAllTokens = queryTokens.every(tok => searchTarget.includes(tok));
           if (!matchesAllTokens) return false;
         }
@@ -6639,6 +6978,12 @@ html_content = """<!DOCTYPE html>
             return false;
           });
           if (!match) return false;
+        }
+
+        // RTO Registration Compliance (Multi-Select: 'local', 'out_of_state', 'bh', 'unknown')
+        if (state.rtos && state.rtos.size > 0) {
+          const rStat = c.rto_status || 'unknown';
+          if (!state.rtos.has(rStat)) return false;
         }
 
         // Quality (Multi-Select: satisfies all selected criteria)
@@ -6734,15 +7079,83 @@ html_content = """<!DOCTYPE html>
         gradeColor = 'var(--accent-emerald)';
       }
 
+      const cityName = car.city || 'Bangalore';
+      const isHyd = (car.city_slug || 'bangalore') === 'hyderabad';
+      const cityShort = isHyd ? 'HYD' : 'BLR';
+
       function friendlyPillar(p) {
         if (!p) return 'Car Health Factor';
         if (p.includes('Base Inventory')) return 'Clean Title & Registration Check';
         if (p.includes('Odometer')) return 'Kilometers Driven & Usage';
-        if (p.includes('Depreciation') || p.includes('Discount') || p.includes('Showroom') || p.includes('Price') || p.includes('On-Road')) return 'Bangalore On-Road Price Savings';
+        if (p.includes('Depreciation') || p.includes('Discount') || p.includes('Showroom') || p.includes('Price') || p.includes('On-Road')) return `${cityName} On-Road Price Savings`;
         if (p.includes('Vehicle Age')) return 'Car Age & Fitness';
         if (p.includes('Warranty')) return 'Inspection & Seller Verification';
         return p;
       }
+
+      const rStat = car.rto_status || 'unknown';
+      const rCode = car.rto_code || '';
+      const rState = car.rto_state || '';
+      const rLoc = car.rto_location || '';
+      const rNote = car.rto_note || '';
+      let rtoBoxHtml = '';
+      if (rStat === 'out_of_state') {
+        rtoBoxHtml = `
+          <div class="modal-rto-box rto-alert-oos">
+            <div class="modal-rto-head">
+              <span>⚠️ Out-of-State RTO Warning: ${rCode} (${rState || 'Non-Local'})</span>
+              <span class="rto-pill rto-oos">-12 pts Risk</span>
+            </div>
+            <p class="modal-rto-desc">
+              ${rNote || `Registered outside ${cityName}.`} <strong>Buyer checklist:</strong> confirm original owner NOC &amp; loan hypothecation clearance, and budget ₹40k–₹1.5L extra for ${isHyd ? 'Telangana' : 'Karnataka'} road tax (origin state tax refunds often take several months).
+            </p>
+          </div>
+        `;
+      } else if (rStat === 'bh') {
+        rtoBoxHtml = `
+          <div class="modal-rto-box rto-alert-bh">
+            <div class="modal-rto-head">
+              <span>🪪 All-India BH Series Registration</span>
+              <span class="rto-pill rto-bh">Zero Re-Tax Risk</span>
+            </div>
+            <p class="modal-rto-desc">${rNote || 'Bharat Series plates transfer across states without road tax re-payment if buyer is eligible.'}</p>
+          </div>
+        `;
+      } else if (rStat === 'local') {
+        rtoBoxHtml = `
+          <div class="modal-rto-box rto-alert-local">
+            <div class="modal-rto-head">
+              <span>🏛️ Local State RTO Verified: ${rCode}${rLoc ? ` · ${rLoc}` : ''}</span>
+              <span class="rto-pill rto-local">Clean Local Transfer</span>
+            </div>
+            <p class="modal-rto-desc">${rNote || `Clean local ${isHyd ? 'Telangana' : 'Karnataka'} registration — zero NOC or inter-state road tax required.`}</p>
+          </div>
+        `;
+      } else {
+        rtoBoxHtml = `
+          <div class="modal-rto-box rto-alert-unknown">
+            <div class="modal-rto-head">
+              <span>🔎 Registration Plate Not Specified</span>
+              <span class="rto-pill rto-unknown">Verify RC</span>
+            </div>
+            <p class="modal-rto-desc">${rNote || `Seller did not specify the plate number. Confirm it starts with ${isHyd ? 'TS/TG' : 'KA'} on Parivahan before paying any advance.`}</p>
+          </div>
+        `;
+      }
+
+      const cityPortalLink = isHyd
+        ? `<a href="https://echallan.tspolice.gov.in/" target="_blank" rel="noopener noreferrer" class="pdi-portal-link" title="Telangana Police Official e-Challan Portal">
+             <span class="pdi-portal-name">🚨 Check Hyderabad Police Fines (TS e-Challan)</span>
+             <span class="pdi-arrow">↗</span>
+           </a>
+           <a href="https://transport.telangana.gov.in/" target="_blank" rel="noopener noreferrer" class="pdi-portal-link" title="Telangana Transport RTA Portal">
+             <span class="pdi-portal-name">🏛️ Telangana RTA Records</span>
+             <span class="pdi-arrow">↗</span>
+           </a>`
+        : `<a href="https://btp.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="pdi-portal-link" title="Bangalore Traffic Police Official Fine Portal">
+             <span class="pdi-portal-name">🚨 Check Bangalore Police Fines (BTP)</span>
+             <span class="pdi-arrow">↗</span>
+           </a>`;
 
       const factors = car.score_breakdown || [];
       const factorsHtml = factors.map(f => {
@@ -6784,7 +7197,8 @@ html_content = """<!DOCTYPE html>
                 <span>${km}</span> · <span>${(car.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(car.transmission || 'MT').toUpperCase()}</span> · <span class="owner-pill ${ownerClass}">👤 ${ownerLabel}</span> · <span class="source-tag source-${platformClass}">${platformName}</span>
               </div>
               <div class="modal-hero-source">
-                <span>📍 ${car.hub || 'Bangalore'}</span>
+                <span>📍 ${cityName} · ${car.hub || cityName}</span>
+                ${rCode ? `<span> · 🏛️ ${rCode} (${rState || cityName})</span>` : ''}
               </div>
             </div>
             <div class="modal-score-ring ${gradeClass}">
@@ -6792,6 +7206,8 @@ html_content = """<!DOCTYPE html>
               <div class="score-ring-lbl">${gradeLabel}</div>
             </div>
           </div>
+
+          ${rtoBoxHtml}
 
           <!-- 4-Box Value & Resale Summary -->
           <div class="telemetry-grid">
@@ -6817,7 +7233,7 @@ html_content = """<!DOCTYPE html>
                 <span class="telemetry-lbl">Saved vs Brand New</span>
               </div>
               <span class="telemetry-num savings">${discPct > 0 ? `Save ${discPct}%` : 'Fair Price'}</span>
-              <span class="telemetry-sub">${topPrice ? `New BLR on-road: ${topPrice}` : 'vs buying brand new'}</span>
+              <span class="telemetry-sub">${topPrice ? `New ${cityShort} on-road: ${topPrice}` : 'vs buying brand new'}</span>
             </div>
             <div class="telemetry-box tel-dep">
               <div class="telemetry-top">
@@ -6880,10 +7296,7 @@ html_content = """<!DOCTYPE html>
               <span class="pdi-official-badge">Official Government Portals</span>
             </div>
             <div class="modal-pdi-links">
-              <a href="https://btp.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="pdi-portal-link" title="Bangalore Traffic Police Official Fine Portal">
-                <span class="pdi-portal-name">🚨 Check Bangalore Police Fines (BTP)</span>
-                <span class="pdi-arrow">↗</span>
-              </a>
+              ${cityPortalLink}
               <a href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener noreferrer" class="pdi-portal-link" title="MoRTH All-India Challan Portal">
                 <span class="pdi-portal-name">📋 All-India Fines (MoRTH)</span>
                 <span class="pdi-arrow">↗</span>
@@ -6896,11 +7309,11 @@ html_content = """<!DOCTYPE html>
             <ul class="pdi-checklist">
               <li>
                 <span class="pdi-check-icon">✓</span>
-                <span><strong>Ask for the plate number:</strong> Ask the seller or hub for the real registration plate number before paying any booking advance.</span>
+                <span><strong>Verify RTO &amp; plate prefix:</strong> Confirm the RC starts with ${isHyd ? 'TS / TG (Telangana)' : 'KA (Karnataka)'}—if out-of-state, budget ~12–18% extra for Form 28 NOC &amp; road tax.</span>
               </li>
               <li>
                 <span class="pdi-check-icon">✓</span>
-                <span><strong>Check unpaid police fines:</strong> Open the BTP portal above and enter the plate number to make sure there are no pending speeding or signal fines.</span>
+                <span><strong>Check unpaid police fines:</strong> Open the ${isHyd ? 'TS e-Challan' : 'BTP'} portal above and enter the plate number to make sure there are no pending speeding or signal fines.</span>
               </li>
               <li>
                 <span class="pdi-check-icon">✓</span>
@@ -7196,6 +7609,11 @@ html_content = """<!DOCTYPE html>
       }
     });
 
+    function loadMoreCards() {
+      state.renderLimit += 180;
+      applyFilters(true);
+    }
+
     function renderCards(list) {
       const grid = document.getElementById('cars-grid');
       if (!list.length) {
@@ -7206,12 +7624,12 @@ html_content = """<!DOCTYPE html>
               <h3>Oops! No cars match "${state.search}"</h3>
               <p>Check the spelling or tap one of these popular choices to explore:</p>
               <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0;">
+                <button type="button" class="ctrl-btn" onclick="executeCmdkAction('city_hyderabad')">🕌 Hyderabad Cars</button>
+                <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_local_rto')">🏛️ Local State RTO</button>
                 <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_top_deals')">🔥 Top Deals (80+)</button>
                 <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_under4l')">💰 Under ₹4 Lakh</button>
                 <button type="button" class="ctrl-btn" onclick="executeCmdkAction('filter_auto')">⚡ Automatic Cars</button>
                 <button type="button" class="ctrl-btn" onclick="onSearchInput('Swift')">🚗 Maruti Swift</button>
-                <button type="button" class="ctrl-btn" onclick="onSearchInput('i20')">🚗 Hyundai i20</button>
-                <button type="button" class="ctrl-btn" onclick="onSearchInput('City')">🚗 Honda City</button>
               </div>
               <button class="facet-pill active" onclick="clearSearch()">Clear Search ✕</button>
             </div>
@@ -7221,7 +7639,7 @@ html_content = """<!DOCTYPE html>
             <div class="empty-state">
               <div class="empty-state-icon">🚗💨</div>
               <h3>Oops! No cars match all those filters</h3>
-              <p>Try easing your price range or clearing a filter to see more Bangalore cars.</p>
+              <p>Try easing your price range or clearing a filter to see more verified cars.</p>
               <button class="facet-pill active" onclick="resetAll()">Reset All Filters 🔄</button>
             </div>
           `;
@@ -7229,7 +7647,10 @@ html_content = """<!DOCTYPE html>
         return;
       }
 
-      grid.innerHTML = list.map(c => {
+      const visibleList = list.slice(0, state.renderLimit || 180);
+      const remaining = list.length - visibleList.length;
+
+      let cardsHtml = visibleList.map(c => {
         const plat = (c.platform || '').toLowerCase();
         const isTruwo = plat === 'truwo';
         const isCars24 = plat === 'cars24';
@@ -7241,6 +7662,9 @@ html_content = """<!DOCTYPE html>
         const pricingTagText = (isOlx || isTruwo) ? 'Direct Seller' : 'Fixed Price';
         const platformClass = isOlx ? 'olx' : (isTruwo ? 'truwo' : (isCars24 ? 'cars24' : 'spinny'));
         const platformName = c.platform || (isOlx ? 'OLX' : (isTruwo ? 'Truwo' : (isCars24 ? 'Cars24' : 'Spinny')));
+
+        const cityName = c.city || 'Bangalore';
+        const cityShort = (c.city_slug || 'bangalore') === 'hyderabad' ? 'HYD' : 'BLR';
 
         const price = '₹' + (c.price / 100000).toFixed(2) + 'L';
         const topPrice = c.orig_retail_price ? ('₹' + (c.orig_retail_price / 100000).toFixed(2) + 'L') : '';
@@ -7262,15 +7686,28 @@ html_content = """<!DOCTYPE html>
         }
 
         const verdictText = (c.verdict || (an.pros && an.pros[0]) || 'Inspected car with clean verified service record.');
-        const hubClean = (c.hub || 'Bangalore')
+        const hubClean = (c.hub || cityName)
           .replace(/^Spinny\\s+(?:Car\\s+Hub|Park)[,\\s]*/i, '')
-          .replace(/,\\s*(?:Bangalore|Bengaluru)$/i, '')
+          .replace(/,\\s*(?:Bangalore|Bengaluru|Hyderabad|Secunderabad)$/i, '')
           .replace(/^,\\s*/, '')
-          .trim() || 'Bangalore';
+          .trim() || cityName;
 
         const ownerNum = c.owners || 1;
         const ownerLabel = ownerNum === 1 ? '1st Owner' : (ownerNum === 2 ? '2nd Owner' : (ownerNum === 3 ? '3rd Owner' : `${ownerNum}+ Owners`));
         const ownerClass = ownerNum === 1 ? 'owner-first' : 'owner-multi';
+
+        const rStat = c.rto_status || 'unknown';
+        const rCode = c.rto_code || '';
+        let rtoPillHtml = '';
+        if (rStat === 'out_of_state') {
+          rtoPillHtml = `<span class="rto-pill rto-oos" title="${(c.rto_note || 'Out-of-state RTO — NOC & road tax risk').replace(/"/g, '&quot;')}">⚠️ ${rCode || 'Out-of-State'} · Out-of-State</span>`;
+        } else if (rStat === 'bh') {
+          rtoPillHtml = `<span class="rto-pill rto-bh" title="${(c.rto_note || 'All-India BH Series').replace(/"/g, '&quot;')}">🪪 BH · All-India</span>`;
+        } else if (rStat === 'local') {
+          rtoPillHtml = `<span class="rto-pill rto-local" title="${(c.rto_note || 'Local state RTO').replace(/"/g, '&quot;')}">🏛️ ${rCode || cityShort} · Local</span>`;
+        } else {
+          rtoPillHtml = `<span class="rto-pill rto-unknown" title="${(c.rto_note || 'Verify RC state with seller').replace(/"/g, '&quot;')}">🔎 Check RC</span>`;
+        }
 
         return `
           <article class="card" id="card-${c.id}">
@@ -7295,14 +7732,14 @@ html_content = """<!DOCTYPE html>
               <h2 class="car-title">${title}</h2>
 
               <div class="car-meta-line">
-                <span>${km}</span> · <span>${(c.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(c.transmission || 'MT').toUpperCase()}</span> · <span class="owner-pill ${ownerClass}">👤 ${ownerLabel}</span> · <span class="meta-hub" title="${c.hub || ''}">📍 ${hubClean}</span>
+                <span>${km}</span> · <span>${(c.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(c.transmission || 'MT').toUpperCase()}</span> · <span class="owner-pill ${ownerClass}">👤 ${ownerLabel}</span> · ${rtoPillHtml} · <span class="meta-hub" title="${cityName} · ${c.hub || ''}">📍 ${cityShort} · ${hubClean}</span>
               </div>
 
               <div class="card-pricing-bar">
                 <div class="pricing-main-wrap">
                   <span class="pricing-val-main">${price}</span>
-                  ${topPrice ? `<span class="pricing-val-top" title="New Bangalore On-Road: ${topPrice}">${topPrice}</span>` : ''}
-                  ${discPct > 0 ? `<span class="discount-pill" title="Savings vs new Bangalore on-road price">Save ${discPct}%</span>` : ''}
+                  ${topPrice ? `<span class="pricing-val-top" title="New ${cityName} On-Road: ${topPrice}">${topPrice}</span>` : ''}
+                  ${discPct > 0 ? `<span class="discount-pill" title="Savings vs new ${cityName} on-road price">Save ${discPct}%</span>` : ''}
                 </div>
               </div>
 
@@ -7327,17 +7764,34 @@ html_content = """<!DOCTYPE html>
           </article>
         `;
       }).join('');
+
+      if (remaining > 0) {
+        cardsHtml += `
+          <div class="load-more-bar">
+            <button type="button" class="btn-load-more" onclick="loadMoreCards()">
+              <span>Show ${Math.min(180, remaining)} More Cars</span>
+              <span style="opacity:0.7;">(${remaining.toLocaleString('en-IN')} remaining)</span>
+            </button>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = cardsHtml;
     }
 
     // Initial render
     initTheme();
     renderAlertsList();
     loadFilterState();
+    syncCityUI();
+    refreshCityFacetCounts();
     syncAllFilterUIsFromState();
     applyFilters();
 
     window.addEventListener('popstate', () => {
       loadFilterState();
+      syncCityUI();
+      refreshCityFacetCounts();
       syncAllFilterUIsFromState();
       applyFilters();
     });
@@ -7345,10 +7799,6 @@ html_content = """<!DOCTYPE html>
 </body>
 </html>
 """
-
-# Save refreshed car records back to clean_bangalore_cars.json
-with open(json_path, "w") as f:
-    json.dump(cars, f, indent=2)
 
 deals_path = os.path.join(DIR, "deals.html")
 with open(deals_path, "w") as f:

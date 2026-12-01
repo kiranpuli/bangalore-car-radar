@@ -25,15 +25,15 @@ jobs:
         run: |
           pip install requests "scrapling[fetchers]"
 
-      - name: Fetch Fresh Bangalore Deals & Rebuild UI
+      - name: Fetch Fresh Bangalore & Hyderabad Deals & Rebuild UI
         run: |
-          python spinny_checker.py --city bangalore --max-price 0
+          python spinny_checker.py --city all --max-price 0
 
       - name: Commit and Push Updated Data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html deals.html clean_bangalore_cars.json latest_alerts.json
+          git add index.html deals.html clean_bangalore_cars.json latest_alerts.json truwo_rto_cache.json
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore: refresh Bangalore deals"
             git pull --rebase origin main
