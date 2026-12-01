@@ -103272,6 +103272,105 @@
     }
   },
   {
+    "id": "c24_10467815131",
+    "platform": "Cars24",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Hyundai",
+    "model": "Grand i10",
+    "variant": "SPORTZ 1.2 KAPPA VTVT",
+    "make_year": 2018,
+    "mileage": 16406,
+    "price": 453528,
+    "orig_retail_price": 690000,
+    "retail_discount_pct": 34,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "assured",
+    "owners": 1,
+    "rto_code": "TS09",
+    "rto_state": "Telangana",
+    "rto_location": "Khairatabad (Hyderabad Central), Telangana",
+    "rto_status": "local",
+    "rto_note": "Local Telangana (TS09) registration \u2014 smooth RC transfer at local RTA with zero inter-state road tax.",
+    "hub": "Upperpally, Attapur, Hyderabad",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/f2388bd0-ed83-11f1-af2e-02ede2007fbe/0adb8355-8262-45ef-b974-ef0d4bdf5d86/02548e96-4592-4dbb-8af2-c22b03700529/31a15c05-0fd4-4e2d-934e-9cd242809024/slot/1.png",
+    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2018-cars-hyderabad-10467815131/",
+    "deal_score": 99,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Feather-light clutch & steering for traffic",
+    "analysis": {
+      "pros": [
+        "Feather-light clutch & steering for traffic",
+        "Spares available at every neighborhood garage",
+        "Upright seating with clear visibility"
+      ],
+      "cons": [
+        "1.1L engine strains on highway inclines",
+        "City fuel economy ~11-12 kmpl with AC",
+        "Dated dashboard styling"
+      ],
+      "maintenance_yr": "\u20b94,000 - \u20b95,000",
+      "retention_pct": 0.71,
+      "est_buyback_2yr": 322005,
+      "total_loss_2yr": 131523,
+      "monthly_loss": 5480
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Ultra-low odometer (16k km) \u00b7 pristine engine health",
+        "pts": "+24 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
+        "pts": "+11 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "34% savings vs new Hyderabad on-road price",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "Certified Assured \u00b7 200-pt mechanical inspection & 1-year warranty",
+        "pts": "+14 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: post-2018 under 40k km, trusted brand with easy resale & parts",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "RTO & Registration Status",
+        "detail": "Local TS09 (Telangana) \u00b7 Clean local transfer, no NOC/re-tax needed",
+        "pts": "+2 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "11-13 km/l (BLR City) \u00b7 16-18 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Refined 4-cylinder engine with whisper-quiet cabin insulation; very light clutch for Bangalore traffic.",
+      "known_issues": "Steering column coupling bush wear causes dull thuds; clutch life typically 40k-50k km in heavy traffic.",
+      "bangalore_verdict": "Premium interior feel and smooth refinement make it one of the most comfortable daily hatchbacks."
+    }
+  },
+  {
     "id": "c24_10467311137",
     "platform": "Cars24",
     "city": "Hyderabad",
