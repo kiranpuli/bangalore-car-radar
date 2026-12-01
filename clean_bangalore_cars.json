@@ -189011,9 +189011,9 @@
     "variant": "DELTA DIESEL 1.3",
     "make_year": 2018,
     "mileage": 53690,
-    "price": 432216,
+    "price": 459612,
     "orig_retail_price": 870000,
-    "retail_discount_pct": 50,
+    "retail_discount_pct": 47,
     "fuel_type": "Diesel",
     "transmission": "Manual",
     "category": "assured",
@@ -189043,9 +189043,9 @@
       ],
       "maintenance_yr": "\u20b94,000 - \u20b95,500",
       "retention_pct": 0.78,
-      "est_buyback_2yr": 337128,
-      "total_loss_2yr": 95088,
-      "monthly_loss": 3962
+      "est_buyback_2yr": 358497,
+      "total_loss_2yr": 101115,
+      "monthly_loss": 4213
     },
     "score_breakdown": [
       {
@@ -189068,7 +189068,7 @@
       },
       {
         "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "High 50% savings vs \u20b98.70L new on-road price",
+        "detail": "High 47% savings vs \u20b98.70L new on-road price",
         "pts": "+14 pts",
         "type": "pos"
       },
