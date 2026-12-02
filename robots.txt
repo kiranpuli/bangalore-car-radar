@@ -1,0 +1,63 @@
+# BLR · HYD Car Radar — Open Access for Search Crawlers, Scrapers & AI Agents
+# Structured Data Endpoints:
+#   https://kiranpuli.github.io/bangalore-car-radar/llms.txt
+#   https://kiranpuli.github.io/bangalore-car-radar/llms-full.txt
+#   https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
+#   https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
+#   https://kiranpuli.github.io/bangalore-car-radar/api/stats.json
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kiranpuli.github.io/bangalore-car-radar/sitemap.xml

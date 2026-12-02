@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html deals.html clean_bangalore_cars.json latest_alerts.json truwo_rto_cache.json
+          git add index.html deals.html clean_bangalore_cars.json latest_alerts.json truwo_rto_cache.json robots.txt sitemap.xml llms.txt llms-full.txt opensearch.xml api/stats.json api/top-deals.json api/cars.json
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore: refresh Bangalore deals"
             git pull --rebase origin main

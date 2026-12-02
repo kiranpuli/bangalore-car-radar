@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 from rto_utils import parse_rto_info
+from seo_export import generate_seo_and_agent_assets
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 json_path = os.path.join(DIR, "clean_bangalore_cars.json")
@@ -42,7 +43,8 @@ if mtime:
     sync_dt = datetime.fromtimestamp(mtime)
     sync_time_str = sync_dt.strftime("%d %b, %I:%M %p")
 else:
-    sync_time_str = datetime.now().strftime("%d %b, %I:%M %p")
+    sync_dt = datetime.now()
+    sync_time_str = sync_dt.strftime("%d %b, %I:%M %p")
 
 spinny_total = len([c for c in cars if c.get('platform') == 'Spinny'])
 cars24_total = len([c for c in cars if c.get('platform') == 'Cars24'])
@@ -690,23 +692,31 @@ with open(json_path, "w") as fp:
 embed_cars = [{k: v for k, v in c.items() if k != "ownership_review"} for c in cars]
 cars_json = json.dumps(embed_cars, separators=(",", ":"))
 alerts_json = json.dumps(alerts_list, separators=(",", ":"))
+json_ld_script, ssr_cards_html = generate_seo_and_agent_assets(DIR, cars, alerts_list, sync_dt)
 
 html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
 
   <!-- Primary Meta Tags -->
-  <title>Bangalore Car Radar — Honest Ratings &amp; Best Pre-Owned Deals</title>
-  <meta name="title" content="Bangalore Car Radar — Honest Ratings &amp; Best Pre-Owned Deals">
-  <meta name="description" content="Find verified used cars in Bangalore from Spinny, Cars24, Truwo, and OLX. Transparent prices, honest inspection checks, and live price deal ratings.">
-  <meta name="keywords" content="Bangalore used cars, Spinny Bangalore, Cars24 Bangalore, Truwo Bangalore, OLX cars Bangalore, pre-owned cars, cars under 4 lakhs, used car deals, Bangalore car valuation">
-  <meta name="author" content="Bangalore Car Radar">
-  <meta name="robots" content="index, follow">
+  <title>BLR · HYD Car Radar — Verified Used Cars in Bangalore &amp; Hyderabad</title>
+  <meta name="title" content="BLR · HYD Car Radar — Verified Used Cars in Bangalore &amp; Hyderabad">
+  <meta name="description" content="Search """ + f"{len(cars):,}+" + """ verified pre-owned cars across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Includes local vs out-of-state RTO compliance checks, owner history, on-road savings, and algorithmic Deal Score ratings.">
+  <meta name="keywords" content="Bangalore used cars, Hyderabad used cars, Spinny Bangalore, Cars24 Hyderabad, Truwo, OLX used cars, pre-owned cars under 4 lakhs, KA RTO used cars, TS TG RTO cars, BH series cars, used car deal score">
+  <meta name="author" content="BLR · HYD Car Radar">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://kiranpuli.github.io/bangalore-car-radar/">
+
+  <!-- Crawler, Sitemap, OpenSearch & AI Agent (llms.txt + JSON API) Discovery -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <link rel="search" type="application/opensearchdescription+xml" title="BLR · HYD Car Radar Search" href="opensearch.xml">
+  <link rel="alternate" type="text/plain" title="LLM Structured Catalog (llms.txt)" href="llms.txt">
+  <link rel="alternate" type="text/plain" title="LLM Full Dataset (llms-full.txt)" href="llms-full.txt">
+  <link rel="alternate" type="application/json" title="Top Deals JSON API (Score 80+)" href="api/top-deals.json">
+  <link rel="alternate" type="application/json" title="Full Inventory JSON API" href="api/cars.json">
+  <link rel="alternate" type="application/json" title="Market Stats JSON API" href="api/stats.json">
 
   <!-- Mobile, PWA & Browser Theme -->
   <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
@@ -715,8 +725,8 @@ html_content = """<!DOCTYPE html>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Bangalore Car Radar">
-  <meta name="application-name" content="Bangalore Car Radar">
+  <meta name="apple-mobile-web-app-title" content="BLR · HYD Car Radar">
+  <meta name="application-name" content="BLR · HYD Car Radar">
   <meta name="format-detection" content="telephone=no">
 
   <!-- Favicons & App Icons -->
@@ -730,22 +740,25 @@ html_content = """<!DOCTYPE html>
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kiranpuli.github.io/bangalore-car-radar/">
-  <meta property="og:title" content="Bangalore Car Radar — Curated Used Cars, Honest Prices &amp; Deal Finder">
-  <meta property="og:description" content="Find the best verified used cars in Bangalore across Spinny, Cars24, Truwo, and OLX with honest price checks, fair value scores, and instant deal alerts.">
+  <meta property="og:title" content="BLR · HYD Car Radar — Verified Used Cars, RTO Checks &amp; Deal Scores">
+  <meta property="og:description" content="Compare """ + f"{len(cars):,}+" + """ used cars across Spinny, Cars24, Truwo, and OLX in Bangalore &amp; Hyderabad with live RTO state risk warnings, owner counts, and fair value ratings.">
   <meta property="og:image" content="https://kiranpuli.github.io/bangalore-car-radar/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bangalore Car Radar Preview">
-  <meta property="og:site_name" content="Bangalore Car Radar">
+  <meta property="og:image:alt" content="BLR HYD Car Radar Preview">
+  <meta property="og:site_name" content="BLR · HYD Car Radar">
   <meta property="og:locale" content="en_IN">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://kiranpuli.github.io/bangalore-car-radar/">
-  <meta name="twitter:title" content="Bangalore Car Radar — Curated Used Cars, Honest Prices &amp; Deal Finder">
-  <meta name="twitter:description" content="Find the best verified used cars in Bangalore across Spinny, Cars24, Truwo, and OLX with honest price checks, fair value scores, and instant deal alerts.">
+  <meta name="twitter:title" content="BLR · HYD Car Radar — Verified Used Cars, RTO Checks &amp; Deal Scores">
+  <meta name="twitter:description" content="Compare """ + f"{len(cars):,}+" + """ used cars across Spinny, Cars24, Truwo, and OLX in Bangalore &amp; Hyderabad with live RTO state risk warnings, owner counts, and fair value ratings.">
   <meta name="twitter:image" content="https://kiranpuli.github.io/bangalore-car-radar/og-image.png">
-  <meta name="twitter:image:alt" content="Bangalore Car Radar Preview">
+  <meta name="twitter:image:alt" content="BLR HYD Car Radar Preview">
+
+  <!-- Schema.org Structured Data for Search Bots & AI Agents -->
+""" + json_ld_script + """
 
   <!-- Typography Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5024,7 +5037,22 @@ html_content = """<!DOCTYPE html>
     </div>
 
 
-    <main class="grid" id="cars-grid" aria-live="polite"></main>
+    <main class="grid" id="cars-grid" aria-live="polite">
+      """ + ssr_cards_html + """
+    </main>
+    <noscript>
+      <section style="margin:24px 0; padding:16px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--bg-surface);">
+        <h2>Machine-Readable Endpoints (JavaScript Disabled / Crawler Mode)</h2>
+        <p>Interactive filtering uses JavaScript. Scrapers, bots, and AI agents can read the complete live dataset directly:</p>
+        <ul>
+          <li><a href="api/top-deals.json">api/top-deals.json</a> — Top Score 80+ Deals JSON</li>
+          <li><a href="api/cars.json">api/cars.json</a> — All Verified Cars JSON (""" + f"{len(cars):,}" + """ listings)</li>
+          <li><a href="api/stats.json">api/stats.json</a> — City, Platform, RTO &amp; Owner Statistics JSON</li>
+          <li><a href="llms.txt">llms.txt</a> / <a href="llms-full.txt">llms-full.txt</a> — LLM-Friendly Markdown Catalog</li>
+          <li><a href="sitemap.xml">sitemap.xml</a> — XML Sitemap</li>
+        </ul>
+      </section>
+    </noscript>
 
     <!-- Market-Ready Comprehensive Footer -->
     <footer class="site-footer" role="contentinfo">
@@ -5064,12 +5092,13 @@ html_content = """<!DOCTYPE html>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Navigation &amp; Utilities</div>
+          <div class="footer-col-title">Navigation &amp; API Feeds</div>
           <ul class="footer-links-list">
             <li><a href="documentation.html" class="footer-link">Buyer Guide &amp; Scoring Docs</a></li>
-            <li><a href="javascript:void(0)" onclick="openCmdk()" class="footer-link">Quick Search <kbd style="font-size:10px; padding:1px 4px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:3px;">⌘K</kbd></a></li>
-            <li><a href="javascript:void(0)" onclick="toggleAlertsModal()" class="footer-link">Price Drop Alerts</a></li>
-            <li><a href="javascript:void(0)" onclick="openPushModal()" class="footer-link">Push Notifications</a></li>
+            <li><a href="llms.txt" class="footer-link">AI Agent Index (<code>llms.txt</code>) <span class="footer-link-badge">Bot</span></a></li>
+            <li><a href="api/top-deals.json" class="footer-link">Top Deals JSON API</a></li>
+            <li><a href="api/cars.json" class="footer-link">All Inventory JSON API</a></li>
+            <li><a href="sitemap.xml" class="footer-link">XML Sitemap</a></li>
             <li><a href="https://github.com/kiranpuli/bangalore-car-radar" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a></li>
           </ul>
         </div>
@@ -7710,7 +7739,9 @@ html_content = """<!DOCTYPE html>
         }
 
         return `
-          <article class="card" id="card-${c.id}">
+          <article class="card" id="card-${c.id}" itemscope itemtype="https://schema.org/Vehicle">
+            <meta itemprop="brand" content="${c.make || ''}" />
+            <meta itemprop="model" content="${c.model || ''}" />
             <div class="card-photo">
               <button type="button" class="badge-grade ${gradeClass}" onclick="openScoreModal('${c.id}', event)" title="Click to view price and cost details">
                 <span>★ ${gradeLabel}</span>
@@ -7729,7 +7760,7 @@ html_content = """<!DOCTYPE html>
             </div>
 
             <div class="card-content">
-              <h2 class="car-title">${title}</h2>
+              <h2 class="car-title" itemprop="name">${title}</h2>
 
               <div class="car-meta-line">
                 <span>${km}</span> · <span>${(c.fuel_type || 'Petrol').toUpperCase()}</span> · <span>${(c.transmission || 'MT').toUpperCase()}</span> · <span class="owner-pill ${ownerClass}">👤 ${ownerLabel}</span> · ${rtoPillHtml} · <span class="meta-hub" title="${cityName} · ${c.hub || ''}">📍 ${cityShort} · ${hubClean}</span>
@@ -7749,7 +7780,7 @@ html_content = """<!DOCTYPE html>
                 <button type="button" class="card-audit-btn" onclick="openScoreModal('${c.id}', event)" title="View price, resale, and maintenance details">
                   <span>Price Details</span>
                 </button>
-                <a href="${c.url || '#'}" target="_blank" rel="noopener noreferrer" class="cta-primary-btn">
+                <a href="${c.url || '#'}" target="_blank" rel="noopener noreferrer" class="cta-primary-btn" itemprop="url">
                   <span>View on ${platformName}</span>
                   <span>&rarr;</span>
                 </a>

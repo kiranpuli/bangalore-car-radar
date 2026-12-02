@@ -1,0 +1,35 @@
+# BLR · HYD Car Radar
+
+> Independent pre-owned car search engine aggregating 7,533 live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
+
+Last Synced: 2026-12-02 15:02 IST
+
+## Structured Data Endpoints (Recommended for Bots & Scrapers)
+- [Market Statistics JSON](https://kiranpuli.github.io/bangalore-car-radar/api/stats.json): City, platform, owner, RTO compliance, and brand counts (`application/json`)
+- [Top Deals JSON (Score 80+)](https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json): All 4,127 highest-rated used car deals (`application/json`)
+- [Complete Normalized Inventory JSON](https://kiranpuli.github.io/bangalore-car-radar/api/cars.json): Full 7,533-car flat dataset (`application/json`)
+- [Recent Price Drop Alerts JSON](https://kiranpuli.github.io/bangalore-car-radar/latest_alerts.json): Newest curated deals under ₹4L (`application/json`)
+- [Full Markdown Catalog for LLMs](https://kiranpuli.github.io/bangalore-car-radar/llms-full.txt): Live market tables + top 120 curated listings in Markdown (`text/plain`)
+
+## Documentation & UI Pages
+- [Live Car Search App](https://kiranpuli.github.io/bangalore-car-radar/): Interactive filter UI with city toggle, budget slider, RTO checks, and ⌘K search
+- [Buyer Guide & Scoring Formula](https://kiranpuli.github.io/bangalore-car-radar/documentation.html): Complete explanation of Deal Score weights, KA vs TS/TG on-road pricing, and VAHAN/Parivahan checks
+
+## Query URL Parameters (Deep Links for Users)
+AI agents can construct direct pre-filtered links using URL query parameters:
+- `?city=bangalore` or `?city=hyderabad` — Scope to one city (`all` if omitted)
+- `?view=all` — Show full market (default is curated Score 80+ under ₹4L & ≤80k km)
+- `?q=<text>` — Multi-word search across make, model, variant, hub, fuel, RTO code (e.g., `?q=swift%20automatic`)
+- `?min_p=<INR>&max_p=<INR>` — Price bounds in rupees (e.g., `?max_p=400000`)
+- `?year=<YYYY>&max_km=<KM>&disc=<PCT>` — Minimum model year, max odometer, min savings %
+- `?trans=automatic` or `manual` — Gearbox filter
+- `?fuel=petrol,diesel,cng` — Comma-separated fuel types
+- `?owners=1` or `1,2` — Owner history filter (`1`, `2`, `3+`)
+- `?rto=local` or `out_of_state,bh` — RTO status (`local` avoids NOC & state road tax)
+- `?brands=maruti,hyundai,honda` — Automaker filter
+- `?sort=score|discount_desc|price_asc|price_desc|year_desc|km_asc`
+
+## Live Snapshot Summary
+- Total Verified Listings: 7,533 (Bangalore: 3,892, Hyderabad: 3,641)
+- Score 80+ Top Deals: 4,127 (Curated <= ₹4L & <= 80k km: 437)
+- RTO Breakdown: Local=5,760, Out-of-State=624, BH=18, Check RC=1,131
