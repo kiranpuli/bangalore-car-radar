@@ -1,5 +1,21 @@
 [
   {
+    "id": "olx_1858106767",
+    "timestamp": "2026-12-02 12:39",
+    "platform": "OLX",
+    "make": "Tata",
+    "model": "Tigor EV",
+    "variant": "XM",
+    "make_year": 2019,
+    "price": 377000.0,
+    "retail_discount_pct": 71,
+    "deal_score": 80,
+    "mileage": 47007,
+    "hub": "Vijaya Nagar, Bangalore",
+    "url": "https://www.olx.in/item/iid-1858106767",
+    "img": "https://apollo.olx.in:443/v1/files/3fgufxekb746-IN/image;s=780x0;q=80"
+  },
+  {
     "id": "c24_10244316159",
     "timestamp": "2026-12-02 10:02",
     "platform": "Cars24",
@@ -462,21 +478,5 @@
     "hub": "Kukatpally, Metro Cash & Carry, Hyderabad",
     "url": "https://www.cars24.com/buy-used-volkswagen-ameo-2018-cars-hyderabad-10437270142/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/cc504db4-c0f0-11f1-bd5e-02ede2007fbe/65c12c2f-7158-4661-81fc-690d3c52cd6a/9537f23d-0488-4838-93d6-874e91dd059c/6af35666-9c8f-4d21-961e-db3bc7fa0974/slot/1.png"
-  },
-  {
-    "id": "c24_10462661753",
-    "timestamp": "2026-12-01 12:16",
-    "platform": "Cars24",
-    "make": "Volkswagen",
-    "model": "Polo",
-    "variant": "TRENDLINE 1.0L",
-    "make_year": 2019,
-    "price": 387054,
-    "retail_discount_pct": 55,
-    "deal_score": 83,
-    "mileage": 77001,
-    "hub": "Kompally, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-volkswagen-polo-2019-cars-hyderabad-10462661753/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/34abbaf4-39c6-11f1-bd53-02ede2007fbe/b6357e1d-c70c-4c3b-80f6-40e7c932148c/1c3625d1-72d0-40ba-8605-a877d4373355/4d25e0bc-9cbc-4568-8c99-5954e9ef673b/slot/1.png"
   }
 ]
