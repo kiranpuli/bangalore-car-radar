@@ -1,5 +1,21 @@
 [
   {
+    "id": "olx_1862334795",
+    "timestamp": "2026-12-02 14:44",
+    "platform": "OLX",
+    "make": "Hyundai",
+    "model": "Grand i10",
+    "variant": "[2013-2017] 1.2 Kappa VTVT Magna",
+    "make_year": 2018,
+    "price": 394000.0,
+    "retail_discount_pct": 40,
+    "deal_score": 85,
+    "mileage": 40000,
+    "hub": "Sadashiva Nagar, Bangalore",
+    "url": "https://www.olx.in/item/iid-1862334795",
+    "img": "https://apollo.olx.in:443/v1/files/4tnok6qci3s9-IN/image;s=780x0;q=80"
+  },
+  {
     "id": "olx_1858106767",
     "timestamp": "2026-12-02 12:39",
     "platform": "OLX",
@@ -462,21 +478,5 @@
     "hub": "Uppal, Hyderabad",
     "url": "https://www.cars24.com/buy-used-nissan-micra-2017-cars-hyderabad-10445117114/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ada0a2fc-e1ab-11f1-af2d-02ede2007fbe/m/11c189c5-9f01-44a3-b5a0-36ace6065d58/4797e952-592e-45c5-8cb3-bd0a977460a4/999fcb8d-0f17-4f75-924a-02e384dd2616/slot/1.png"
-  },
-  {
-    "id": "c24_10437270142",
-    "timestamp": "2026-12-01 12:16",
-    "platform": "Cars24",
-    "make": "Volkswagen",
-    "model": "Ameo",
-    "variant": "COMFORTLINE 1.0L",
-    "make_year": 2018,
-    "price": 342614,
-    "retail_discount_pct": 55,
-    "deal_score": 84,
-    "mileage": 54260,
-    "hub": "Kukatpally, Metro Cash & Carry, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-volkswagen-ameo-2018-cars-hyderabad-10437270142/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/cc504db4-c0f0-11f1-bd5e-02ede2007fbe/65c12c2f-7158-4661-81fc-690d3c52cd6a/9537f23d-0488-4838-93d6-874e91dd059c/6af35666-9c8f-4d21-961e-db3bc7fa0974/slot/1.png"
   }
 ]
