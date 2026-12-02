@@ -1,5 +1,21 @@
 [
   {
+    "id": "c24_10244316159",
+    "timestamp": "2026-12-02 10:02",
+    "platform": "Cars24",
+    "make": "Tata",
+    "model": "Tiago",
+    "variant": "XTA PETROL",
+    "make_year": 2018,
+    "price": 383796,
+    "retail_discount_pct": 45,
+    "deal_score": 84,
+    "mileage": 55935,
+    "hub": "Hosur Road, Chikku Lakshmaiah Layout, Koramangala, Bangalore",
+    "url": "https://www.cars24.com/buy-used-tata-tiago-2018-cars-bangalore-10244316159/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/b196fafc-e4b5-11f1-af2d-02ede2007fbe/6b351e9d-de1a-48e3-a372-4d7ab545c476/a5a3f45c-594a-4d79-bcc9-b54aa0447e2b/f5d42926-1587-4e4a-b5bd-23058fed25f7/slot/1.png"
+  },
+  {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
     "timestamp": "2026-12-01 12:16",
     "platform": "Truwo",
@@ -462,21 +478,5 @@
     "hub": "Kompally, Hyderabad",
     "url": "https://www.cars24.com/buy-used-volkswagen-polo-2019-cars-hyderabad-10462661753/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/34abbaf4-39c6-11f1-bd53-02ede2007fbe/b6357e1d-c70c-4c3b-80f6-40e7c932148c/1c3625d1-72d0-40ba-8605-a877d4373355/4d25e0bc-9cbc-4568-8c99-5954e9ef673b/slot/1.png"
-  },
-  {
-    "id": "c24_10437275109",
-    "timestamp": "2026-12-01 12:16",
-    "platform": "Cars24",
-    "make": "Hyundai",
-    "model": "XCENT PRIME",
-    "variant": "\tT+ CNG",
-    "make_year": 2020,
-    "price": 398741,
-    "retail_discount_pct": 45,
-    "deal_score": 83,
-    "mileage": 62538,
-    "hub": "Uppal, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-hyundai-xcent-prime-2020-cars-hyderabad-10437275109/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/86236478-c7cd-11f1-af2c-02ede2007fbe/f15607d0-aefc-41a1-9fd2-e9e7e8775544/df3a45b7-4b49-4742-aef9-5fe91bd743e7/649bccf1-64f1-4f36-9766-4f40a8b19f32/slot/1.png"
   }
 ]
