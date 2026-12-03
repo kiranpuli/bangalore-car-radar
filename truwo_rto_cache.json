@@ -733,5 +733,30 @@
     "registration_number": "KA06******",
     "registration_state": "KA",
     "registered_place": "TUMKUR  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-hyundai-verna-sx-1-5-vtvt-f09b8c84": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2025-mg-hector-snowstorm-1-5-turbo-cvt-fe83578b": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": "JNANABHARATHI  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2023-kia-sonet-gtx-plus-1-0-imt-bengaluru-8018f97d": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-honda-elevate-vx-mt-66f8fe06": {
+    "registration_number": "KA06******",
+    "registration_state": "KA",
+    "registered_place": "TUMKUR  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-ford-ecosport-titanium-1-5l-sports-sunroof-d-4f8c7680": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
   }
 }
