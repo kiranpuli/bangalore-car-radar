@@ -788,5 +788,15 @@
     "registration_number": "KA09******",
     "registration_state": "KA",
     "registered_place": "MYSURU WEST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-kia-sonet-gtx-plus-1-0-imt-d2ea66ef": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": "ELECTRONIC CITY  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2023-tata-tiago-ev-xz-plus-tech-lux-long-range-bangalore-ee7a42ab": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
   }
 }
