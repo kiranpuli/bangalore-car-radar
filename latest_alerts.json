@@ -1,7 +1,7 @@
 [
   {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Truwo",
     "make": "Ford",
     "model": "Aspire",
@@ -17,14 +17,14 @@
   },
   {
     "id": 33840767,
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra",
     "variant": "XL CVT",
     "make_year": 2018,
-    "price": 431000.0,
-    "retail_discount_pct": 34,
+    "price": 414000.0,
+    "retail_discount_pct": 36,
     "deal_score": 99,
     "mileage": 22698,
     "hub": "Spinny Car Hub, DSL Virtue Mall, Hyderabad",
@@ -33,7 +33,7 @@
   },
   {
     "id": "c24_10480413113",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra Active",
@@ -49,7 +49,7 @@
   },
   {
     "id": "c24_10214214157",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -65,7 +65,7 @@
   },
   {
     "id": "c24_10237517192",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Honda",
     "model": "Brio",
@@ -81,7 +81,7 @@
   },
   {
     "id": "c24_10466110151",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -97,7 +97,7 @@
   },
   {
     "id": "c24_10292813195",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -112,24 +112,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/d527eca6-d2ae-11f1-af2d-02ede2007fbe/m/6f1b8581-852b-4558-8f5d-89ffa6311aaa/3db2b43b-8f33-48b1-a008-0f22e6b889b7/9ea9685c-6a23-426a-b649-ed321540bb8c/slot/1.png"
   },
   {
-    "id": 34397991,
-    "timestamp": "2026-12-03 13:23",
-    "platform": "Spinny",
-    "make": "Hyundai",
-    "model": "Grand i10",
-    "variant": "Magna 1.2 Kappa VTVT",
-    "make_year": 2019,
-    "price": 400000.0,
-    "retail_discount_pct": 40,
-    "deal_score": 93,
-    "mileage": 14276,
-    "hub": "Spinny Car Hub, DSL Virtue Mall, Hyderabad",
-    "url": "https://www.spinny.com/buy-used-cars/hyderabad/hyundai/grand-i10/magna-12-kappa-vtvt-2019/34397991/",
-    "img": "https://assets.spinny.com/sp-file-system/public/2026-11-29/8d37daa0ebde48a0b0c972ecfc4da6c2/raw/file.JPG"
-  },
-  {
     "id": "c24_10448117189",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -145,7 +129,7 @@
   },
   {
     "id": "c24_10424513155",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Tata",
     "model": "TIAGO NRG",
@@ -161,7 +145,7 @@
   },
   {
     "id": 32394312,
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra Active",
@@ -177,7 +161,7 @@
   },
   {
     "id": 33978054,
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -192,24 +176,8 @@
     "img": "https://assets.spinny.com/sp-file-system/public/2026-11-30/bf8f313fe5b5454294eccedcbc2cc7f3/raw/file.JPG"
   },
   {
-    "id": "c24_10263576148",
-    "timestamp": "2026-12-03 13:23",
-    "platform": "Cars24",
-    "make": "Volkswagen",
-    "model": "Polo",
-    "variant": "HIGHLINE1.5L",
-    "make_year": 2016,
-    "price": 433852,
-    "retail_discount_pct": 50,
-    "deal_score": 90,
-    "mileage": 5134,
-    "hub": "Nexus Whitefield",
-    "url": "https://www.cars24.com/buy-used-volkswagen-polo-2016-cars-bangalore-10263576148/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/3a2f2162-be93-11f1-bd5e-02ede2007fbe/a8042f0a-f53e-4531-a626-6c502705be4f/1328d69f-1187-4abb-90dd-faa5ef82c0e3/15573698-dbb8-499b-a789-2287ae740ba1/slot/1.png"
-  },
-  {
     "id": "c24_10051613179",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -224,8 +192,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/80c253a6-e1e8-11f1-af2d-02ede2007fbe/7dfbac48-6d26-49bb-8203-58b5003bb6df/326fec2d-a23b-4aef-a6eb-46dab7128480/a3bead95-bfc1-49d3-b7d9-43c404ccd78e/slot/1.png"
   },
   {
+    "id": "c24_10263576148",
+    "timestamp": "2026-12-04 08:27",
+    "platform": "Cars24",
+    "make": "Volkswagen",
+    "model": "Polo",
+    "variant": "HIGHLINE1.5L",
+    "make_year": 2016,
+    "price": 433852,
+    "retail_discount_pct": 50,
+    "deal_score": 90,
+    "mileage": 5134,
+    "hub": "Nexus Whitefield",
+    "url": "https://www.cars24.com/buy-used-volkswagen-polo-2016-cars-bangalore-10263576148/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/3a2f2162-be93-11f1-bd5e-02ede2007fbe/a8042f0a-f53e-4531-a626-6c502705be4f/1328d69f-1187-4abb-90dd-faa5ef82c0e3/15573698-dbb8-499b-a789-2287ae740ba1/slot/1.png"
+  },
+  {
     "id": "c24_10252890199",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Renault",
     "model": "Duster",
@@ -241,7 +225,7 @@
   },
   {
     "id": "c24_10286116153",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "GRAND I10 NIOS",
@@ -257,7 +241,7 @@
   },
   {
     "id": 33612415,
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Spinny",
     "make": "Ford",
     "model": "Figo",
@@ -272,24 +256,8 @@
     "img": "https://assets.spinny.com/sp-file-system/public/2026-10-31/60a6004096f7474287b5e711a2fdba40/raw/file.JPG"
   },
   {
-    "id": "c24_19227014172",
-    "timestamp": "2026-12-03 13:23",
-    "platform": "Cars24",
-    "make": "Ford",
-    "model": "Figo Aspire",
-    "variant": "TITANIUM 1.2 PETROL",
-    "make_year": 2019,
-    "price": 397588,
-    "retail_discount_pct": 49,
-    "deal_score": 90,
-    "mileage": 58348,
-    "hub": "Kompally, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-ford-figo-aspire-2019-cars-hyderabad-19227014172/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/5387806a-ddf5-11f1-af2d-02ede2007fbe/1ca281df-2989-41f7-a37f-87ef9965d585/af3e109a-cb9c-4c81-968f-0142193db6dd/6c7059ad-42fa-4e24-b382-c8d268f3c7b3/slot/1.png"
-  },
-  {
     "id": "c24_10413678122",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Ford",
     "model": "FREESTYLE",
@@ -304,8 +272,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/e82df74e-c545-11f1-af2c-02ede2007fbe/m/c95a5876-5dd9-44c3-9a27-9b883a281ae3/b1b1f71d-335c-4d6e-a562-9b5acef456b3/b8daea4e-1eb3-41ac-9a43-3e0ec686e45d/slot/1.png"
   },
   {
+    "id": "c24_19227014172",
+    "timestamp": "2026-12-04 08:27",
+    "platform": "Cars24",
+    "make": "Ford",
+    "model": "Figo Aspire",
+    "variant": "TITANIUM 1.2 PETROL",
+    "make_year": 2019,
+    "price": 397588,
+    "retail_discount_pct": 49,
+    "deal_score": 90,
+    "mileage": 58348,
+    "hub": "Kompally, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-ford-figo-aspire-2019-cars-hyderabad-19227014172/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/5387806a-ddf5-11f1-af2d-02ede2007fbe/1ca281df-2989-41f7-a37f-87ef9965d585/af3e109a-cb9c-4c81-968f-0142193db6dd/6c7059ad-42fa-4e24-b382-c8d268f3c7b3/slot/1.png"
+  },
+  {
     "id": "c24_10419117171",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -320,24 +304,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ff7a00a8-e374-11f1-af2d-02ede2007fbe/507dda47-5a7c-4aca-b42a-8a3df8c92bd3/e0382bbe-511d-4e5f-83bc-e1fd3c197c09/223739c3-acbc-42b3-a85f-22532aafc05a/slot/1.png"
   },
   {
-    "id": "olx_1863308017",
-    "timestamp": "2026-12-03 13:23",
-    "platform": "OLX",
-    "make": "Tata",
-    "model": "Tiago NRG",
-    "variant": "1.2 XZ AMT",
-    "make_year": 2021,
-    "price": 380000.0,
-    "retail_discount_pct": 52,
-    "deal_score": 89,
-    "mileage": 59067,
-    "hub": "Bowenpally, Hyderabad",
-    "url": "https://www.olx.in/item/iid-1863308017",
-    "img": "https://apollo.olx.in:443/v1/files/v2gaezpx9zmb1-IN/image;s=780x0;q=80"
-  },
-  {
     "id": "c24_10224010151",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "IGNIS",
@@ -352,24 +320,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/769479fc-eaf0-11f1-af2e-02ede2007fbe/37d105dc-1c73-4c4b-aa4d-4af18f8adbab/9c0ebd95-232e-42c7-8ba2-46d437d5c58d/d47b5e65-4992-4d0c-8ab0-6e89f9463a6c/slot/1.png"
   },
   {
-    "id": 28645789,
-    "timestamp": "2026-12-03 13:23",
-    "platform": "Spinny",
-    "make": "Tata",
-    "model": "Zest",
-    "variant": "XMS Petrol",
-    "make_year": 2017,
-    "price": 398000.0,
-    "retail_discount_pct": 41,
-    "deal_score": 84,
-    "mileage": 46218,
-    "hub": "Spinny Car Hub, VR Mall, Bangalore",
-    "url": "https://www.spinny.com/buy-used-cars/bangalore/tata/zest/xms-petrol-whitefield-2017/28645789/",
-    "img": "https://assets.spinny.com/sp-file-system/public/2026-05-20/23be813c4c7f468a8338967f51401e5c/raw/file.JPG"
-  },
-  {
     "id": "c24_10221017194",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -385,7 +337,7 @@
   },
   {
     "id": "c24_10214172189",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -401,7 +353,7 @@
   },
   {
     "id": "c24_10290814179",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra Active",
@@ -416,24 +368,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/597a90b8-dcef-11f1-af2d-02ede2007fbe/m/8b8525ec-6ae7-4aae-9688-d1131b54ef48/e5f365c2-7a39-4ebe-bdb1-e2bff8d918f8/43735aa5-b746-45ff-9481-0259445127b3/slot/1.png"
   },
   {
-    "id": "c24_10244316159",
-    "timestamp": "2026-12-03 13:23",
-    "platform": "Cars24",
-    "make": "Tata",
-    "model": "Tiago",
-    "variant": "XTA PETROL",
-    "make_year": 2018,
-    "price": 383796,
-    "retail_discount_pct": 45,
-    "deal_score": 84,
-    "mileage": 55935,
-    "hub": "Hosur Road, Chikku Lakshmaiah Layout, Koramangala, Bangalore",
-    "url": "https://www.cars24.com/buy-used-tata-tiago-2018-cars-bangalore-10244316159/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/b196fafc-e4b5-11f1-af2d-02ede2007fbe/6b351e9d-de1a-48e3-a372-4d7ab545c476/a5a3f45c-594a-4d79-bcc9-b54aa0447e2b/f5d42926-1587-4e4a-b5bd-23058fed25f7/slot/1.png"
-  },
-  {
     "id": "c24_10208811182",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Ford",
     "model": "New Figo",
@@ -448,8 +384,40 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/1bcab3e0-e903-11f1-af2e-02ede2007fbe/37bdceb9-35bf-4baf-947d-001c6796f99d/32050d0f-d302-4e59-8b77-2654cd5acd77/153018de-4d71-49fd-a6c4-b8ab2ab8c078/slot/1.png"
   },
   {
+    "id": "c24_10244316159",
+    "timestamp": "2026-12-04 08:27",
+    "platform": "Cars24",
+    "make": "Tata",
+    "model": "Tiago",
+    "variant": "XTA PETROL",
+    "make_year": 2018,
+    "price": 383796,
+    "retail_discount_pct": 45,
+    "deal_score": 84,
+    "mileage": 55935,
+    "hub": "Hosur Road, Chikku Lakshmaiah Layout, Koramangala, Bangalore",
+    "url": "https://www.cars24.com/buy-used-tata-tiago-2018-cars-bangalore-10244316159/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/b196fafc-e4b5-11f1-af2d-02ede2007fbe/6b351e9d-de1a-48e3-a372-4d7ab545c476/a5a3f45c-594a-4d79-bcc9-b54aa0447e2b/f5d42926-1587-4e4a-b5bd-23058fed25f7/slot/1.png"
+  },
+  {
+    "id": "olx_1863375936",
+    "timestamp": "2026-12-04 08:27",
+    "platform": "OLX",
+    "make": "Mahindra",
+    "model": "e2o plus",
+    "variant": "P4",
+    "make_year": 2018,
+    "price": 250000.0,
+    "retail_discount_pct": 67,
+    "deal_score": 84,
+    "mileage": 29000,
+    "hub": "Navrang Circle, Bangalore",
+    "url": "https://www.olx.in/item/iid-1863375936",
+    "img": "https://apollo.olx.in:443/v1/files/163dzy8mvjg2-IN/image;s=780x0;q=80"
+  },
+  {
     "id": 34078556,
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Xcent",
@@ -465,7 +433,7 @@
   },
   {
     "id": "c24_10439114155",
-    "timestamp": "2026-12-03 13:23",
+    "timestamp": "2026-12-04 08:27",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -478,5 +446,37 @@
     "hub": "GVK One Mall, Banjara Hills, Hyderabad, Telangana ",
     "url": "https://www.cars24.com/buy-used-tata-tiago-2018-cars-hyderabad-10439114155/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/7e4ec76a-ea55-11f1-af2e-02ede2007fbe/01147818-655f-48d3-9286-da8aa0f6aa38/0b265ff9-c12d-4a39-8c53-9c2b3ba484fb/4e3e5724-f1cb-4163-bb5b-2010ca136ff2/slot/1.png"
+  },
+  {
+    "id": "c24_10464512152",
+    "timestamp": "2026-12-04 08:27",
+    "platform": "Cars24",
+    "make": "Tata",
+    "model": "Tiago",
+    "variant": "XT PETROL",
+    "make_year": 2017,
+    "price": 361150,
+    "retail_discount_pct": 42,
+    "deal_score": 84,
+    "mileage": 55990,
+    "hub": "Kompally, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-tata-tiago-2017-cars-hyderabad-10464512152/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/6a7a1602-e728-11f1-af2d-02ede2007fbe/565bd75f-30dc-47cb-901b-8f22b1729fc1/d2b24fcb-8be2-4d99-baa5-165d410fa5b7/1131c6f4-2c9a-4a6d-b7cd-7056788f9a21/slot/1.png"
+  },
+  {
+    "id": "c24_10475173101",
+    "timestamp": "2026-12-04 08:27",
+    "platform": "Cars24",
+    "make": "Ford",
+    "model": "New Figo",
+    "variant": "TITANIUM 1.5 PETROL AT",
+    "make_year": 2016,
+    "price": 386878,
+    "retail_discount_pct": 45,
+    "deal_score": 84,
+    "mileage": 30126,
+    "hub": "Kompally, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-ford-new-figo-2016-cars-hyderabad-10475173101/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/4ef5356e-d2e8-11f1-af2d-02ede2007fbe/1a5fd4a9-d46c-4bf7-b078-eb08a5023fe4/fb7af52a-cab8-4f7b-a5cc-bdbb63fc38f9/b04779fb-3577-477a-8adb-1208e5a32136/slot/1.png"
   }
 ]

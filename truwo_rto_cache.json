@@ -758,5 +758,35 @@
     "registration_number": "KA03******",
     "registration_state": "KA",
     "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-mg-hector-plus-sharp-1-5-petrol-turbo-dct-6-s-bangalore-4a570eba": {
+    "registration_number": "KA01******",
+    "registration_state": "Karnataka",
+    "registered_place": "BENGALURU CENTRAL  RTO(KA1)"
+  },
+  "https://www.truwo.ai/i/2022-toyota-innova-crysta-2-4-zx-at-7-str-bengaluru-d755f35c": {
+    "registration_number": "KA02******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU WEST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-kia-sonet-htx-bengaluru-c58c9fce": {
+    "registration_number": "KA02******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU WEST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2024-mahindra-bolero-neo-n10-r-c5ced6bb": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": "JNANABHARATHI  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-tata-nexon-tata-nexon-crt-s-pmt-c82d727c": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2025-kia-sonet-sonet-g1-0t-7dct-gtx-plus-6eb8ab33": {
+    "registration_number": "KA09******",
+    "registration_state": "KA",
+    "registered_place": "MYSURU WEST  RTO, KARNATAKA"
   }
 }
