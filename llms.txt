@@ -1,13 +1,13 @@
 # BLR · HYD Car Radar
 
-> Independent pre-owned car search engine aggregating 7,597 live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
+> Independent pre-owned car search engine aggregating 7,579 live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
 
-Last Synced: 2026-12-04 17:28 IST
+Last Synced: 2026-12-05 00:14 IST
 
 ## Structured Data Endpoints (Recommended for Bots & Scrapers)
 - [Market Statistics JSON](https://kiranpuli.github.io/bangalore-car-radar/api/stats.json): City, platform, owner, RTO compliance, and brand counts (`application/json`)
-- [Top Deals JSON (Score 80+)](https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json): All 4,146 highest-rated used car deals (`application/json`)
-- [Complete Normalized Inventory JSON](https://kiranpuli.github.io/bangalore-car-radar/api/cars.json): Full 7,597-car flat dataset (`application/json`)
+- [Top Deals JSON (Score 80+)](https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json): All 4,163 highest-rated used car deals (`application/json`)
+- [Complete Normalized Inventory JSON](https://kiranpuli.github.io/bangalore-car-radar/api/cars.json): Full 7,579-car flat dataset (`application/json`)
 - [Recent Price Drop Alerts JSON](https://kiranpuli.github.io/bangalore-car-radar/latest_alerts.json): Newest curated deals under ₹4L (`application/json`)
 - [Full Markdown Catalog for LLMs](https://kiranpuli.github.io/bangalore-car-radar/llms-full.txt): Live market tables + top 120 curated listings in Markdown (`text/plain`)
 
@@ -30,6 +30,6 @@ AI agents can construct direct pre-filtered links using URL query parameters:
 - `?sort=score|discount_desc|price_asc|price_desc|year_desc|km_asc`
 
 ## Live Snapshot Summary
-- Total Verified Listings: 7,597 (Bangalore: 3,900, Hyderabad: 3,697)
-- Score 80+ Top Deals: 4,146 (Curated <= ₹4L & <= 80k km: 422)
-- RTO Breakdown: Local=5,825, Out-of-State=627, BH=18, Check RC=1,127
+- Total Verified Listings: 7,579 (Bangalore: 3,899, Hyderabad: 3,680)
+- Score 80+ Top Deals: 4,163 (Curated <= ₹4L & <= 80k km: 431)
+- RTO Breakdown: Local=5,808, Out-of-State=624, BH=17, Check RC=1,130
