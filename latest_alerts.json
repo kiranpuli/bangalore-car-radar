@@ -1,7 +1,7 @@
 [
   {
     "id": "c24_10288117117",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -17,7 +17,7 @@
   },
   {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Truwo",
     "make": "Ford",
     "model": "Aspire",
@@ -33,7 +33,7 @@
   },
   {
     "id": 33840767,
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra",
@@ -48,24 +48,8 @@
     "img": "https://assets.spinny.com/sp-file-system/public/2026-11-18/94d9e0f2c49d4b038bef2f8db439e93e/raw/file.JPG"
   },
   {
-    "id": "c24_10456910171",
-    "timestamp": "2026-12-05 07:42",
-    "platform": "Cars24",
-    "make": "Hyundai",
-    "model": "Grand i10",
-    "variant": "SPORTZ 1.2 KAPPA VTVT DUAL TONE",
-    "make_year": 2018,
-    "price": 440085,
-    "retail_discount_pct": 36,
-    "deal_score": 99,
-    "mileage": 22869,
-    "hub": "Upperpally, Attapur, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2018-cars-hyderabad-10456910171/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/63c6cd26-e74d-11f1-af2d-02ede2007fbe/3e1aabdc-ee42-470d-a867-058e00f0c47a/7627ad8e-2dbb-45dd-a0cf-1ba93d3603be/ad6102fe-155c-4676-9657-3db99df3cfa5/slot/1.png"
-  },
-  {
     "id": "c24_10480413113",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra Active",
@@ -80,8 +64,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/2bf97a82-e0cd-11f1-af2d-02ede2007fbe/c7bfc57d-75c0-455a-8e06-416091a1e178/ce128cc5-d48a-4169-8e50-bdc863abd300/4ac3439b-8092-4ce7-9dd9-6af3ff166a41/slot/1.png"
   },
   {
+    "id": "c24_10456910171",
+    "timestamp": "2026-12-05 16:39",
+    "platform": "Cars24",
+    "make": "Hyundai",
+    "model": "Grand i10",
+    "variant": "SPORTZ 1.2 KAPPA VTVT DUAL TONE",
+    "make_year": 2018,
+    "price": 440085,
+    "retail_discount_pct": 36,
+    "deal_score": 99,
+    "mileage": 22869,
+    "hub": "Upperpally, Attapur, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2018-cars-hyderabad-10456910171/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/63c6cd26-e74d-11f1-af2d-02ede2007fbe/3e1aabdc-ee42-470d-a867-058e00f0c47a/7627ad8e-2dbb-45dd-a0cf-1ba93d3603be/ad6102fe-155c-4676-9657-3db99df3cfa5/slot/1.png"
+  },
+  {
     "id": "c24_10214214157",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -96,24 +96,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/6a4c16a6-ea2c-11f1-af2e-02ede2007fbe/3855c230-90a3-404b-b0a8-d83aace4e48b/c93b9b1f-8882-4ba6-869f-1c426a5ed0af/83a2ea24-07c2-4152-a9fd-dc7fc645bdc7/slot/1.png"
   },
   {
-    "id": "c24_10237517192",
-    "timestamp": "2026-12-05 07:42",
-    "platform": "Cars24",
-    "make": "Honda",
-    "model": "Brio",
-    "variant": "S(O) MT",
-    "make_year": 2018,
-    "price": 408114,
-    "retail_discount_pct": 27,
-    "deal_score": 96,
-    "mileage": 35349,
-    "hub": "GT World Mall, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-honda-brio-2018-cars-bangalore-10237517192/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/befd2c3e-e33e-11f1-af2d-02ede2007fbe/97a5dc00-9e4f-45c3-861c-383434bc3bbf/9eb3775b-ae74-44a1-b705-c69ebc8e8cbd/947889f4-24fa-4488-a37b-6a8a6b0db11c/slot/1.png"
-  },
-  {
     "id": "c24_10213916187",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -128,8 +112,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/692557a2-ef17-11f1-af2e-02ede2007fbe/4fb515b4-7d40-4e3e-be21-1a7fa76ff6be/f7a52c2a-890e-4e04-87f3-024b6d1a8bef/c7b9b34e-f81f-4619-b6ec-ee35894a766f/slot/1.png"
   },
   {
+    "id": "c24_10237517192",
+    "timestamp": "2026-12-05 16:39",
+    "platform": "Cars24",
+    "make": "Honda",
+    "model": "Brio",
+    "variant": "S(O) MT",
+    "make_year": 2018,
+    "price": 408114,
+    "retail_discount_pct": 27,
+    "deal_score": 96,
+    "mileage": 35349,
+    "hub": "GT World Mall, Bengaluru",
+    "url": "https://www.cars24.com/buy-used-honda-brio-2018-cars-bangalore-10237517192/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/befd2c3e-e33e-11f1-af2d-02ede2007fbe/97a5dc00-9e4f-45c3-861c-383434bc3bbf/9eb3775b-ae74-44a1-b705-c69ebc8e8cbd/947889f4-24fa-4488-a37b-6a8a6b0db11c/slot/1.png"
+  },
+  {
     "id": "c24_10292813195",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -145,7 +145,7 @@
   },
   {
     "id": "c24_10464613181",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -161,7 +161,7 @@
   },
   {
     "id": "c24_10448117189",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -177,7 +177,7 @@
   },
   {
     "id": "c24_10424513155",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Tata",
     "model": "TIAGO NRG",
@@ -193,7 +193,7 @@
   },
   {
     "id": 32394312,
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra Active",
@@ -209,7 +209,7 @@
   },
   {
     "id": 33978054,
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -225,7 +225,7 @@
   },
   {
     "id": "c24_10263576148",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Volkswagen",
     "model": "Polo",
@@ -241,7 +241,7 @@
   },
   {
     "id": "c24_10237918178",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -256,24 +256,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/a66e5ea6-e765-11f1-af2d-02ede2007fbe/847d0bc9-77d9-4568-a8d3-06bb5af6cf95/1fbbf03a-f389-4c73-988d-dee5bb1efdf4/35596cc6-7618-400b-8bef-fe514847b8eb/slot/1.png"
   },
   {
-    "id": "c24_10252890199",
-    "timestamp": "2026-12-05 07:42",
-    "platform": "Cars24",
-    "make": "Renault",
-    "model": "Duster",
-    "variant": "110 PS RXZ DIESEL",
-    "make_year": 2015,
-    "price": 396075,
-    "retail_discount_pct": 66,
-    "deal_score": 90,
-    "mileage": 18700,
-    "hub": "Bellahalli, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-renault-duster-2015-cars-bangalore-10252890199/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/4818c824-4098-11f1-bd55-02ede2007fbe/749e8371-29d1-45be-9c02-e33691ab1ad3/e7e718c9-31fb-4106-abe5-133b54e0e4e3/61764481-0381-4707-8cb3-17caa833f126/slot/camera-SRP.png"
-  },
-  {
     "id": "c24_10237477130",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Ford",
     "model": "FREESTYLE",
@@ -288,8 +272,40 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ae8a6dd2-b67d-11f1-bd5e-02ede2007fbe/09b092dc-c32d-4dec-9038-44ed353df272/54b7ad89-6369-41d3-a595-585b2553bfd2/3a6c348e-6291-4d12-8097-d92de58704d3/slot/1.png"
   },
   {
+    "id": "c24_10286116153",
+    "timestamp": "2026-12-05 16:39",
+    "platform": "Cars24",
+    "make": "Hyundai",
+    "model": "GRAND I10 NIOS",
+    "variant": "SPORTZ 1.2 KAPPA VTVT",
+    "make_year": 2020,
+    "price": 427506,
+    "retail_discount_pct": 45,
+    "deal_score": 90,
+    "mileage": 47951,
+    "hub": "GT World Mall, Bengaluru",
+    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-nios-2020-cars-bangalore-10286116153/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/165b0444-ee69-11f1-af2e-02ede2007fbe/b687834a-b28e-4740-ae2a-bc7089a810f9/dff39e39-5272-45ac-a8b1-c8a19b18c3e4/6f8eda57-00dc-4b45-aa75-edec1fb7e6ef/slot/1.png"
+  },
+  {
+    "id": "c24_10252890199",
+    "timestamp": "2026-12-05 16:39",
+    "platform": "Cars24",
+    "make": "Renault",
+    "model": "Duster",
+    "variant": "110 PS RXZ DIESEL",
+    "make_year": 2015,
+    "price": 396075,
+    "retail_discount_pct": 66,
+    "deal_score": 90,
+    "mileage": 18700,
+    "hub": "Bellahalli, Bengaluru",
+    "url": "https://www.cars24.com/buy-used-renault-duster-2015-cars-bangalore-10252890199/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/4818c824-4098-11f1-bd55-02ede2007fbe/749e8371-29d1-45be-9c02-e33691ab1ad3/e7e718c9-31fb-4106-abe5-133b54e0e4e3/61764481-0381-4707-8cb3-17caa833f126/slot/camera-SRP.png"
+  },
+  {
     "id": "c24_10222179125",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Renault",
     "model": "TRIBER",
@@ -305,7 +321,7 @@
   },
   {
     "id": "c24_10051613179",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -320,24 +336,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/80c253a6-e1e8-11f1-af2d-02ede2007fbe/7dfbac48-6d26-49bb-8203-58b5003bb6df/326fec2d-a23b-4aef-a6eb-46dab7128480/a3bead95-bfc1-49d3-b7d9-43c404ccd78e/slot/1.png"
   },
   {
-    "id": "c24_10286116153",
-    "timestamp": "2026-12-05 07:42",
-    "platform": "Cars24",
-    "make": "Hyundai",
-    "model": "GRAND I10 NIOS",
-    "variant": "SPORTZ 1.2 KAPPA VTVT",
-    "make_year": 2020,
-    "price": 427506,
-    "retail_discount_pct": 45,
-    "deal_score": 90,
-    "mileage": 47951,
-    "hub": "GT World Mall, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-nios-2020-cars-bangalore-10286116153/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/165b0444-ee69-11f1-af2e-02ede2007fbe/b687834a-b28e-4740-ae2a-bc7089a810f9/dff39e39-5272-45ac-a8b1-c8a19b18c3e4/6f8eda57-00dc-4b45-aa75-edec1fb7e6ef/slot/1.png"
-  },
-  {
     "id": 33612415,
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Spinny",
     "make": "Ford",
     "model": "Figo",
@@ -353,7 +353,7 @@
   },
   {
     "id": "c24_10431018189",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "Swift",
@@ -369,7 +369,7 @@
   },
   {
     "id": "c24_19227014172",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Ford",
     "model": "Figo Aspire",
@@ -384,8 +384,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/5387806a-ddf5-11f1-af2d-02ede2007fbe/1ca281df-2989-41f7-a37f-87ef9965d585/af3e109a-cb9c-4c81-968f-0142193db6dd/6c7059ad-42fa-4e24-b382-c8d268f3c7b3/slot/1.png"
   },
   {
+    "id": "c24_10413678122",
+    "timestamp": "2026-12-05 16:39",
+    "platform": "Cars24",
+    "make": "Ford",
+    "model": "FREESTYLE",
+    "variant": "TITANIUM 1.2 PETROL",
+    "make_year": 2019,
+    "price": 401609,
+    "retail_discount_pct": 50,
+    "deal_score": 90,
+    "mileage": 45218,
+    "hub": "Kompally, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-ford-freestyle-2019-cars-hyderabad-10413678122/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/e82df74e-c545-11f1-af2c-02ede2007fbe/m/c95a5876-5dd9-44c3-9a27-9b883a281ae3/b1b1f71d-335c-4d6e-a562-9b5acef456b3/b8daea4e-1eb3-41ac-9a43-3e0ec686e45d/slot/1.png"
+  },
+  {
     "id": "c24_10465676140",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Ford",
     "model": "FREESTYLE",
@@ -401,7 +417,7 @@
   },
   {
     "id": "c24_10419117171",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -416,24 +432,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ff7a00a8-e374-11f1-af2d-02ede2007fbe/507dda47-5a7c-4aca-b42a-8a3df8c92bd3/e0382bbe-511d-4e5f-83bc-e1fd3c197c09/223739c3-acbc-42b3-a85f-22532aafc05a/slot/1.png"
   },
   {
-    "id": "c24_10413678122",
-    "timestamp": "2026-12-05 07:42",
-    "platform": "Cars24",
-    "make": "Ford",
-    "model": "FREESTYLE",
-    "variant": "TITANIUM 1.2 PETROL",
-    "make_year": 2019,
-    "price": 401609,
-    "retail_discount_pct": 50,
-    "deal_score": 90,
-    "mileage": 45218,
-    "hub": "Kompally, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-ford-freestyle-2019-cars-hyderabad-10413678122/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/e82df74e-c545-11f1-af2c-02ede2007fbe/m/c95a5876-5dd9-44c3-9a27-9b883a281ae3/b1b1f71d-335c-4d6e-a562-9b5acef456b3/b8daea4e-1eb3-41ac-9a43-3e0ec686e45d/slot/1.png"
-  },
-  {
     "id": "c24_10224010151",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "IGNIS",
@@ -449,7 +449,7 @@
   },
   {
     "id": 28645789,
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Spinny",
     "make": "Tata",
     "model": "Zest",
@@ -465,7 +465,7 @@
   },
   {
     "id": "c24_10290813184",
-    "timestamp": "2026-12-05 07:42",
+    "timestamp": "2026-12-05 16:39",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
