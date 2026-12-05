@@ -803,5 +803,15 @@
     "registration_number": "KA04******",
     "registration_state": "KA",
     "registered_place": "BENGALURU NORTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-skoda-slavia-ambition-1-0l-tsi-at-a200b613": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-mahindra-be-6-be-6-three-b79-4b7b0fb5": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": "ELECTRONIC CITY  RTO(KA51)"
   }
 }
