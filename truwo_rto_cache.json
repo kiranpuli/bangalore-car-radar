@@ -813,5 +813,30 @@
     "registration_number": "KA51******",
     "registration_state": "KA",
     "registered_place": "ELECTRONIC CITY  RTO(KA51)"
+  },
+  "https://www.truwo.ai/i/2021-skoda-kushaq-style-1-5l-tsi-mt-bengaluru-56908f64": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2024-honda-amaze-1-2l-i-vtec-vx-cvt-ca9be0cb": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2024-toyota-innova-innova-hycross-hybrid-vx-8s-volagerekallahalli-efe666bd": {
+    "registration_number": "KA53******",
+    "registration_state": "KA",
+    "registered_place": "KRISHNARAJAPURAM  RTO(KA53)"
+  },
+  "https://www.truwo.ai/i/2023-hyundai-venue-e-1-2-bengaluru-43bcec44": {
+    "registration_number": "KA04******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU NORTH  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2024-hyundai-creta-sx-o-ivt-1-5-petrol-e6d17ad6": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
   }
 }
