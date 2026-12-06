@@ -838,5 +838,15 @@
     "registration_number": "KA01******",
     "registration_state": "KA",
     "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-tata-nexon-pure-amt-bangalore-84e72734": {
+    "registration_number": "KA53******",
+    "registration_state": "KA",
+    "registered_place": "KRISHNARAJAPURAM  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2023-kia-sonet-gtx-plus-1-0-dct-bengaluru-c31efbd1": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
   }
 }
