@@ -868,5 +868,15 @@
     "registration_number": "KA03******",
     "registration_state": "KA",
     "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2023-hyundai-creta-s-plus-knight-1-5-petrol-2d7b4578": {
+    "registration_number": "KA04******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU NORTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-tata-curvv-creative-plus-s-1-2-petrol-7dc-bangalore-125f9152": {
+    "registration_number": "KA03******",
+    "registration_state": "Karnataka",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
   }
 }
