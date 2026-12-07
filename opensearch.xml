@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>BLR HYD Car Radar</ShortName>
-  <Description>Search 7,480 verified used cars across Spinny, Cars24, Truwo &amp; OLX in Bangalore and Hyderabad.</Description>
+  <Description>Search 7,488 verified used cars across Spinny, Cars24, Truwo &amp; OLX in Bangalore and Hyderabad.</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Image height="32" width="32" type="image/png">https://kiranpuli.github.io/bangalore-car-radar/favicon-32x32.png</Image>
   <Url type="text/html" method="get" template="https://kiranpuli.github.io/bangalore-car-radar/?q={searchTerms}" />
