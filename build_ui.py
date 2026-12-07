@@ -739,17 +739,17 @@ html_content = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Primary Meta Tags -->
-  <title>BLR · HYD Car Radar — Verified Used Cars in Bangalore &amp; Hyderabad</title>
-  <meta name="title" content="BLR · HYD Car Radar — Verified Used Cars in Bangalore &amp; Hyderabad">
-  <meta name="description" content="Search """ + f"{len(cars):,}+" + """ verified pre-owned cars across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Includes local vs out-of-state RTO compliance checks, owner history, on-road savings, and algorithmic Deal Score ratings.">
-  <meta name="keywords" content="Bangalore used cars, Hyderabad used cars, Spinny Bangalore, Cars24 Hyderabad, Truwo, OLX used cars, pre-owned cars under 4 lakhs, KA RTO used cars, TS TG RTO cars, BH series cars, used car deal score">
-  <meta name="author" content="BLR · HYD Car Radar">
+  <title>India Car Radar — Verified Used Cars &amp; Fair Value Ratings</title>
+  <meta name="title" content="India Car Radar — Verified Used Cars &amp; Fair Value Ratings">
+  <meta name="description" content="Search """ + f"{len(cars):,}+" + """ verified pre-owned cars across Spinny, Cars24, Truwo, and OLX in India (Bangalore, Hyderabad &amp; expanding). Includes local vs out-of-state RTO compliance checks, owner history, on-road savings, and algorithmic Deal Score ratings.">
+  <meta name="keywords" content="India used cars, Bangalore used cars, Hyderabad used cars, Spinny, Cars24, Truwo, OLX used cars, pre-owned cars under 4 lakhs, KA RTO, TS TG RTO, BH series cars, used car deal score">
+  <meta name="author" content="India Car Radar">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://kiranpuli.github.io/bangalore-car-radar/">
 
   <!-- Crawler, Sitemap, OpenSearch & AI Agent (llms.txt + JSON API) Discovery -->
   <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
-  <link rel="search" type="application/opensearchdescription+xml" title="BLR · HYD Car Radar Search" href="opensearch.xml">
+  <link rel="search" type="application/opensearchdescription+xml" title="India Car Radar Search" href="opensearch.xml">
   <link rel="alternate" type="text/plain" title="LLM Structured Catalog (llms.txt)" href="llms.txt">
   <link rel="alternate" type="text/plain" title="LLM Full Dataset (llms-full.txt)" href="llms-full.txt">
   <link rel="alternate" type="application/json" title="Top Deals JSON API (Score 80+)" href="api/top-deals.json">
@@ -763,8 +763,8 @@ html_content = """<!DOCTYPE html>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="BLR · HYD Car Radar">
-  <meta name="application-name" content="BLR · HYD Car Radar">
+  <meta name="apple-mobile-web-app-title" content="India Car Radar">
+  <meta name="application-name" content="India Car Radar">
   <meta name="format-detection" content="telephone=no">
 
   <!-- Favicons & App Icons -->
@@ -778,22 +778,22 @@ html_content = """<!DOCTYPE html>
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kiranpuli.github.io/bangalore-car-radar/">
-  <meta property="og:title" content="BLR · HYD Car Radar — Verified Used Cars, RTO Checks &amp; Deal Scores">
-  <meta property="og:description" content="Compare """ + f"{len(cars):,}+" + """ used cars across Spinny, Cars24, Truwo, and OLX in Bangalore &amp; Hyderabad with live RTO state risk warnings, owner counts, and fair value ratings.">
+  <meta property="og:title" content="India Car Radar — Verified Used Cars, RTO Checks &amp; Deal Scores">
+  <meta property="og:description" content="Compare """ + f"{len(cars):,}+" + """ used cars across Spinny, Cars24, Truwo, and OLX in India with live RTO state risk warnings, owner counts, and fair value ratings.">
   <meta property="og:image" content="https://kiranpuli.github.io/bangalore-car-radar/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BLR HYD Car Radar Preview">
-  <meta property="og:site_name" content="BLR · HYD Car Radar">
+  <meta property="og:image:alt" content="India Car Radar Preview">
+  <meta property="og:site_name" content="India Car Radar">
   <meta property="og:locale" content="en_IN">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://kiranpuli.github.io/bangalore-car-radar/">
-  <meta name="twitter:title" content="BLR · HYD Car Radar — Verified Used Cars, RTO Checks &amp; Deal Scores">
-  <meta name="twitter:description" content="Compare """ + f"{len(cars):,}+" + """ used cars across Spinny, Cars24, Truwo, and OLX in Bangalore &amp; Hyderabad with live RTO state risk warnings, owner counts, and fair value ratings.">
+  <meta name="twitter:title" content="India Car Radar — Verified Used Cars, RTO Checks &amp; Deal Scores">
+  <meta name="twitter:description" content="Compare """ + f"{len(cars):,}+" + """ used cars across Spinny, Cars24, Truwo, and OLX in India with live RTO state risk warnings, owner counts, and fair value ratings.">
   <meta name="twitter:image" content="https://kiranpuli.github.io/bangalore-car-radar/og-image.png">
-  <meta name="twitter:image:alt" content="BLR HYD Car Radar Preview">
+  <meta name="twitter:image:alt" content="India Car Radar Preview">
 
   <!-- Schema.org Structured Data for Search Bots & AI Agents -->
 """ + json_ld_script + """
@@ -4539,8 +4539,8 @@ html_content = """<!DOCTYPE html>
       <div class="site-header-left">
         <a href="#" class="nav-brand" title="Bangalore & Hyderabad Car Radar — Verified Used Cars">
           <img src="favicon.svg" alt="Car Radar" class="nav-brand-icon" />
-          <span class="nav-brand-name">BLR · HYD Car Radar</span>
-          <span class="nav-brand-pill">LIVE RADAR</span>
+          <span class="nav-brand-name">India Car Radar</span>
+          <span class="nav-brand-pill">LIVE</span>
         </a>
         <div class="nav-status-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
@@ -4580,13 +4580,13 @@ html_content = """<!DOCTYPE html>
     <!-- Hero Section (Playful & Friendly) -->
     <header class="hero-section">
       <div class="hero-badge-row">
-        <span class="tagline-badge">🚗 India Car Radar</span>
+        <span class="tagline-badge">🇮🇳 India Car Radar</span>
         <span class="hero-live-pill" id="hero-live-pill">● <span id="hero-live-count">""" + f"{len(cars):,}" + """</span> verified cars live</span>
         <span class="hero-sync-pill" id="hero-sync-pill">⏱️ Synced <span id="hero-sync-time">""" + sync_time_str + """</span></span>
       </div>
-      <h1 class="heading-1 hero-heading">Find verified cars in """ + city_names_headline + """ — zero RTO surprises ✨</h1>
+      <h1 class="heading-1 hero-heading">Verified used cars across India, priced honestly.</h1>
       <p class="body-3 hero-subhead">
-        Honest price ratings, live RTO state &amp; tax checks, owner history, and zero sales pressure across 4 top marketplaces.
+        Compare """ + f"{len(cars):,}+" + """ listings in """ + city_names_headline + """ from Spinny, Cars24, Truwo, and OLX with live RTO tax checks and owner history.
       </p>
       <div class="hero-platforms-bar">
         <span class="hero-plat-badge"><span class="source-dot spinny-dot"></span><strong>Spinny</strong><span class="hero-plat-count">(<span id="hero-count-spinny">""" + f"{spinny_total:,}" + """</span>)</span></span>
@@ -5112,11 +5112,11 @@ html_content = """<!DOCTYPE html>
       <div class="footer-top-grid">
         <div class="footer-brand-wrap">
           <a href="#" class="footer-brand-title">
-            <img src="favicon.svg" alt="BLR & HYD Car Radar" class="footer-brand-icon" />
-            <span>BLR · HYD Car Radar</span>
+            <img src="favicon.svg" alt="India Car Radar" class="footer-brand-icon" />
+            <span>India Car Radar</span>
           </a>
           <p class="footer-brand-desc">
-            Independent Bangalore &amp; Hyderabad pre-owned car aggregator &amp; deal discovery engine. Track honest market values, verify local vs out-of-state RTO plates, compare across 4 top platforms, and avoid overpaying.
+            Independent pre-owned car search and fair-value engine across India. Verify local vs out-of-state RTO plates, check owner history, and compare listings across 4 marketplaces.
           </p>
           <div class="footer-live-stats">
             <span class="footer-stat-pill"><span class="pulse-dot"></span><span id="footer-count">""" + f"{len(cars):,}+" + """</span> Verified Cars</span>
@@ -5127,10 +5127,10 @@ html_content = """<!DOCTYPE html>
         <div class="footer-col">
           <div class="footer-col-title">Platforms Scanned</div>
           <ul class="footer-links-list">
-            <li><a href="https://www.spinny.com/used-cars-in-bangalore/s/" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot spinny-dot"></span>Spinny Bangalore</a></li>
-            <li><a href="https://www.cars24.com/buy-used-cars-bengaluru/" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot cars24-dot"></span>Cars24 Bangalore</a></li>
-            <li><a href="https://truwo.in/" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot truwo-dot"></span>Truwo Hub</a></li>
-            <li><a href="https://www.olx.in/bengaluru_g4058803/cars_c84" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot olx-dot"></span>OLX Used Cars</a></li>
+            <li><a href="https://www.spinny.com/used-cars-in-bangalore/s/" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot spinny-dot"></span>Spinny</a></li>
+            <li><a href="https://www.cars24.com/buy-used-cars-bengaluru/" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot cars24-dot"></span>Cars24</a></li>
+            <li><a href="https://truwo.in/" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot truwo-dot"></span>Truwo</a></li>
+            <li><a href="https://www.olx.in/bengaluru_g4058803/cars_c84" target="_blank" rel="noopener noreferrer" class="footer-link"><span class="source-dot olx-dot"></span>OLX</a></li>
           </ul>
         </div>
 
@@ -5138,7 +5138,7 @@ html_content = """<!DOCTYPE html>
           <div class="footer-col-title">Govt Verification Tools</div>
           <ul class="footer-links-list">
             <li><a href="https://vahan.parivahan.gov.in/nrservices/faces/user/citizen/citizenlogin.xhtml" target="_blank" rel="noopener noreferrer" class="footer-link">Parivahan RC Portal <span class="footer-link-badge">Govt</span></a></li>
-            <li><a href="https://btp.gov.in/" target="_blank" rel="noopener noreferrer" class="footer-link">Bangalore Traffic Police Challan <span class="footer-link-badge">BTP</span></a></li>
+            <li><a href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener noreferrer" class="footer-link">MoRTH e-Challan <span class="footer-link-badge">Govt</span></a></li>
             <li><a href="https://iib.gov.in/" target="_blank" rel="noopener noreferrer" class="footer-link">IIB Vehicle Insurance History</a></li>
             <li><a href="https://www.npci.org.in/what-we-do/netc-fastag/check-your-netc-fastag-status" target="_blank" rel="noopener noreferrer" class="footer-link">FASTag Active &amp; Blacklist Check</a></li>
           </ul>
@@ -5159,11 +5159,11 @@ html_content = """<!DOCTYPE html>
 
       <div class="footer-bottom">
         <div class="footer-disclaimer">
-          © 2026 Bangalore Car Radar. Open source, independent consumer research utility. Not affiliated with, endorsed by, or sponsored by Spinny, Cars24, Truwo, OLX, or MoRTH Parivahan. All trademarks and vehicle badges are property of their respective owners.
+          © 2026 India Car Radar. Open source, independent consumer research utility. Not affiliated with, endorsed by, or sponsored by Spinny, Cars24, Truwo, OLX, or MoRTH Parivahan. All trademarks and vehicle badges are property of their respective owners.
         </div>
         <div class="footer-credits">
-          <span>Bangalore, KA 🇮🇳</span>
-          <a href="https://github.com/kiranpuli/bangalore-car-radar" target="_blank" rel="noopener noreferrer">v2.4.0 Production</a>
+          <span>India 🇮🇳</span>
+          <a href="https://github.com/kiranpuli/bangalore-car-radar" target="_blank" rel="noopener noreferrer">v2.5.0 Production</a>
         </div>
       </div>
     </footer>
@@ -5328,7 +5328,7 @@ html_content = """<!DOCTYPE html>
           <span>Navigate <kbd class="cmdk-kbd">↑</kbd> <kbd class="cmdk-kbd">↓</kbd></span>
           <span>Select <kbd class="cmdk-kbd">↵</kbd></span>
         </div>
-        <span>Bangalore Car Radar</span>
+        <span>India Car Radar</span>
       </div>
     </div>
   </div>
@@ -6084,7 +6084,7 @@ html_content = """<!DOCTYPE html>
     syncAllFilterUIsFromState();
 
     // Word-by-word reveal for B11 tagline
-    const taglineContent = "Honest prices and simple condition checks. Every car in Bangalore rated for fair value so you buy with confidence.";
+    const taglineContent = "Honest prices and clear condition checks. Every car across India rated for fair value.";
     const taglineEl = document.getElementById('tagline-words');
     if (taglineEl) {
       taglineEl.innerHTML = taglineContent.split(' ').map((word, i) => `<span class="tagline-word" data-w="${i}">${word}</span>`).join(' ');
@@ -7554,7 +7554,7 @@ html_content = """<!DOCTYPE html>
             'Priority': 'high',
             'Click': window.location.href
           },
-          body: 'Bangalore Car Radar: Mobile push alerts are connected successfully!'
+          body: 'India Car Radar: Mobile push alerts are connected!'
         });
         if (res.ok) {
           if (resBox) {

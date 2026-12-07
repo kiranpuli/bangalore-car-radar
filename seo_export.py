@@ -138,8 +138,8 @@ def build_json_ld_script(api_cars, stats, sync_iso):
             "@type": "WebSite",
             "@id": f"{BASE_URL}/#website",
             "url": f"{BASE_URL}/",
-            "name": "BLR · HYD Car Radar",
-            "alternateName": ["Bangalore Car Radar", "Hyderabad Car Radar"],
+            "name": "India Car Radar",
+            "alternateName": ["BLR · HYD Car Radar", "Bangalore Car Radar", "Hyderabad Car Radar"],
             "description": (
                 f"Live pre-owned car search engine aggregating {stats['total_cars']:,} inspected listings across "
                 f"Spinny, Cars24, Truwo, and OLX in Bangalore and Hyderabad with RTO state tax checks, "
@@ -158,7 +158,7 @@ def build_json_ld_script(api_cars, stats, sync_iso):
         {
             "@type": "Organization",
             "@id": f"{BASE_URL}/#organization",
-            "name": "BLR · HYD Car Radar",
+            "name": "India Car Radar",
             "url": f"{BASE_URL}/",
             "logo": f"{BASE_URL}/icon-512.png",
             "sameAs": ["https://github.com/kiranpuli/bangalore-car-radar"],
@@ -500,8 +500,8 @@ Sitemap: {base_url}/sitemap.xml
     # 4. Write opensearch.xml
     opensearch_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-  <ShortName>BLR HYD Car Radar</ShortName>
-  <Description>Search {stats['total_cars']:,} verified used cars across Spinny, Cars24, Truwo &amp; OLX in Bangalore and Hyderabad.</Description>
+  <ShortName>India Car Radar</ShortName>
+  <Description>Search {stats['total_cars']:,} verified used cars across Spinny, Cars24, Truwo &amp; OLX in India.</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Image height="32" width="32" type="image/png">{base_url}/favicon-32x32.png</Image>
   <Url type="text/html" method="get" template="{base_url}/?q={{searchTerms}}" />
@@ -511,7 +511,7 @@ Sitemap: {base_url}/sitemap.xml
         f.write(opensearch_xml)
 
     # 5. Write llms.txt & llms-full.txt (llmstxt.org format)
-    llms_txt = f"""# BLR · HYD Car Radar
+    llms_txt = f"""# India Car Radar
 
 > Independent pre-owned car search engine aggregating {stats['total_cars']:,} live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
 
@@ -575,7 +575,7 @@ AI agents can construct direct pre-filtered links using URL query parameters:
     plat_md = "\n".join(f"- **{k}**: {v:,} cars" for k, v in plat_counts.most_common())
     makes_md = "\n".join(f"- **{m}**: {cnt:,} cars" for m, cnt in top_makes)
 
-    llms_full_txt = f"""# BLR · HYD Car Radar — Full Market Context & Live Top Deals
+    llms_full_txt = f"""# India Car Radar — Full Market Context & Live Top Deals
 Updated: {sync_human}
 Canonical Site: {base_url}/
 JSON Endpoints:

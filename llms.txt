@@ -1,4 +1,4 @@
-# BLR · HYD Car Radar
+# India Car Radar
 
 > Independent pre-owned car search engine aggregating 7,494 live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
 
