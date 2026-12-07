@@ -1,5 +1,21 @@
 [
   {
+    "id": "c24_10443918151",
+    "timestamp": "2026-12-07 20:02",
+    "platform": "Cars24",
+    "make": "Hyundai",
+    "model": "i10",
+    "variant": "MAGNA 1.1",
+    "make_year": 2015,
+    "price": 282108,
+    "retail_discount_pct": 40,
+    "deal_score": 78,
+    "mileage": 55258,
+    "hub": "Kukatpally, Metro Cash & Carry, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-hyundai-i10-2015-cars-hyderabad-10443918151/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/edcb3fe4-f228-11f1-af2f-02ede2007fbe/26011cee-8525-4a56-80c0-b26a98e343cd/7bb08b3d-ff8c-452a-877d-ce96048505bb/1fff2865-1474-4962-90d4-bae62a7db67f/slot/1.png"
+  },
+  {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
     "timestamp": "2026-12-07 13:13",
     "platform": "Truwo",
@@ -462,21 +478,5 @@
     "hub": "Upperpally, Attapur, Hyderabad",
     "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2017-cars-hyderabad-10401914170/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/47dd8b6a-ddc8-11f1-af2d-02ede2007fbe/60a1f10f-a0a5-4c00-90cb-69d5cdf39208/e49d1f72-bd49-4bc8-8f7f-0ba1cda5ac32/bf62c631-1fcc-4e4e-820a-3d51eb6f537c/slot/1.png"
-  },
-  {
-    "id": "c24_10475173101",
-    "timestamp": "2026-12-07 13:13",
-    "platform": "Cars24",
-    "make": "Ford",
-    "model": "New Figo",
-    "variant": "TITANIUM 1.5 PETROL AT",
-    "make_year": 2016,
-    "price": 386878,
-    "retail_discount_pct": 45,
-    "deal_score": 84,
-    "mileage": 30126,
-    "hub": "Kompally, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-ford-new-figo-2016-cars-hyderabad-10475173101/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/4ef5356e-d2e8-11f1-af2d-02ede2007fbe/1a5fd4a9-d46c-4bf7-b078-eb08a5023fe4/fb7af52a-cab8-4f7b-a5cc-bdbb63fc38f9/b04779fb-3577-477a-8adb-1208e5a32136/slot/1.png"
   }
 ]
