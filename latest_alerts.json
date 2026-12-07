@@ -1,5 +1,21 @@
 [
   {
+    "id": "olx_1863637574",
+    "timestamp": "2026-12-07 13:02",
+    "platform": "OLX",
+    "make": "Maruti Suzuki",
+    "model": "Dzire",
+    "variant": "2017-2020 VDI",
+    "make_year": 2018,
+    "price": 215000.0,
+    "retail_discount_pct": 73,
+    "deal_score": 90,
+    "mileage": 1999,
+    "hub": "Karanataka bangalore nagarabhavi 2nd stage",
+    "url": "https://www.olx.in/item/iid-1863637574",
+    "img": "https://apollo.olx.in:443/v1/files/ojhr3ozyggyu-IN/image;s=780x0;q=80"
+  },
+  {
     "id": "c24_10288117117",
     "timestamp": "2026-12-07 02:56",
     "platform": "Cars24",
@@ -462,21 +478,5 @@
     "hub": "Vaishnavi Sapphire Centre, Yeswanthpur",
     "url": "https://www.cars24.com/buy-used-ford-new-figo-2018-cars-bangalore-10208811182/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/1bcab3e0-e903-11f1-af2e-02ede2007fbe/37bdceb9-35bf-4baf-947d-001c6796f99d/32050d0f-d302-4e59-8b77-2654cd5acd77/153018de-4d71-49fd-a6c4-b8ab2ab8c078/slot/1.png"
-  },
-  {
-    "id": 34078556,
-    "timestamp": "2026-12-07 02:56",
-    "platform": "Spinny",
-    "make": "Hyundai",
-    "model": "Xcent",
-    "variant": "S",
-    "make_year": 2017,
-    "price": 392000.0,
-    "retail_discount_pct": 41,
-    "deal_score": 84,
-    "mileage": 58403,
-    "hub": "Spinny Car Hub, Ace Tech Park, Financial District",
-    "url": "https://www.spinny.com/buy-used-cars/hyderabad/hyundai/xcent/s-2017/34078556/",
-    "img": "https://assets.spinny.com/sp-file-system/public/2026-12-01/60e2970a89f74ec89e30a7fb8abbaf5e/raw/file.JPG"
   }
 ]
