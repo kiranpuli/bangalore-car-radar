@@ -13,6 +13,12 @@ import re
 from collections import Counter
 
 BASE_URL = "https://kiranpuli.github.io/bangalore-car-radar"
+CITY_CODES = {
+    "bangalore": "BLR", "hyderabad": "HYD", "chennai": "CHE", "pune": "PNQ",
+    "mumbai": "BOM", "delhi": "DEL", "delhi-ncr": "NCR", "gurgaon": "GGN",
+    "noida": "NOI", "kolkata": "CCU", "ahmedabad": "AMD", "kochi": "COK",
+    "jaipur": "JAI", "chandigarh": "IXC",
+}
 
 
 def _esc(val):
@@ -271,7 +277,7 @@ def render_ssr_cards_html(api_cars):
         plat_cls = "olx" if plat == "olx" else ("truwo" if plat == "truwo" else ("cars24" if plat == "cars24" else "spinny"))
         tier = "Direct Seller" if plat == "olx" else ("Direct Owner" if plat == "truwo" else ("Assured" if c["category"] in ("assured", "verified") else ("Certified" if plat == "cars24" else "Wholesale")))
         city_name = c["city"]
-        city_short = "HYD" if c["city_slug"] == "hyderabad" else "BLR"
+        city_short = CITY_CODES.get(c["city_slug"], city_name[:3].upper())
         price_str = f"₹{c['price_lakhs']:.2f}L"
         top_price_str = f"₹{c['on_road_price_inr'] / 100000:.2f}L" if c["on_road_price_inr"] else ""
         disc_pct = c["savings_pct"]
@@ -359,10 +365,7 @@ def generate_seo_and_agent_assets(base_dir, cars, alerts_list, sync_dt, base_url
         "total_cars": len(api_cars),
         "top_deals_score_80_plus": len(top_deals),
         "curated_under_4l_80k": len(curated),
-        "cities": {
-            "bangalore": city_counts.get("bangalore", 0),
-            "hyderabad": city_counts.get("hyderabad", 0),
-        },
+        "cities": dict(city_counts.most_common()),
         "platforms": dict(plat_counts),
         "rto_compliance": dict(rto_counts),
         "owners": dict(owner_counts),
@@ -540,17 +543,20 @@ AI agents can construct direct pre-filtered links using URL query parameters:
 - `?sort=score|discount_desc|price_asc|price_desc|year_desc|km_asc`
 
 ## Live Snapshot Summary
-- Total Verified Listings: {stats['total_cars']:,} (Bangalore: {stats['cities']['bangalore']:,}, Hyderabad: {stats['cities']['hyderabad']:,})
+- Total Verified Listings: {stats['total_cars']:,} ({", ".join(f"{slug.title()}: {cnt:,}" for slug, cnt in stats['cities'].items())})
 - Score 80+ Top Deals: {len(top_deals):,} (Curated <= ₹4L & <= 80k km: {len(curated):,})
 - RTO Breakdown: Local={rto_counts.get('local', 0):,}, Out-of-State={rto_counts.get('out_of_state', 0):,}, BH={rto_counts.get('bh', 0):,}, Check RC={rto_counts.get('unknown', 0):,}
 """
     with open(os.path.join(base_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms_txt)
 
-    # Top 120 Score 80+ deals under ₹6L (balanced across BLR + HYD) for llms-full.txt
-    blr_top = [c for c in top_deals if c["city_slug"] == "bangalore"][:60]
-    hyd_top = [c for c in top_deals if c["city_slug"] == "hyderabad"][:60]
-    sample_rows = sorted(blr_top + hyd_top, key=lambda x: x["deal_score"], reverse=True)[:120]
+    # Top 120 Score 80+ deals balanced across all active cities for llms-full.txt
+    active_city_slugs = list(stats["cities"].keys()) or ["bangalore"]
+    per_city = max(10, 120 // len(active_city_slugs))
+    city_buckets = []
+    for slug in active_city_slugs:
+        city_buckets.extend([c for c in top_deals if c["city_slug"] == slug][:per_city])
+    sample_rows = sorted(city_buckets, key=lambda x: x["deal_score"], reverse=True)[:120]
 
     table_lines = [
         "| Score | City | Vehicle | Price (₹L) | On-Road (₹L) | Save | KM | Fuel | Gear | Owners | RTO | Hub | Link |",

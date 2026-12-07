@@ -10,6 +10,7 @@ Visual System:
 - Ergonomic Filters: Multi-faceted workbench, continuous price scrubbing, quick archetypes, active filter tags
 """
 
+from collections import Counter
 import json
 import os
 import shutil
@@ -50,8 +51,45 @@ spinny_total = len([c for c in cars if c.get('platform') == 'Spinny'])
 cars24_total = len([c for c in cars if c.get('platform') == 'Cars24'])
 truwo_total = len([c for c in cars if c.get('platform') == 'Truwo'])
 olx_total = len([c for c in cars if c.get('platform') == 'OLX'])
-blr_total = len([c for c in cars if (c.get('city_slug') or 'bangalore') == 'bangalore'])
-hyd_total = len([c for c in cars if c.get('city_slug') == 'hyderabad'])
+
+CITY_EMOJIS = {
+    "bangalore": "🏙️", "hyderabad": "🕌", "chennai": "🌊", "pune": "⛰️",
+    "mumbai": "🌆", "delhi": "🏛️", "delhi-ncr": "🏛️", "gurgaon": "🏙️",
+    "noida": "🏙️", "kolkata": "🌉", "ahmedabad": "🏯", "kochi": "🌴",
+    "jaipur": "🏰", "chandigarh": "🌳",
+}
+CITY_CODES = {
+    "bangalore": "BLR", "hyderabad": "HYD", "chennai": "CHE", "pune": "PNQ",
+    "mumbai": "BOM", "delhi": "DEL", "delhi-ncr": "NCR", "gurgaon": "GGN",
+    "noida": "NOI", "kolkata": "CCU", "ahmedabad": "AMD", "kochi": "COK",
+    "jaipur": "JAI", "chandigarh": "IXC",
+}
+city_counter = Counter(((c.get('city_slug') or 'bangalore').lower(), (c.get('city') or 'Bangalore')) for c in cars)
+city_entries = sorted(
+    [
+        {
+            "slug": s,
+            "name": n,
+            "count": cnt,
+            "emoji": CITY_EMOJIS.get(s, "📍"),
+            "short": CITY_CODES.get(s, n[:3].upper()),
+        }
+        for (s, n), cnt in city_counter.items()
+    ],
+    key=lambda x: x["count"],
+    reverse=True,
+)
+cities_json = json.dumps(city_entries, separators=(",", ":"))
+city_options_html = f'<option value="all">🇮🇳 All India ({len(cars):,})</option>' + "".join(
+    f'<option value="{e["slug"]}">{e["emoji"]} {e["name"]} ({e["count"]:,})</option>' for e in city_entries
+)
+city_mobile_options_html = f'<option value="all">🇮🇳 All Cities ({len(cars):,})</option>' + "".join(
+    f'<option value="{e["slug"]}">{e["emoji"]} {e["name"]} ({e["count"]:,})</option>' for e in city_entries
+)
+if len(city_entries) <= 2:
+    city_names_headline = " &amp; ".join(e["name"] for e in city_entries) or "India"
+else:
+    city_names_headline = ", ".join(e["name"] for e in city_entries[:3]) + (f" + {len(city_entries) - 3} more" if len(city_entries) > 3 else "")
 
 import re
 
@@ -1436,7 +1474,7 @@ html_content = """<!DOCTYPE html>
     }
 
     .deck-search-wrap {
-      flex: 1 1 280px;
+      flex: 1 1 220px;
       position: relative;
       display: flex;
       align-items: center;
@@ -1722,48 +1760,6 @@ html_content = """<!DOCTYPE html>
       background: rgba(245, 158, 11, 0.14);
       color: #fbbf24;
       border-color: rgba(245, 158, 11, 0.28);
-    }
-    /* Hero City Switcher Bar */
-    .city-switcher-bar {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 14px;
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      flex-wrap: wrap;
-    }
-    .city-seg-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--dur-fast) var(--ease-base);
-    }
-    .city-seg-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-subsurface);
-    }
-    .city-seg-btn.active {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber-text);
-      box-shadow: inset 0 0 0 1px var(--accent-amber);
-    }
-    .city-seg-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      opacity: 0.8;
     }
     /* Modal RTO Advisory Box */
     .modal-rto-box {
@@ -3825,6 +3821,16 @@ html_content = """<!DOCTYPE html>
       .mobile-theme-btn:active {
         transform: scale(0.94);
       }
+      .mobile-dropdowns-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .mobile-dropdowns-row .mobile-sort-select {
+        width: 100%;
+        min-width: 0;
+      }
       .mobile-subbar-row {
         display: flex;
         align-items: center;
@@ -4516,28 +4522,14 @@ html_content = """<!DOCTYPE html>
     <!-- Hero Section (Playful & Friendly) -->
     <header class="hero-section">
       <div class="hero-badge-row">
-        <span class="tagline-badge">🚗 BLR &amp; HYD Car Radar</span>
+        <span class="tagline-badge">🚗 India Car Radar</span>
         <span class="hero-live-pill" id="hero-live-pill">● <span id="hero-live-count">""" + f"{len(cars):,}" + """</span> verified cars live</span>
         <span class="hero-sync-pill" id="hero-sync-pill">⏱️ Synced <span id="hero-sync-time">""" + sync_time_str + """</span></span>
       </div>
-      <h1 class="heading-1 hero-heading">Find verified cars in Bangalore &amp; Hyderabad — zero RTO surprises ✨</h1>
+      <h1 class="heading-1 hero-heading">Find verified cars in """ + city_names_headline + """ — zero RTO surprises ✨</h1>
       <p class="body-3 hero-subhead">
         Honest price ratings, live RTO state &amp; tax checks, owner history, and zero sales pressure across 4 top marketplaces.
       </p>
-      <div class="city-switcher-bar" id="city-switcher-bar" role="tablist" aria-label="City Filter">
-        <button type="button" class="city-seg-btn active" id="btn-city-all" data-city="all" onclick="setCity('all')" role="tab">
-          <span>🌆 All Cities</span>
-          <span class="city-seg-count" id="city-count-all">""" + f"{len(cars):,}" + """</span>
-        </button>
-        <button type="button" class="city-seg-btn" id="btn-city-bangalore" data-city="bangalore" onclick="setCity('bangalore')" role="tab">
-          <span>🏙️ Bangalore</span>
-          <span class="city-seg-count" id="city-count-blr">""" + f"{blr_total:,}" + """</span>
-        </button>
-        <button type="button" class="city-seg-btn" id="btn-city-hyderabad" data-city="hyderabad" onclick="setCity('hyderabad')" role="tab">
-          <span>🕌 Hyderabad</span>
-          <span class="city-seg-count" id="city-count-hyd">""" + f"{hyd_total:,}" + """</span>
-        </button>
-      </div>
       <div class="hero-platforms-bar">
         <span class="hero-plat-badge"><span class="source-dot spinny-dot"></span><strong>Spinny</strong><span class="hero-plat-count">(<span id="hero-count-spinny">""" + f"{spinny_total:,}" + """</span>)</span></span>
         <span class="hero-plat-badge"><span class="source-dot cars24-dot"></span><strong>Cars24</strong><span class="hero-plat-count">(<span id="hero-count-cars24">""" + f"{cars24_total:,}" + """</span>)</span></span>
@@ -4581,7 +4573,22 @@ html_content = """<!DOCTYPE html>
         </button>
       </div>
 
-      <!-- Line 2: 4 Clean Quick Chips + Sort Select -->
+      <!-- Line 2: City & Sort Dropdowns -->
+      <div class="mobile-dropdowns-row">
+        <select id="ctrl-mobile-city" class="mobile-sort-select" onchange="setCity(this.value)" aria-label="Select city">
+          """ + city_mobile_options_html + """
+        </select>
+        <select id="ctrl-mobile-sort" class="mobile-sort-select" onchange="onSortChange(this.value)" aria-label="Sort cars">
+          <option value="score">Best Value</option>
+          <option value="price_asc">Price: Low-High</option>
+          <option value="price_desc">Price: High-Low</option>
+          <option value="discount_desc">Top Discount %</option>
+          <option value="year_desc">Newest</option>
+          <option value="km_asc">Lowest KM</option>
+        </select>
+      </div>
+
+      <!-- Line 3: Quick Facet Chips Strip -->
       <div class="mobile-subbar-row">
         <div class="mobile-quick-chips-strip" id="mobile-quick-strip" role="toolbar" aria-label="Quick Filters">
           <button type="button" class="quick-chip active" id="qchip-curated" onclick="toggleQuickFilter('curated')">
@@ -4597,27 +4604,10 @@ html_content = """<!DOCTYPE html>
           <button type="button" class="quick-chip" id="qchip-local-rto" onclick="toggleQuickFilter('rto', 'local')">
             <span>🏛️ Local RTO</span>
           </button>
-          <button type="button" class="quick-chip" id="qchip-city-blr" onclick="setCity('bangalore')">
-            <span>🏙️ Bangalore</span>
-          </button>
-          <button type="button" class="quick-chip" id="qchip-city-hyd" onclick="setCity('hyderabad')">
-            <span>🕌 Hyderabad</span>
-          </button>
           <button type="button" class="quick-chip" id="qchip-all" onclick="setViewMode('all')">
             <span>All Cars</span>
             <span class="qchip-count" id="qcount-all">0</span>
           </button>
-        </div>
-
-        <div class="mobile-sort-wrap">
-          <select id="ctrl-mobile-sort" class="mobile-sort-select" onchange="onSortChange(this.value)" aria-label="Sort cars">
-            <option value="score">Best Value</option>
-            <option value="price_asc">Price: Low-High</option>
-            <option value="price_desc">Price: High-Low</option>
-            <option value="discount_desc">Top Discount %</option>
-            <option value="year_desc">Newest</option>
-            <option value="km_asc">Lowest KM</option>
-          </select>
         </div>
       </div>
     </div>
@@ -4683,6 +4673,11 @@ html_content = """<!DOCTYPE html>
         </div>
 
         <div class="deck-actions-right">
+          <div class="deck-sort-wrap deck-city-wrap">
+            <select id="ctrl-city" class="deck-select" onchange="setCity(this.value)" aria-label="Select city">
+              """ + city_options_html + """
+            </select>
+          </div>
           <div class="deck-sort-wrap">
             <select id="ctrl-sort" class="deck-select" onchange="onSortChange(this.value)">
               <option value="score">Best Value First</option>
@@ -5286,6 +5281,7 @@ html_content = """<!DOCTYPE html>
   <script>
     const CARS = """ + cars_json + """;
     const ALERTS = """ + alerts_json + """;
+    const CITIES = """ + cities_json + """;
 
     // Application state - Defaults strictly to Curated Top Deals to Consider (< ₹5L, Score 80+)
     function loadExcludedModels() {
@@ -5419,24 +5415,19 @@ html_content = """<!DOCTYPE html>
       if (!container) return;
 
       if (!query) {
+        const cityCmdkHtml = CITIES.slice(0, 6).map(ci => `
+          <div class="cmdk-item" onclick="executeCmdkAction('city_${ci.slug}')">
+            <div class="cmdk-item-left">
+              <span class="cmdk-item-icon">${ci.emoji}</span>
+              <span class="cmdk-item-label">${ci.name} Cars Only</span>
+              <span class="cmdk-item-sub">${ci.count.toLocaleString('en-IN')} verified listings · Local RTO check</span>
+            </div>
+            <span class="cmdk-item-badge">City</span>
+          </div>
+        `).join('');
         container.innerHTML = `
           <div class="cmdk-group-title">Popular Quick Choices</div>
-          <div class="cmdk-item" onclick="executeCmdkAction('city_bangalore')">
-            <div class="cmdk-item-left">
-              <span class="cmdk-item-icon">🏙️</span>
-              <span class="cmdk-item-label">Bangalore Cars Only</span>
-              <span class="cmdk-item-sub">Whitefield, Electronic City, Yelahanka · KA RTO</span>
-            </div>
-            <span class="cmdk-item-badge">City</span>
-          </div>
-          <div class="cmdk-item" onclick="executeCmdkAction('city_hyderabad')">
-            <div class="cmdk-item-left">
-              <span class="cmdk-item-icon">🕌</span>
-              <span class="cmdk-item-label">Hyderabad Cars Only</span>
-              <span class="cmdk-item-sub">Madhapur, Kondapur, Uppal · TS / TG RTO</span>
-            </div>
-            <span class="cmdk-item-badge">City</span>
-          </div>
+          ${cityCmdkHtml}
           <div class="cmdk-item" onclick="executeCmdkAction('filter_local_rto')">
             <div class="cmdk-item-left">
               <span class="cmdk-item-icon">🏛️</span>
@@ -5611,12 +5602,11 @@ html_content = """<!DOCTYPE html>
 
     function executeCmdkAction(action) {
       closeCmdk();
-      if (action === 'city_bangalore') {
-        setCity('bangalore');
-        showToast('Switched to Bangalore cars (KA RTO benchmark)');
-      } else if (action === 'city_hyderabad') {
-        setCity('hyderabad');
-        showToast('Switched to Hyderabad cars (TS/TG RTO benchmark)');
+      if (action && action.startsWith('city_')) {
+        const slug = action.slice(5);
+        setCity(slug);
+        const ci = getCityInfo(slug);
+        showToast(`Switched to ${ci.name} cars`);
       } else if (action === 'filter_local_rto') {
         clearAllFilters();
         state.rtos.add('local');
@@ -5955,7 +5945,9 @@ html_content = """<!DOCTYPE html>
       setTxt('hero-count-cars24', cars24Count.toLocaleString('en-IN'));
       setTxt('hero-count-truwo', truwoCount.toLocaleString('en-IN'));
       setTxt('hero-count-olx', olxCount.toLocaleString('en-IN'));
-      setTxt('res-city-label', state.city === 'bangalore' ? 'Bangalore' : (state.city === 'hyderabad' ? 'Hyderabad' : 'Bangalore & Hyderabad'));
+      const resCityInfo = state.city && state.city !== 'all' ? getCityInfo(state.city) : null;
+      const allCitiesText = CITIES.length <= 2 ? CITIES.map(c => c.name).join(' & ') : `${CITIES.slice(0, 2).map(c => c.name).join(', ')} + ${CITIES.length - 2} cities`;
+      setTxt('res-city-label', resCityInfo ? resCityInfo.name : (allCitiesText || 'India'));
 
       ['maruti', 'hyundai', 'tata', 'renault', 'honda', 'volkswagen', 'toyota', 'mahindra', 'ford', 'kia', 'skoda', 'bmw', 'mg', 'jeep'].forEach(b => {
         setTxt(`count-${b}`, cityCars.filter(c => (c.make || '').toLowerCase().includes(b)).length.toLocaleString('en-IN'));
@@ -5993,20 +5985,25 @@ html_content = """<!DOCTYPE html>
       setTxt('count-quality-discount', cityCars.filter(c => (c.retail_discount_pct || 0) >= 50).length.toLocaleString('en-IN'));
     }
 
+    function getCityInfo(citySlug) {
+      const slug = (citySlug || 'all').toLowerCase();
+      if (slug === 'all') return { slug: 'all', name: 'All India', emoji: '🇮🇳', short: 'IN' };
+      const match = CITIES.find(c => c.slug === slug);
+      if (match) return match;
+      const pretty = slug.split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : '').join(' ');
+      return { slug, name: pretty, emoji: '📍', short: pretty.slice(0, 3).toUpperCase() };
+    }
+
     function syncCityUI() {
-      ['all', 'bangalore', 'hyderabad'].forEach(c => {
-        const btn = document.getElementById(`btn-city-${c}`);
-        if (btn) btn.classList.toggle('active', state.city === c);
-      });
-      const qBlr = document.getElementById('qchip-city-blr');
-      const qHyd = document.getElementById('qchip-city-hyd');
-      if (qBlr) qBlr.classList.toggle('active', state.city === 'bangalore');
-      if (qHyd) qHyd.classList.toggle('active', state.city === 'hyderabad');
+      const val = state.city || 'all';
+      const dCity = document.getElementById('ctrl-city');
+      if (dCity) dCity.value = val;
+      const mCity = document.getElementById('ctrl-mobile-city');
+      if (mCity) mCity.value = val;
     }
 
     function setCity(citySlug) {
-      const nextCity = (citySlug && state.city === citySlug && citySlug !== 'all') ? 'all' : (citySlug || 'all');
-      state.city = nextCity;
+      state.city = (citySlug || 'all').toLowerCase();
       syncCityUI();
       refreshCityFacetCounts();
       applyFilters();
@@ -6827,7 +6824,8 @@ html_content = """<!DOCTYPE html>
       const tags = [];
 
       if (state.city && state.city !== 'all') {
-        tags.push({ label: state.city === 'hyderabad' ? '🕌 Hyderabad' : '🏙️ Bangalore', clear: () => setCity('all') });
+        const ci = getCityInfo(state.city);
+        tags.push({ label: `${ci.emoji} ${ci.name}`, clear: () => setCity('all') });
       }
 
       if (state.viewMode === 'curated' && state.max_price === 400000 && state.max_km === 80000 && state.qualities.has('top_deal')) {
@@ -7693,7 +7691,8 @@ html_content = """<!DOCTYPE html>
         const platformName = c.platform || (isOlx ? 'OLX' : (isTruwo ? 'Truwo' : (isCars24 ? 'Cars24' : 'Spinny')));
 
         const cityName = c.city || 'Bangalore';
-        const cityShort = (c.city_slug || 'bangalore') === 'hyderabad' ? 'HYD' : 'BLR';
+        const citySlug = (c.city_slug || 'bangalore').toLowerCase();
+        const cityShort = getCityInfo(citySlug).short;
 
         const price = '₹' + (c.price / 100000).toFixed(2) + 'L';
         const topPrice = c.orig_retail_price ? ('₹' + (c.orig_retail_price / 100000).toFixed(2) + 'L') : '';

@@ -1,5 +1,5 @@
 # BLR · HYD Car Radar — Full Market Context & Live Top Deals
-Updated: 2026-12-07 02:56 IST
+Updated: 2026-12-07 12:02 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
 - Full Cars JSON (7,488 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
