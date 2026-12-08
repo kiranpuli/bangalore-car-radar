@@ -2,11 +2,11 @@
 
 > Independent pre-owned car search engine aggregating 7,568 live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
 
-Last Synced: 2026-12-08 19:02 IST
+Last Synced: 2026-12-08 19:41 IST
 
 ## Structured Data Endpoints (Recommended for Bots & Scrapers)
 - [Market Statistics JSON](https://kiranpuli.github.io/bangalore-car-radar/api/stats.json): City, platform, owner, RTO compliance, and brand counts (`application/json`)
-- [Top Deals JSON (Score 80+)](https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json): All 4,110 highest-rated used car deals (`application/json`)
+- [Top Deals JSON (Score 80+)](https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json): All 4,126 highest-rated used car deals (`application/json`)
 - [Complete Normalized Inventory JSON](https://kiranpuli.github.io/bangalore-car-radar/api/cars.json): Full 7,568-car flat dataset (`application/json`)
 - [Recent Price Drop Alerts JSON](https://kiranpuli.github.io/bangalore-car-radar/latest_alerts.json): Newest curated deals under ₹4L (`application/json`)
 - [Full Markdown Catalog for LLMs](https://kiranpuli.github.io/bangalore-car-radar/llms-full.txt): Live market tables + top 120 curated listings in Markdown (`text/plain`)
@@ -31,5 +31,5 @@ AI agents can construct direct pre-filtered links using URL query parameters:
 
 ## Live Snapshot Summary
 - Total Verified Listings: 7,568 (Bangalore: 3,909, Hyderabad: 3,659)
-- Score 80+ Top Deals: 4,110 (Curated <= ₹4L & <= 80k km: 409)
-- RTO Breakdown: Local=5,786, Out-of-State=622, BH=19, Check RC=1,141
+- Score 80+ Top Deals: 4,126 (Curated <= ₹4L & <= 80k km: 413)
+- RTO Breakdown: Local=5,796, Out-of-State=620, BH=19, Check RC=1,133
