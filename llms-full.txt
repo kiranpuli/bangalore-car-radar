@@ -1,57 +1,56 @@
 # India Car Radar — Full Market Context & Live Top Deals
-Updated: 2026-12-08 20:02 IST
+Updated: 2026-12-08 20:43 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
-- Full Cars JSON (7,555 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
-- Top Deals JSON (4,107 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
+- Full Cars JSON (7,561 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
+- Top Deals JSON (4,127 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
 - Stats JSON: https://kiranpuli.github.io/bangalore-car-radar/api/stats.json
 
 ## Market Breakdown
-- **Total Vehicles**: 7,555
-- **Bangalore**: 3,906 listings
-- **Hyderabad**: 3,649 listings
-- **Score 80+ Deals**: 4,107
+- **Total Vehicles**: 7,561
+- **Bangalore**: 3,904 listings
+- **Hyderabad**: 3,657 listings
+- **Score 80+ Deals**: 4,127
 - **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 411
 
 ### By Platform
-- **Cars24**: 4,395 cars
-- **Spinny**: 1,848 cars
-- **OLX**: 1,152 cars
+- **Cars24**: 4,396 cars
+- **Spinny**: 1,855 cars
+- **OLX**: 1,150 cars
 - **Truwo**: 160 cars
 
 ### By Ownership History
-- **1st Owner**: 5,151
-- **2nd Owner**: 1,800
-- **3+ Owners**: 604
+- **1st Owner**: 5,159
+- **2nd Owner**: 1,801
+- **3+ Owners**: 601
 
 ### By RTO Registration Compliance
-- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,784
+- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,792
 - **BH Series (All-India)**: 19
 - **Out-of-State (-12 pts score penalty — Form 28 NOC + state road tax risk)**: 623
-- **Unknown / Check RC**: 1,129
+- **Unknown / Check RC**: 1,127
 
 ### Top 12 Automakers
-- **Hyundai**: 1,522 cars
+- **Hyundai**: 1,525 cars
 - **Maruti**: 1,036 cars
-- **Tata**: 769 cars
-- **Maruti Suzuki**: 641 cars
-- **Mahindra**: 457 cars
-- **Renault**: 423 cars
-- **Honda**: 403 cars
-- **Volkswagen**: 313 cars
-- **Ford**: 270 cars
+- **Tata**: 774 cars
+- **Maruti Suzuki**: 640 cars
+- **Mahindra**: 447 cars
+- **Renault**: 421 cars
+- **Honda**: 405 cars
+- **Volkswagen**: 309 cars
+- **Ford**: 276 cars
 - **KIA**: 266 cars
 - **BMW**: 248 cars
-- **Toyota**: 215 cars
+- **Toyota**: 210 cars
 
 ## Top 120 Score 80+ Cars (Balanced Bangalore & Hyderabad Sample)
-For all 7,555 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
+For all 7,561 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
 
 | Score | City | Vehicle | Price (₹L) | On-Road (₹L) | Save | KM | Fuel | Gear | Owners | RTO | Hub | Link |
 |---:|---|---|---:|---:|---:|---:|---|---|---:|---|---|---|
 | 99 | Bangalore | 2019 Datsun Redi-GO T(O) 1.0 AMT | ₹3.30L | ₹4.00L | 18% | 22,153 | Petrol | AUTOMATIC | 1 | KA04 (local) | Mantri Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/datsun/redi-go/to-10-amt-20182019-2019/33343522/) |
 | 99 | Bangalore | 2018 Renault Kwid 1.0 RXT AMT Opt | ₹3.48L | ₹5.40L | 36% | 17,686 | Petrol | AUTOMATIC | 2 | KA53 (local) | Electronic City | [Listing](https://www.spinny.com/buy-used-cars/bangalore/renault/kwid/10-rxt-amt-opt-electronic-city-phase-i-2018/34075271/) |
-| 99 | Bangalore | 2021 Maruti Suzuki Alto 800 VXi | ₹3.53L | ₹4.10L | 14% | 30,670 | Petrol | MANUAL | 1 | KA01 (local) | Mantri Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/maruti-suzuki/alto-800/vxi-malleshwaram-2021/34327887/) |
 | 99 | Bangalore | 2019 Renault Kwid CLIMBER 1.0 AMT | ₹3.60L | ₹5.30L | 32% | 38,336 | Petrol | AUTOMATIC | 1 | KA01 (local) | Yelahanka | [Listing](https://www.spinny.com/buy-used-cars/bangalore/renault/kwid/climber-10-amt-yelahanka-2019/31981964/) |
 | 99 | Bangalore | 2022 Maruti Suzuki Alto K10 LXi | ₹3.63L | ₹4.90L | 26% | 24,544 | Petrol | MANUAL | 1 | KA05 (local) | Bangalore Vega Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/maruti-suzuki/alto-k10/lxi-2022/33596668/) |
 | 99 | Bangalore | 2019 Renault Kwid 1.0 RXT AMT Opt | ₹3.80L | ₹5.60L | 32% | 20,442 | Petrol | AUTOMATIC | 1 | KA41 (local) | Mantri Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/renault/kwid/10-rxt-amt-opt-2019/34086342/) |
@@ -109,6 +108,7 @@ For all 7,555 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/c
 | 99 | Bangalore | 2022 Renault Triber RXZ | ₹6.05L | ₹8.50L | 29% | 34,552 | Petrol | MANUAL | 1 | KA41 (local) | Mantri Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/renault/triber/rxz-2022/33751917/) |
 | 99 | Bangalore | 2020 Hyundai Elite i20 Magna Plus 1.2 | ₹6.12L | ₹8.60L | 29% | 39,432 | Petrol | MANUAL | 1 | KA01 (local) | Mysore Road | [Listing](https://www.spinny.com/buy-used-cars/bangalore/hyundai/elite-i20/magna-plus-12-kengeri-2020/34077295/) |
 | 99 | Bangalore | 2024 Nissan Magnite XL | ₹6.18L | ₹8.60L | 28% | 22,569 | Petrol | MANUAL | 1 | KA09 (local) | Yelahanka | [Listing](https://www.spinny.com/buy-used-cars/bangalore/nissan/magnite/xl-2024/33064744/) |
+| 99 | Bangalore | 2023 Hyundai Grand i10 Nios Sportz 1.2 Kappa VTVT | ₹6.19L | ₹8.50L | 27% | 14,483 | Petrol | MANUAL | 1 | KA03 (local) | Bangalore Vega Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/hyundai/grand-i10-nios/sportz-12-kappa-vtvt-2023-2023/33476852/) |
 | 99 | Hyderabad | 2018 Maruti Suzuki Alto 800 LXi (O) | ₹2.95L | ₹3.50L | 16% | 14,685 | Petrol | MANUAL | 1 | TS12 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-o-financial-district-nanakramguda-2019/34371231/) |
 | 99 | Hyderabad | 2020 Maruti Suzuki Alto 800 LXi | ₹3.04L | ₹3.70L | 18% | 33,704 | Petrol | MANUAL | 1 | TS10 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-2021/32361605/) |
 | 99 | Hyderabad | 2020 Maruti Suzuki Alto 800 LXi | ₹3.16L | ₹3.70L | 15% | 38,020 | Petrol | MANUAL | 1 | TS11 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-uppal-2021/33852566/) |
