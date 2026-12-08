@@ -2,7 +2,7 @@
 
 > Independent pre-owned car search engine aggregating 7,628 live inspected listings across Spinny, Cars24, Truwo, and OLX in Bangalore (KA) and Hyderabad (TS/TG). Every listing includes algorithmic Deal Score (0-100), estimated city-specific on-road savings, owner count, and RTO registration compliance warnings.
 
-Last Synced: 2026-12-09 03:00 IST
+Last Synced: 2026-12-09 03:02 IST
 
 ## Structured Data Endpoints (Recommended for Bots & Scrapers)
 - [Market Statistics JSON](https://kiranpuli.github.io/bangalore-car-radar/api/stats.json): City, platform, owner, RTO compliance, and brand counts (`application/json`)
