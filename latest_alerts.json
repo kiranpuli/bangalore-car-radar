@@ -1,5 +1,21 @@
 [
   {
+    "id": "olx_1863789535",
+    "timestamp": "2026-12-08 23:52",
+    "platform": "OLX",
+    "make": "Maruti Suzuki",
+    "model": "New-gen Swift",
+    "variant": "LXi",
+    "make_year": 2022,
+    "price": 250000.0,
+    "retail_discount_pct": 70,
+    "deal_score": 83,
+    "mileage": 50000,
+    "hub": "Hyderabad",
+    "url": "https://www.olx.in/item/iid-1863789535",
+    "img": "https://apollo.olx.in:443/v1/files/7xi5cctx2xp63-IN/image;s=780x0;q=80"
+  },
+  {
     "id": "c24_10416615112",
     "timestamp": "2026-12-08 22:02",
     "platform": "Cars24",
@@ -462,21 +478,5 @@
     "hub": "GVK One Mall, Banjara Hills, Hyderabad, Telangana ",
     "url": "https://www.cars24.com/buy-used-tata-tiago-2018-cars-hyderabad-10439114155/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/7e4ec76a-ea55-11f1-af2e-02ede2007fbe/01147818-655f-48d3-9286-da8aa0f6aa38/0b265ff9-c12d-4a39-8c53-9c2b3ba484fb/4e3e5724-f1cb-4163-bb5b-2010ca136ff2/slot/1.png"
-  },
-  {
-    "id": "c24_10460516176",
-    "timestamp": "2026-12-08 14:19",
-    "platform": "Cars24",
-    "make": "Ford",
-    "model": "Figo Aspire",
-    "variant": "TITANIUM1.5 DIESEL",
-    "make_year": 2017,
-    "price": 368743,
-    "retail_discount_pct": 53,
-    "deal_score": 84,
-    "mileage": 50441,
-    "hub": "Kompally, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-ford-figo-aspire-2017-cars-hyderabad-10460516176/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/c1e1ffac-efcc-11f1-af2e-02ede2007fbe/a5938cd7-63e7-4235-af67-a6e8874804e1/c7757f10-9cbd-427a-a1c2-2d263a91dc9e/e5a77c07-35c5-4324-8bf2-114446c976ed/slot/1.png"
   }
 ]
