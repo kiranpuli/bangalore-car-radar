@@ -1,79 +1,78 @@
 {
   "schema_version": "1.0",
   "site": "https://kiranpuli.github.io/bangalore-car-radar/",
-  "generated_at": "2026-12-09T11:38:16+05:30",
-  "total_cars": 7611,
-  "top_deals_score_80_plus": 4143,
-  "curated_under_4l_80k": 427,
+  "generated_at": "2026-12-09T12:46:22+05:30",
+  "total_cars": 6485,
+  "top_deals_score_80_plus": 3557,
+  "curated_under_4l_80k": 416,
   "cities": {
-    "bangalore": 3931,
-    "hyderabad": 3680
+    "bangalore": 3345,
+    "hyderabad": 3140
   },
   "platforms": {
-    "Spinny": 1887,
-    "Cars24": 4416,
-    "Truwo": 163,
-    "OLX": 1145
+    "Spinny": 1875,
+    "Cars24": 4446,
+    "Truwo": 164
   },
   "rto_compliance": {
-    "local": 5851,
-    "bh": 19,
-    "unknown": 1123,
-    "out_of_state": 618
+    "local": 5845,
+    "bh": 20,
+    "unknown": 1,
+    "out_of_state": 619
   },
   "owners": {
-    "1st": 5178,
-    "2nd": 1833,
-    "3+": 600
+    "1st": 4415,
+    "2nd": 1507,
+    "3+": 563
   },
   "top_makes": [
     {
       "make": "Hyundai",
-      "count": 1568
+      "count": 1413
     },
     {
       "make": "Maruti",
-      "count": 1042
+      "count": 1051
     },
     {
       "make": "Tata",
-      "count": 772
+      "count": 744
     },
     {
       "make": "Maruti Suzuki",
-      "count": 645
-    },
-    {
-      "make": "Mahindra",
-      "count": 440
+      "count": 464
     },
     {
       "make": "Renault",
-      "count": 430
+      "count": 408
+    },
+    {
+      "make": "Mahindra",
+      "count": 372
     },
     {
       "make": "Honda",
-      "count": 412
+      "count": 360
     },
     {
       "make": "Volkswagen",
-      "count": 316
-    },
-    {
-      "make": "Ford",
-      "count": 283
+      "count": 286
     },
     {
       "make": "KIA",
       "count": 266
     },
     {
-      "make": "BMW",
-      "count": 248
+      "make": "Ford",
+      "count": 250
     },
     {
-      "make": "Toyota",
-      "count": 217
+      "make": "Skoda",
+      "count": 146
+    },
+    {
+      "make": "Nissan",
+      "count": 145
     }
   ],
   "endpoints": {

@@ -918,5 +918,20 @@
     "registration_number": "KA03******",
     "registration_state": "KA",
     "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-hyundai-alcazar-alcazar-1-5t-mt-platinum-7s-9999a536": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": "ELECTRONIC CITY  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-maruti-suzuki-brezza-v-brezza-zxi-bengaluru-70b85713": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-tata-altroz-xz-petrol-7b0a10e1": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": "ELECTRONIC CITY  RTO, KARNATAKA"
   }
 }
