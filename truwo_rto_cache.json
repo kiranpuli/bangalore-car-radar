@@ -943,5 +943,20 @@
     "registration_number": "KA03******",
     "registration_state": "KA",
     "registered_place": "BENGALURU EAST  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2021-maruti-suzuki-swift-zxi-plus-1d14ecf6": {
+    "registration_number": "KA02******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU WEST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2026-mahindra-be-6-be-6-two-b59-115a3881": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2024-jeep-compass-sport-2-0-diesel-bangalore-5108792a": {
+    "registration_number": "KA17******",
+    "registration_state": "KA",
+    "registered_place": "DAVANAGERE  RTO, KARNATAKA"
   }
 }
