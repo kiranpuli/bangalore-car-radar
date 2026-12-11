@@ -958,5 +958,15 @@
     "registration_number": "KA17******",
     "registration_state": "KA",
     "registered_place": "DAVANAGERE  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-kia-sonet-sonet-d1-5-6mt-htx-ae-cffa4937": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-skoda-slavia-ambition-1-0l-tsi-at-dcc45837": {
+    "registration_number": "KA04******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU NORTH  RTO, KARNATAKA"
   }
 }
