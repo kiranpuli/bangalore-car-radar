@@ -968,5 +968,25 @@
     "registration_number": "KA04******",
     "registration_state": "KA",
     "registered_place": "BENGALURU NORTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2024-mahindra-xuv700-ax-7-p-mt-7-str-2b4ac329": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO(KA5)"
+  },
+  "https://www.truwo.ai/i/2024-hyundai-alcazar-signature-6-str-1-5-turbo-gdi-bengaluru-ce8b6217": {
+    "registration_number": "KA53******",
+    "registration_state": "KA",
+    "registered_place": "KRISHNARAJAPURAM  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2024-maruti-suzuki-ertiga-vxi-o-1fad4efb": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": "ELECTRONIC CITY  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2023-skoda-kushaq-ambition-1-5-tsi-mt-bangalore-fa03c8af": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
   }
 }
