@@ -988,5 +988,25 @@
     "registration_number": "KA01******",
     "registration_state": "KA",
     "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2026-toyota-urban-cruiser-hyryder-urban-cruiser-hyryder-s-at-7748e12e": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": "ELECTRONIC CITY RTO Karnataka"
+  },
+  "https://www.truwo.ai/i/2025-honda-amaze-1-2l-i-vtec-vx-cvt-73be932a": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2025-maruti-suzuki-baleno-alpha-1-2-ags-e4023ac0": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH RTO Karnataka"
+  },
+  "https://www.truwo.ai/i/2021-mg-hector-sharp-2-0-diesel-c4a776d3": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
   }
 }
