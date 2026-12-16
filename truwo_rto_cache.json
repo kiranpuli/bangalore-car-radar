@@ -1053,5 +1053,25 @@
     "registration_number": "KA04******",
     "registration_state": "KA",
     "registered_place": "BENGALURU NORTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-hyundai-venue-s-o-1-2-34032b40": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": "JNANABHARATHI  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2023-toyota-urban-cruiser-hyryder-s-mt-bengaluru-161010a1": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO(KA1)"
+  },
+  "https://www.truwo.ai/i/2024-tata-curvv-creative-plus-s-1-2-petrol-7dc-aad4192c": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-kia-sonet-htx-1-5-ba47b53e": {
+    "registration_number": "KA20******",
+    "registration_state": "KA",
+    "registered_place": "UDUPI  RTO, KARNATAKA"
   }
 }
