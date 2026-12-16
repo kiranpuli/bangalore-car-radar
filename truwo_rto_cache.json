@@ -1073,5 +1073,15 @@
     "registration_number": "KA20******",
     "registration_state": "KA",
     "registered_place": "UDUPI  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2026-skoda-slavia-monte-carlo-1-0l-tsi-at-bangalore-920bc0e8": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2021-hyundai-grand-i10-nios-sportz-1-2-kappa-vtvt-dual-ton-a9399f0b": {
+    "registration_number": "KA02******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU WEST  RTO, KARNATAKA"
   }
 }
