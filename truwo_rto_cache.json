@@ -1103,5 +1103,20 @@
     "registration_number": "KA51******",
     "registration_state": "KA",
     "registered_place": "ELECTRONIC CITY  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2023-maruti-suzuki-baleno-delta-petrol-1-2-66689be7": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-hyundai-aura-sx-plus-1-2-amt-bengaluru-8c957790": {
+    "registration_number": "KA50******",
+    "registration_state": "KA",
+    "registered_place": "YALAHANKA  RTO(KA50)"
+  },
+  "https://www.truwo.ai/i/2020-toyota-glanza-g-isg-8e0b1c42": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
   }
 }
