@@ -1,50 +1,50 @@
 # India Car Radar — Full Market Context & Live Top Deals
-Updated: 2026-12-19 15:55 IST
+Updated: 2026-12-19 19:51 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
-- Full Cars JSON (6,468 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
-- Top Deals JSON (3,593 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
+- Full Cars JSON (6,516 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
+- Top Deals JSON (3,624 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
 - Stats JSON: https://kiranpuli.github.io/bangalore-car-radar/api/stats.json
 
 ## Market Breakdown
-- **Total Vehicles**: 6,468
-- **Bangalore**: 3,323 listings
-- **Hyderabad**: 3,145 listings
-- **Score 80+ Deals**: 3,593
-- **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 467
+- **Total Vehicles**: 6,516
+- **Bangalore**: 3,337 listings
+- **Hyderabad**: 3,179 listings
+- **Score 80+ Deals**: 3,624
+- **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 471
 
 ### By Platform
 - **Cars24**: 4,468 cars
-- **Spinny**: 1,840 cars
+- **Spinny**: 1,888 cars
 - **Truwo**: 160 cars
 
 ### By Ownership History
-- **1st Owner**: 4,417
-- **2nd Owner**: 1,510
+- **1st Owner**: 4,458
+- **2nd Owner**: 1,517
 - **3+ Owners**: 541
 
 ### By RTO Registration Compliance
-- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,833
+- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,882
 - **BH Series (All-India)**: 18
-- **Out-of-State (-12 pts score penalty — Form 28 NOC + state road tax risk)**: 616
+- **Out-of-State (-12 pts score penalty — Form 28 NOC + state road tax risk)**: 615
 - **Unknown / Check RC**: 1
 
 ### Top 12 Automakers
-- **Hyundai**: 1,403 cars
-- **Maruti**: 1,083 cars
-- **Tata**: 720 cars
-- **Maruti Suzuki**: 476 cars
-- **Renault**: 431 cars
-- **Honda**: 369 cars
-- **Mahindra**: 346 cars
-- **Volkswagen**: 282 cars
-- **Ford**: 244 cars
+- **Hyundai**: 1,412 cars
+- **Maruti**: 1,085 cars
+- **Tata**: 725 cars
+- **Maruti Suzuki**: 496 cars
+- **Renault**: 434 cars
+- **Honda**: 371 cars
+- **Mahindra**: 347 cars
+- **Volkswagen**: 286 cars
+- **Ford**: 242 cars
 - **KIA**: 234 cars
-- **Toyota**: 145 cars
-- **Skoda**: 143 cars
+- **Toyota**: 147 cars
+- **Skoda**: 144 cars
 
 ## Top 120 Score 80+ Cars (Balanced Bangalore & Hyderabad Sample)
-For all 6,468 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
+For all 6,516 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
 
 | Score | City | Vehicle | Price (₹L) | On-Road (₹L) | Save | KM | Fuel | Gear | Owners | RTO | Hub | Link |
 |---:|---|---|---:|---:|---:|---:|---|---|---:|---|---|---|
@@ -106,8 +106,8 @@ For all 6,468 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/c
 | 99 | Bangalore | 2022 Maruti Suzuki Wagon R ZXI Plus 1.2 AGS | ₹5.98L | ₹8.00L | 25% | 17,234 | Petrol | AUTOMATIC | 1 | KA51 (local) | Mantri Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/maruti-suzuki/wagon-r/zxi-plus-12-ags-2022/34843418/) |
 | 99 | Bangalore | 2021 Renault Kiger RXT (O) AMT Dual Tone | ₹6.00L | ₹9.40L | 36% | 30,993 | Petrol | AUTOMATIC | 1 | KA03 (local) | VR Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/renault/kiger/rxt-o-amt-dual-tone-2022/34431945/) |
 | 99 | Bangalore | 2023 Nissan Magnite XL | ₹6.00L | ₹8.40L | 29% | 22,775 | Petrol | MANUAL | 1 | KA35 (local) | VR Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/nissan/magnite/xl-2023/33077992/) |
-| 99 | Bangalore | 2025 Maruti Suzuki Eeco 5 STR AC | ₹6.01L | ₹7.10L | 15% | 19,208 | Petrol | MANUAL | 1 | KA03 (local) | Bangalore Vega Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/maruti-suzuki/eeco/5-str-ac-btm-layout-2025/34763755/) |
 | 99 | Bangalore | 2023 Renault Triber RXT | ₹6.01L | ₹8.70L | 31% | 28,886 | Petrol | MANUAL | 1 | KA53 (local) | Mantri Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/renault/triber/rxt-malleshwaram-2023/34119082/) |
+| 99 | Bangalore | 2025 Maruti Suzuki Eeco 5 STR AC | ₹6.01L | ₹7.10L | 15% | 19,208 | Petrol | MANUAL | 1 | KA03 (local) | Bangalore Vega Mall | [Listing](https://www.spinny.com/buy-used-cars/bangalore/maruti-suzuki/eeco/5-str-ac-btm-layout-2025/34763755/) |
 | 99 | Hyderabad | 2018 Maruti Suzuki Alto 800 LXi (O) | ₹2.95L | ₹3.50L | 16% | 14,685 | Petrol | MANUAL | 1 | TS12 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-o-financial-district-nanakramguda-2019/34371231/) |
 | 99 | Hyderabad | 2019 Renault Kwid RXL | ₹2.99L | ₹4.80L | 38% | 32,941 | Petrol | MANUAL | 1 | TS07 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/rxl-uppal-2020/34610750/) |
 | 99 | Hyderabad | 2020 Maruti Suzuki Alto 800 LXi | ₹3.04L | ₹3.70L | 18% | 33,704 | Petrol | MANUAL | 1 | TS10 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-2021/32361605/) |
@@ -121,8 +121,8 @@ For all 6,468 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/c
 | 99 | Hyderabad | 2022 Maruti Suzuki Alto 800 Vxi Plus | ₹3.37L | ₹4.10L | 18% | 38,201 | Petrol | MANUAL | 2 | TS08 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/vxi-plus-2022/32572529/) |
 | 99 | Hyderabad | 2019 Renault Kwid CLIMBER 1.0 Opt | ₹3.41L | ₹4.80L | 29% | 39,907 | Petrol | MANUAL | 1 | TS09 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-10-opt-2020/34543949/) |
 | 99 | Hyderabad | 2020 Maruti Suzuki Alto 800 LXi | ₹3.48L | ₹4.50L | 23% | 20,117 | Petrol | MANUAL | 1 | TS11 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-uppal-2021/34018844/) |
-| 99 | Hyderabad | 2019 Maruti Suzuki Alto K10 VXi AMT | ₹3.48L | ₹5.10L | 32% | 35,064 | Petrol | AUTOMATIC | 1 | TS07 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-k10/vxi-amt-2019/33758191/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Alto 800 LXi (O) | ₹3.60L | ₹3.90L | 8% | 17,629 | Petrol | MANUAL | 1 | TS08 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/lxi-o-financial-district-nanakramguda-2022/34429934/) |
+| 99 | Hyderabad | 2019 Maruti Suzuki Alto K10 VXi | ₹3.65L | ₹4.70L | 22% | 35,016 | Petrol | MANUAL | 1 | TS15 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-k10/vxi-2019/34584390/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Alto 800 VXi | ₹3.67L | ₹4.10L | 10% | 16,331 | Petrol | MANUAL | 1 | TS08 (local) | Kompally | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/vxi-kompally-2022/33439248/) |
 | 99 | Hyderabad | 2021 Renault Kwid RXT 1.0 (O) | ₹3.69L | ₹5.40L | 32% | 21,766 | Petrol | MANUAL | 1 | TS07 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/rxt-10-o-financial-district-nanakramguda-2022/33820923/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Alto 800 Vxi Plus | ₹3.72L | ₹4.10L | 9% | 22,579 | Petrol | MANUAL | 1 | TS05 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-800/vxi-plus-kukatpally-2022/34387115/) |
@@ -144,12 +144,14 @@ For all 6,468 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/c
 | 99 | Hyderabad | 2018 Hyundai Grand i10 Sportz 1.2 Kappa VTVT | ₹4.60L | ₹6.90L | 33% | 23,595 | Petrol | MANUAL | 1 | TS07 (local) | Kompally | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/hyundai/grand-i10/sportz-12-kappa-vtvt-kompally-2018/34333164/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Ignis Sigma 1.2 MT | ₹4.60L | ₹7.10L | 35% | 19,538 | Petrol | MANUAL | 1 | TS08 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/ignis/sigma-12-mt-uppal-2022/32859022/) |
 | 99 | Hyderabad | 2022 Renault Kwid CLIMBER AMT | ₹4.61L | ₹5.60L | 18% | 35,152 | Petrol | AUTOMATIC | 2 | TS09 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-amt-2022/34168829/) |
+| 99 | Hyderabad | 2024 Maruti Suzuki Alto K10 VXi Plus | ₹4.64L | ₹5.40L | 14% | 19,622 | Petrol | MANUAL | 1 | TG35 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/alto-k10/vxi-plus-2024/34730511/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Celerio ZXi Plus | ₹4.66L | ₹7.10L | 34% | 25,871 | Petrol | MANUAL | 2 | TS08 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/celerio/zxi-plus-2022/32980721/) |
 | 99 | Hyderabad | 2023 Renault Kwid RXT 1.0 AMT | ₹4.67L | ₹6.10L | 23% | 14,676 | Petrol | AUTOMATIC | 1 | TS07 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/rxt-10-amt-kukatpally-2023/33002353/) |
 | 99 | Hyderabad | 2023 Renault Kwid CLIMBER AMT | ₹4.67L | ₹5.80L | 19% | 14,394 | Petrol | AUTOMATIC | 1 | TG15 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-amt-kukatpally-2025/31490305/) |
 | 99 | Hyderabad | 2023 Renault Kwid RXT 1.0 AMT | ₹4.67L | ₹6.10L | 23% | 30,031 | Petrol | AUTOMATIC | 1 | TS07 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/rxt-10-amt-2023/33826358/) |
 | 99 | Hyderabad | 2023 Renault Kwid CLIMBER | ₹4.72L | ₹5.40L | 13% | 7,295 | Petrol | MANUAL | 1 | TS08 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-uppal-2024/33996516/) |
 | 99 | Hyderabad | 2020 Maruti Suzuki Celerio X ZXi (O) AMT | ₹4.76L | ₹7.10L | 33% | 31,125 | Petrol | AUTOMATIC | 1 | TS11 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/celerio-x/zxi-o-amt-2020/34744744/) |
+| 99 | Hyderabad | 2023 Renault Kwid CLIMBER AMT | ₹4.80L | ₹5.80L | 17% | 3,573 | Petrol | AUTOMATIC | 2 | TS07 (local) | Kompally | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-amt-2023/34110161/) |
 | 99 | Hyderabad | 2019 Hyundai Grand i10 Sportz 1.2 Kappa VTVT | ₹4.87L | ₹7.10L | 31% | 35,328 | Petrol | MANUAL | 1 | TS09 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/hyundai/grand-i10/sportz-12-kappa-vtvt-2019/34466467/) |
 | 99 | Hyderabad | 2021 Tata Tiago XZ Plus | ₹4.94L | ₹7.50L | 34% | 38,618 | Petrol | MANUAL | 1 | TS07 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/tata/tiago/xz-plus-2021/33505463/) |
 | 99 | Hyderabad | 2023 Renault Kwid CLIMBER AMT | ₹4.96L | ₹5.80L | 14% | 14,857 | Petrol | AUTOMATIC | 1 | TS07 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-amt-kukatpally-2023/30849308/) |
@@ -158,7 +160,6 @@ For all 6,468 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/c
 | 99 | Hyderabad | 2020 Renault Triber RXZ EASY-R AMT | ₹5.15L | ₹8.50L | 39% | 31,357 | Petrol | AUTOMATIC | 1 | TS09 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/triber/rxz-easyr-amt-financial-district-nanakramguda-2020/32619401/) |
 | 99 | Hyderabad | 2024 Renault Kwid RXT 1.0L AMT | ₹5.16L | ₹6.30L | 18% | 19,195 | Petrol | AUTOMATIC | 1 | TG07 (local) | Kompally | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/rxt-10l-amt-kompally-2024/30041091/) |
 | 99 | Hyderabad | 2023 Maruti Suzuki Wagon R VXI 1.0 | ₹5.25L | ₹6.90L | 24% | 20,416 | Petrol | MANUAL | 1 | TS03 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/wagon-r/vxi-10-2023/34493773/) |
-| 99 | Hyderabad | 2020 Hyundai Grand i10 Nios Sportz AMT 1.2 Kappa VTVT | ₹5.31L | ₹8.30L | 36% | 39,924 | Petrol | AUTOMATIC | 1 | TS07 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/hyundai/grand-i10-nios/sportz-amt-12-kappa-vtvt-financial-district-nanakramguda-2020/33224333/) |
 | 99 | Hyderabad | 2023 Maruti Suzuki Celerio ZXi | ₹5.35L | ₹6.70L | 20% | 5,828 | Petrol | MANUAL | 1 | TS09 (local) | D-Mart, Madhapur | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/celerio/zxi-2024/34800285/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Wagon R VXi (O) 1.2 AMT | ₹5.37L | ₹7.20L | 25% | 32,194 | Petrol | AUTOMATIC | 1 | TS11 (local) | Kompally | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/wagon-r/vxi-o-12-amt-2022/34681123/) |
 | 99 | Hyderabad | 2022 Maruti Suzuki Ignis Zeta 1.2 MT | ₹5.43L | ₹7.50L | 28% | 21,415 | Petrol | MANUAL | 1 | TS07 (local) | Kompally | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/ignis/zeta-12-mt-2023/33926884/) |
@@ -167,4 +168,3 @@ For all 6,468 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/c
 | 99 | Hyderabad | 2023 Maruti Suzuki Ignis Zeta 1.2 MT | ₹5.56L | ₹7.70L | 28% | 30,759 | Petrol | MANUAL | 1 | TG28 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/ignis/zeta-12-mt-uppal-2024/34003673/) |
 | 99 | Hyderabad | 2023 Maruti Suzuki Wagon R VXI 1.0 AGS | ₹5.57L | ₹7.40L | 25% | 22,812 | Petrol | AUTOMATIC | 1 | TS08 (local) | DSL Virtue Mall | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/maruti-suzuki/wagon-r/vxi-10-ags-2023/34442315/) |
 | 99 | Hyderabad | 2025 Renault Kwid RXT 1.0L AMT | ₹5.59L | ₹6.40L | 13% | 14,087 | Petrol | AUTOMATIC | 1 | TG08 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/rxt-10l-amt-2025/34316997/) |
-| 99 | Hyderabad | 2025 Renault Kwid CLIMBER 1.0 AMT Dual Tone | ₹5.63L | ₹6.10L | 8% | 14,722 | Petrol | AUTOMATIC | 1 | TG07 (local) | Ace Tech Park, Financial District | [Listing](https://www.spinny.com/buy-used-cars/hyderabad/renault/kwid/climber-10-amt-dual-tone-2025/33586230/) |
