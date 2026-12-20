@@ -1,34 +1,34 @@
 {
   "schema_version": "1.0",
   "site": "https://kiranpuli.github.io/bangalore-car-radar/",
-  "generated_at": "2026-12-19T23:02:01+05:30",
-  "total_cars": 6514,
-  "top_deals_score_80_plus": 3625,
-  "curated_under_4l_80k": 471,
+  "generated_at": "2026-12-20T01:55:52+05:30",
+  "total_cars": 6510,
+  "top_deals_score_80_plus": 3622,
+  "curated_under_4l_80k": 473,
   "cities": {
-    "bangalore": 3336,
-    "hyderabad": 3178
+    "bangalore": 3334,
+    "hyderabad": 3176
   },
   "platforms": {
-    "Spinny": 1886,
+    "Spinny": 1882,
     "Cars24": 4468,
     "Truwo": 160
   },
   "rto_compliance": {
-    "local": 5884,
+    "local": 5880,
     "bh": 18,
     "unknown": 1,
     "out_of_state": 611
   },
   "owners": {
-    "2nd": 1516,
-    "1st": 4460,
+    "2nd": 1514,
+    "1st": 4458,
     "3+": 538
   },
   "top_makes": [
     {
       "make": "Hyundai",
-      "count": 1413
+      "count": 1412
     },
     {
       "make": "Maruti",
@@ -36,7 +36,7 @@
     },
     {
       "make": "Tata",
-      "count": 727
+      "count": 726
     },
     {
       "make": "Maruti Suzuki",
@@ -48,7 +48,7 @@
     },
     {
       "make": "Honda",
-      "count": 371
+      "count": 369
     },
     {
       "make": "Mahindra",
