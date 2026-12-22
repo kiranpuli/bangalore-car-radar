@@ -1158,5 +1158,25 @@
     "registration_number": "24BH*****",
     "registration_state": "KA",
     "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2019-mahindra-marazzo-m6-7-str-fa2c2562": {
+    "registration_number": "KA53******",
+    "registration_state": "KA",
+    "registered_place": "KRISHNARAJAPURAM  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-tata-nexon-tata-nexon-pure-s-pamt-41c3f5e7": {
+    "registration_number": "KA59*****",
+    "registration_state": "KA",
+    "registered_place": "CHANDAPURA BENGALURU RTO"
+  },
+  "https://www.truwo.ai/i/2022-hyundai-alcazar-1-5-signature-o-at-6str-1368b46e": {
+    "registration_number": "KA04******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU NORTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-kia-seltos-gtx-plus-1-4-petrol-5f2a9a81": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
   }
 }
