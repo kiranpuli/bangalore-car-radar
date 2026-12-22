@@ -1178,5 +1178,15 @@
     "registration_number": "KA03******",
     "registration_state": "KA",
     "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2017-tata-hexa-xe-4x2-7-str-bangalore-4bed0184": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-maruti-suzuki-fronx-fronx-delta-o-29370c31": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL RTO, KARNATAKA"
   }
 }
