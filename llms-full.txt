@@ -1,16 +1,16 @@
 # India Car Radar — Full Market Context & Live Top Deals
-Updated: 2026-12-24 04:55 IST
+Updated: 2026-12-24 05:02 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
 - Full Cars JSON (7,701 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
-- Top Deals JSON (4,196 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
+- Top Deals JSON (4,194 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
 - Stats JSON: https://kiranpuli.github.io/bangalore-car-radar/api/stats.json
 
 ## Market Breakdown
 - **Total Vehicles**: 7,701
-- **Bangalore**: 3,940 listings
-- **Hyderabad**: 3,761 listings
-- **Score 80+ Deals**: 4,196
+- **Bangalore**: 3,939 listings
+- **Hyderabad**: 3,762 listings
+- **Score 80+ Deals**: 4,194
 - **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 515
 
 ### By Platform
@@ -20,25 +20,25 @@ JSON Endpoints:
 - **Truwo**: 160 cars
 
 ### By Ownership History
-- **1st Owner**: 5,237
-- **2nd Owner**: 1,886
+- **1st Owner**: 5,232
+- **2nd Owner**: 1,891
 - **3+ Owners**: 578
 
 ### By RTO Registration Compliance
-- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,942
+- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,939
 - **BH Series (All-India)**: 18
 - **Out-of-State (-12 pts score penalty — Form 28 NOC + state road tax risk)**: 605
-- **Unknown / Check RC**: 1,136
+- **Unknown / Check RC**: 1,139
 
 ### Top 12 Automakers
-- **Hyundai**: 1,560 cars
+- **Hyundai**: 1,558 cars
 - **Maruti**: 1,074 cars
-- **Tata**: 757 cars
-- **Maruti Suzuki**: 662 cars
+- **Tata**: 761 cars
+- **Maruti Suzuki**: 658 cars
 - **Renault**: 476 cars
-- **Honda**: 430 cars
-- **Mahindra**: 421 cars
-- **Volkswagen**: 352 cars
+- **Honda**: 431 cars
+- **Mahindra**: 423 cars
+- **Volkswagen**: 350 cars
 - **Ford**: 276 cars
 - **BMW**: 248 cars
 - **KIA**: 233 cars
