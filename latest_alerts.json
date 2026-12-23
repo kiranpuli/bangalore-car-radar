@@ -1,5 +1,21 @@
 [
   {
+    "id": "c24_10218114142",
+    "timestamp": "2026-12-23 11:03",
+    "platform": "Cars24",
+    "make": "Tata",
+    "model": "Tiago",
+    "variant": "XZA PETROL",
+    "make_year": 2019,
+    "price": 406842,
+    "retail_discount_pct": 43,
+    "deal_score": 90,
+    "mileage": 41070,
+    "hub": "Nexus Whitefield",
+    "url": "https://www.cars24.com/buy-used-tata-tiago-2019-cars-bangalore-10218114142/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/37c62548-fd76-11f1-af32-02ede2007fbe/3e86d482-4fd0-481b-86d9-00ff54af2c94/b93e78c0-a0d2-4c88-9465-f97cce9c6138/dbe96981-3657-4175-bcaa-fffc2665b61f/slot/1.png"
+  },
+  {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
     "timestamp": "2026-12-23 01:23",
     "platform": "Truwo",
@@ -270,22 +286,6 @@
     "hub": "Hosur Road, Chikku Lakshmaiah Layout, Koramangala, Bangalore",
     "url": "https://www.cars24.com/buy-used-tata-tiago-2019-cars-bangalore-10236419132/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/caf531f0-f7a5-11f1-af31-02ede2007fbe/0068fef1-cd60-412e-90eb-e40f2d7605e7/0662b489-dd5b-488a-aa7b-89077a90e640/ad377534-3b20-4d19-900f-fbb6390ba476/slot/1.png"
-  },
-  {
-    "id": "c24_10218114142",
-    "timestamp": "2026-12-23 01:23",
-    "platform": "Cars24",
-    "make": "Tata",
-    "model": "Tiago",
-    "variant": "XZA PETROL",
-    "make_year": 2019,
-    "price": 406842,
-    "retail_discount_pct": 43,
-    "deal_score": 90,
-    "mileage": 41070,
-    "hub": "Nexus Whitefield",
-    "url": "https://www.cars24.com/buy-used-tata-tiago-2019-cars-bangalore-10218114142/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/37c62548-fd76-11f1-af32-02ede2007fbe/3e86d482-4fd0-481b-86d9-00ff54af2c94/b93e78c0-a0d2-4c88-9465-f97cce9c6138/dbe96981-3657-4175-bcaa-fffc2665b61f/slot/1.png"
   },
   {
     "id": "c24_10431018189",
