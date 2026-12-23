@@ -1,5 +1,21 @@
 [
   {
+    "id": "c24_10493916140",
+    "timestamp": "2026-12-23 13:03",
+    "platform": "Cars24",
+    "make": "Maruti",
+    "model": "IGNIS",
+    "variant": "SIGMA 1.2",
+    "make_year": 2023,
+    "price": 445000,
+    "retail_discount_pct": 39,
+    "deal_score": 91,
+    "mileage": 25908,
+    "hub": "Hayathnagar_Khalsa Hyderabad Telangana",
+    "url": "https://www.cars24.com/buy-used-maruti-ignis-2023-cars-hyderabad-10493916140/",
+    "img": "https://marketplace-cdn.cars24.com/visio/prod/10493916140/exterior/FrontRightSide/virtualBackground/AI_IMAGE_1798005532160C6EIL2.png"
+  },
+  {
     "id": "c24_10218114142",
     "timestamp": "2026-12-23 11:04",
     "platform": "Cars24",
@@ -462,21 +478,5 @@
     "hub": "Gandhi Nagar",
     "url": "https://www.cars24.com/buy-used-nissan-micra-2017-cars-bangalore-10254218189/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/b1073572-f638-11f1-af31-02ede2007fbe/22207c81-275f-438e-a3e8-79d3d3bb0abd/ca0d75c0-f5d9-4645-bc6d-39e833914f96/dc375f9d-5661-48c3-b0a1-4d60dd48b711/slot/1.png"
-  },
-  {
-    "id": "c24_10290814179",
-    "timestamp": "2026-12-23 01:23",
-    "platform": "Cars24",
-    "make": "Nissan",
-    "model": "Micra Active",
-    "variant": "XL",
-    "make_year": 2015,
-    "price": 257766,
-    "retail_discount_pct": 46,
-    "deal_score": 84,
-    "mileage": 36849,
-    "hub": "Whitefield Main Road, Bhoruka Tech Park, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-nissan-micra-active-2015-cars-bangalore-10290814179/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/597a90b8-dcef-11f1-af2d-02ede2007fbe/m/8b8525ec-6ae7-4aae-9688-d1131b54ef48/e5f365c2-7a39-4ebe-bdb1-e2bff8d918f8/43735aa5-b746-45ff-9481-0259445127b3/slot/1.png"
   }
 ]
