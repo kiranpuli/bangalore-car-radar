@@ -1,51 +1,50 @@
 # India Car Radar — Full Market Context & Live Top Deals
-Updated: 2026-12-24 07:00 IST
+Updated: 2026-12-24 01:57 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
-- Full Cars JSON (7,696 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
-- Top Deals JSON (4,206 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
+- Full Cars JSON (6,547 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
+- Top Deals JSON (3,599 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
 - Stats JSON: https://kiranpuli.github.io/bangalore-car-radar/api/stats.json
 
 ## Market Breakdown
-- **Total Vehicles**: 7,696
-- **Bangalore**: 3,935 listings
-- **Hyderabad**: 3,761 listings
-- **Score 80+ Deals**: 4,206
-- **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 518
+- **Total Vehicles**: 6,547
+- **Bangalore**: 3,360 listings
+- **Hyderabad**: 3,187 listings
+- **Score 80+ Deals**: 3,599
+- **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 505
 
 ### By Platform
 - **Cars24**: 4,470 cars
 - **Spinny**: 1,917 cars
-- **OLX**: 1,149 cars
 - **Truwo**: 160 cars
 
 ### By Ownership History
-- **1st Owner**: 5,226
-- **2nd Owner**: 1,891
-- **3+ Owners**: 579
+- **1st Owner**: 4,442
+- **2nd Owner**: 1,563
+- **3+ Owners**: 542
 
 ### By RTO Registration Compliance
-- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,945
+- **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,923
 - **BH Series (All-India)**: 18
 - **Out-of-State (-12 pts score penalty — Form 28 NOC + state road tax risk)**: 605
-- **Unknown / Check RC**: 1,128
+- **Unknown / Check RC**: 1
 
 ### Top 12 Automakers
-- **Hyundai**: 1,553 cars
+- **Hyundai**: 1,416 cars
 - **Maruti**: 1,074 cars
-- **Tata**: 758 cars
-- **Maruti Suzuki**: 656 cars
-- **Renault**: 477 cars
-- **Honda**: 429 cars
-- **Mahindra**: 419 cars
-- **Volkswagen**: 357 cars
-- **Ford**: 276 cars
-- **BMW**: 248 cars
+- **Tata**: 709 cars
+- **Maruti Suzuki**: 496 cars
+- **Renault**: 462 cars
+- **Honda**: 386 cars
+- **Mahindra**: 348 cars
+- **Volkswagen**: 298 cars
+- **Ford**: 250 cars
 - **KIA**: 233 cars
-- **Toyota**: 226 cars
+- **Skoda**: 161 cars
+- **MG**: 143 cars
 
 ## Top 120 Score 80+ Cars (Balanced Bangalore & Hyderabad Sample)
-For all 7,696 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
+For all 6,547 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
 
 | Score | City | Vehicle | Price (₹L) | On-Road (₹L) | Save | KM | Fuel | Gear | Owners | RTO | Hub | Link |
 |---:|---|---|---:|---:|---:|---:|---|---|---:|---|---|---|
