@@ -2,50 +2,50 @@
 Updated: 2026-12-24 08:03 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
-- Full Cars JSON (7,702 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
+- Full Cars JSON (7,701 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
 - Top Deals JSON (4,187 records): https://kiranpuli.github.io/bangalore-car-radar/api/top-deals.json
 - Stats JSON: https://kiranpuli.github.io/bangalore-car-radar/api/stats.json
 
 ## Market Breakdown
-- **Total Vehicles**: 7,702
+- **Total Vehicles**: 7,701
 - **Bangalore**: 3,938 listings
-- **Hyderabad**: 3,764 listings
+- **Hyderabad**: 3,763 listings
 - **Score 80+ Deals**: 4,187
 - **Curated (Score 80+, <= ₹4.0L, <= 80,000 km)**: 517
 
 ### By Platform
 - **Cars24**: 4,470 cars
 - **Spinny**: 1,917 cars
-- **OLX**: 1,155 cars
+- **OLX**: 1,154 cars
 - **Truwo**: 160 cars
 
 ### By Ownership History
-- **1st Owner**: 5,227
-- **2nd Owner**: 1,898
+- **1st Owner**: 5,228
+- **2nd Owner**: 1,896
 - **3+ Owners**: 577
 
 ### By RTO Registration Compliance
 - **Local State RTO** (KA for Bangalore; TS/TG/pre-2014 AP for Hyderabad): 5,945
 - **BH Series (All-India)**: 18
 - **Out-of-State (-12 pts score penalty — Form 28 NOC + state road tax risk)**: 605
-- **Unknown / Check RC**: 1,134
+- **Unknown / Check RC**: 1,133
 
 ### Top 12 Automakers
-- **Hyundai**: 1,553 cars
+- **Hyundai**: 1,556 cars
 - **Maruti**: 1,074 cars
-- **Tata**: 756 cars
-- **Maruti Suzuki**: 660 cars
+- **Tata**: 757 cars
+- **Maruti Suzuki**: 653 cars
 - **Renault**: 479 cars
+- **Mahindra**: 429 cars
 - **Honda**: 426 cars
-- **Mahindra**: 426 cars
-- **Volkswagen**: 354 cars
+- **Volkswagen**: 356 cars
 - **Ford**: 277 cars
 - **BMW**: 248 cars
 - **KIA**: 233 cars
-- **Toyota**: 230 cars
+- **Toyota**: 228 cars
 
 ## Top 120 Score 80+ Cars (Balanced Bangalore & Hyderabad Sample)
-For all 7,702 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
+For all 7,701 cars, fetch `https://kiranpuli.github.io/bangalore-car-radar/api/cars.json`.
 
 | Score | City | Vehicle | Price (₹L) | On-Road (₹L) | Save | KM | Fuel | Gear | Owners | RTO | Hub | Link |
 |---:|---|---|---:|---:|---:|---:|---|---|---:|---|---|---|
