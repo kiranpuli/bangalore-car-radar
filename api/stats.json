@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "site": "https://kiranpuli.github.io/bangalore-car-radar/",
-  "generated_at": "2026-12-24T05:57:51+05:30",
+  "generated_at": "2026-12-24T06:02:48+05:30",
   "total_cars": 7697,
-  "top_deals_score_80_plus": 4192,
+  "top_deals_score_80_plus": 4190,
   "curated_under_4l_80k": 517,
   "cities": {
     "bangalore": 3939,
@@ -16,14 +16,14 @@
     "OLX": 1150
   },
   "rto_compliance": {
-    "local": 5944,
+    "local": 5945,
     "bh": 18,
-    "unknown": 1130,
+    "unknown": 1129,
     "out_of_state": 605
   },
   "owners": {
-    "1st": 5221,
-    "2nd": 1897,
+    "1st": 5217,
+    "2nd": 1901,
     "3+": 579
   },
   "top_makes": [
@@ -41,7 +41,7 @@
     },
     {
       "make": "Maruti Suzuki",
-      "count": 660
+      "count": 664
     },
     {
       "make": "Renault",
@@ -57,7 +57,7 @@
     },
     {
       "make": "Volkswagen",
-      "count": 355
+      "count": 357
     },
     {
       "make": "Ford",
@@ -73,7 +73,7 @@
     },
     {
       "make": "Toyota",
-      "count": 220
+      "count": 218
     }
   ],
   "endpoints": {

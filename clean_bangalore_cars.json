@@ -104085,6 +104085,97 @@
     }
   },
   {
+    "id": "olx_1864393912",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Skoda",
+    "model": "Slavia",
+    "variant": "1.0 Ambition TSI",
+    "make_year": 2022,
+    "mileage": 37000,
+    "price": 986000.0,
+    "orig_retail_price": 1660000,
+    "retail_discount_pct": 41,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "direct_owner",
+    "owners": 1,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Erragadda, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/d99pndqi9ik93-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1864393912",
+    "deal_score": 99,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 670480,
+      "total_loss_2yr": 315520.0,
+      "monthly_loss": 13147
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Low mileage (37k km) \u00b7 well below market wear",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Modern 2022 model \u00b7 BS6 Phase 2 era & updated safety",
+        "pts": "+20 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 41% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: post-2018 under 40k km",
+        "pts": "+5 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
     "id": "olx_1861210036",
     "platform": "OLX",
     "city": "Hyderabad",
@@ -104256,97 +104347,6 @@
         "pillar": "Hyderabad Popular Demand",
         "detail": "Great combination: post-2018 under 40k km, trusted brand with easy resale & parts",
         "pts": "+9 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 99/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1864109046",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Mercedes-Benz",
-    "model": "GLA",
-    "variant": "220d 4MATIC",
-    "make_year": 2025,
-    "mileage": 9000,
-    "price": 5000000.0,
-    "orig_retail_price": 6960000,
-    "retail_discount_pct": 28,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Kukatpally, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/cmop3e29qcvb1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1864109046",
-    "deal_score": 99,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 3400000,
-      "total_loss_2yr": 1600000.0,
-      "monthly_loss": 66667
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (9k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2025 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "28% savings vs new Hyderabad on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
         "type": "pos"
       }
     ],
@@ -166298,99 +166298,6 @@
     }
   },
   {
-    "id": "olx_1856643386",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Hyundai",
-    "model": "Grand i10",
-    "variant": "1.2 Sportz at",
-    "make_year": 2018,
-    "mileage": 22000,
-    "price": 550000.0,
-    "orig_retail_price": 740000,
-    "retail_discount_pct": 26,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Madhapur, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/ri5aq7zcm5sm2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1856643386",
-    "deal_score": 98,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Feather-light clutch & steering for traffic",
-    "analysis": {
-      "pros": [
-        "Feather-light clutch & steering for traffic",
-        "Spares available at every neighborhood garage",
-        "Upright seating with clear visibility"
-      ],
-      "cons": [
-        "1.1L engine strains on highway inclines",
-        "City fuel economy ~11-12 kmpl with AC",
-        "Dated dashboard styling"
-      ],
-      "maintenance_yr": "\u20b94,000 - \u20b95,000",
-      "retention_pct": 0.71,
-      "est_buyback_2yr": 390500,
-      "total_loss_2yr": 159500.0,
-      "monthly_loss": 6646
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Ultra-low odometer (22k km) \u00b7 pristine engine health",
-        "pts": "+24 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "26% savings vs new Hyderabad on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km, trusted brand with easy resale & parts",
-        "pts": "+9 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 98/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "11-13 km/l (BLR City) \u00b7 16-18 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Refined 4-cylinder engine with whisper-quiet cabin insulation; very light clutch for Bangalore traffic.",
-      "known_issues": "Steering column coupling bush wear causes dull thuds; clutch life typically 40k-50k km in heavy traffic.",
-      "bangalore_verdict": "Premium interior feel and smooth refinement make it one of the most comfortable daily hatchbacks."
-    }
-  },
-  {
     "id": 34680272,
     "platform": "Spinny",
     "city": "Bangalore",
@@ -170278,97 +170185,6 @@
       "ride_comfort": "5-Star Global NCAP safety tank with 209mm ground clearance; impervious to Bangalore's worst potholes.",
       "known_issues": "AMT gearbox feels jerky between 1st and 2nd gear; touchscreen infotainment occasionally lags.",
       "bangalore_verdict": "Heavy-duty road safety and rugged suspension make it the ultimate crater-proof Bangalore city SUV."
-    }
-  },
-  {
-    "id": "olx_1863597012",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "MG",
-    "model": "Comet EV",
-    "variant": "Exclusive",
-    "make_year": 2023,
-    "mileage": 32000,
-    "price": 699999.0,
-    "orig_retail_price": 880000,
-    "retail_discount_pct": 20,
-    "fuel_type": "Electric",
-    "transmission": "Automatic",
-    "category": "direct_owner",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Yousuf Guda, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/t49acxwgka6a2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1863597012",
-    "deal_score": 97,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 475999,
-      "total_loss_2yr": 224000.0,
-      "monthly_loss": 9333
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (32k km) \u00b7 well below market wear",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2023 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "20% savings vs new Hyderabad on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: post-2018 under 40k km",
-        "pts": "+5 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 97/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -213525,91 +213341,6 @@
       {
         "pillar": "Hyderabad On-Road Price Savings",
         "detail": "Steep 66% discount vs \u20b9205.60L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 94/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1864160255",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Volvo",
-    "model": "XC60",
-    "variant": "Inscription D5",
-    "make_year": 2021,
-    "mileage": 77200,
-    "price": 2800000.0,
-    "orig_retail_price": 8900000,
-    "retail_discount_pct": 69,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Somajiguda, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/lkjtdn8sy79-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1864160255",
-    "deal_score": 94,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1904000,
-      "total_loss_2yr": 896000.0,
-      "monthly_loss": 37333
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Standard city mileage (77k km)",
-        "pts": "+6 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2021 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "Steep 69% discount vs \u20b989.00L new on-road price",
         "pts": "+18 pts",
         "type": "pos"
       },
@@ -258520,91 +258251,6 @@
       {
         "pillar": "Hyderabad On-Road Price Savings",
         "detail": "Steep 58% discount vs \u20b941.10L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 91/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1863194588",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Audi",
-    "model": "A4",
-    "variant": "2.0 TDI Premium with sunroof",
-    "make_year": 2015,
-    "mileage": 35500,
-    "price": 1555000.0,
-    "orig_retail_price": 5090000,
-    "retail_discount_pct": 69,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Madhapur, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/dzf24g1nrzbo1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1863194588",
-    "deal_score": 91,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1057400,
-      "total_loss_2yr": 497600.0,
-      "monthly_loss": 20733
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Low mileage (35k km) \u00b7 well below market wear",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "2015 model \u00b7 mid-life depreciation curve",
-        "pts": "+5 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "Steep 69% discount vs \u20b950.90L new on-road price",
         "pts": "+18 pts",
         "type": "pos"
       },
@@ -328923,6 +328569,97 @@
     }
   },
   {
+    "id": "olx_1858566558",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Maruti Suzuki",
+    "model": "S Cross",
+    "variant": "Alpha SHVS AT",
+    "make_year": 2020,
+    "mileage": 70643,
+    "price": 790000.0,
+    "orig_retail_price": 1340000,
+    "retail_discount_pct": 41,
+    "fuel_type": "Petrol",
+    "transmission": "Automatic",
+    "category": "direct_owner",
+    "owners": 2,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Mythri Nagar, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/6e37bg49iq0v2-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1858566558",
+    "deal_score": 85,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 537200,
+      "total_loss_2yr": 252800.0,
+      "monthly_loss": 10533
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (70k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Recent 2020 generation \u00b7 BS6 compliant & low age wear",
+        "pts": "+16 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 41% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 85/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
     "id": 33965468,
     "platform": "Spinny",
     "city": "Bangalore",
@@ -337263,97 +337000,6 @@
       "ride_comfort": "Wide, airy cabin with light steering effortless in Bangalore traffic; supple low-speed ride.",
       "known_issues": "Thin sheet metal prone to minor city door dings; check lower suspension arm ball joints.",
       "bangalore_verdict": "Superb rear seat legroom and low running costs make it an ideal family hatchback for daily city use."
-    }
-  },
-  {
-    "id": "olx_1863584505",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Toyota",
-    "model": "Innova Hycross",
-    "variant": "2.0 ZX (O) Hybrid 7 STR",
-    "make_year": 2023,
-    "mileage": 80000,
-    "price": 3050000.0,
-    "orig_retail_price": 4100000,
-    "retail_discount_pct": 26,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Krishna Nagar, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/z9o5c11bmred2-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1863584505",
-    "deal_score": 84,
-    "deal_grade": "TOP DEAL",
-    "is_top_deal": true,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 2074000,
-      "total_loss_2yr": 976000.0,
-      "monthly_loss": 40667
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Standard city mileage (80k km)",
-        "pts": "+6 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2023 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "26% savings vs new Hyderabad on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: trusted brand with easy resale & parts",
-        "pts": "+4 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 84/100 primarily driven by odometer & engine wear, vehicle age & generation.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -390450,6 +390096,99 @@
     }
   },
   {
+    "id": "olx_1861625271",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Maruti Suzuki",
+    "model": "Baleno",
+    "variant": "1.2 Zeta",
+    "make_year": 2020,
+    "mileage": 61000,
+    "price": 665000.0,
+    "orig_retail_price": 860000,
+    "retail_discount_pct": 23,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 1,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Madhapur, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/oklhyk2ip5bf-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1861625271",
+    "deal_score": 80,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Extremely frugal 18-20 kmpl fuel economy",
+    "analysis": {
+      "pros": [
+        "Extremely frugal 18-20 kmpl fuel economy",
+        "Spacious cabin with wide rear bench",
+        "Cheapest spare parts in segment"
+      ],
+      "cons": [
+        "Lightweight build quality",
+        "Steering does not self-center eagerly at low speeds",
+        "Thin paint finish"
+      ],
+      "maintenance_yr": "\u20b94,000 - \u20b95,500",
+      "retention_pct": 0.78,
+      "est_buyback_2yr": 518700,
+      "total_loss_2yr": 146300.0,
+      "monthly_loss": 6096
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (61k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Recent 2020 generation \u00b7 BS6 compliant & low age wear",
+        "pts": "+16 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "23% savings vs new Hyderabad on-road price",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 80/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "13-15 km/l (BLR City) \u00b7 19-21 km/l (Highway)",
+      "annual_maintenance": "\u20b94,500 - \u20b96,000 / yr",
+      "ride_comfort": "Wide, airy cabin with light steering effortless in Bangalore traffic; supple low-speed ride.",
+      "known_issues": "Thin sheet metal prone to minor city door dings; check lower suspension arm ball joints.",
+      "bangalore_verdict": "Superb rear seat legroom and low running costs make it an ideal family hatchback for daily city use."
+    }
+  },
+  {
     "id": "c24_10224318154",
     "platform": "Cars24",
     "city": "Bangalore",
@@ -398242,6 +397981,97 @@
       "ride_comfort": "Refined 4-cylinder engine with whisper-quiet cabin insulation; very light clutch for Bangalore traffic.",
       "known_issues": "Steering column coupling bush wear causes dull thuds; clutch life typically 40k-50k km in heavy traffic.",
       "bangalore_verdict": "Premium interior feel and smooth refinement make it one of the most comfortable daily hatchbacks."
+    }
+  },
+  {
+    "id": "olx_1859530129",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Maruti Suzuki",
+    "model": "Ignis",
+    "variant": "1.2 Delta AMT",
+    "make_year": 2017,
+    "mileage": 61448,
+    "price": 450000.0,
+    "orig_retail_price": 700000,
+    "retail_discount_pct": 36,
+    "fuel_type": "Petrol",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 2,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Madhapur, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/4zfil4r7mue93-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1859530129",
+    "deal_score": 80,
+    "deal_grade": "TOP DEAL",
+    "is_top_deal": true,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 306000,
+      "total_loss_2yr": 144000.0,
+      "monthly_loss": 6000
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (61k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Solid 2017 manufacture \u00b7 modern chassis",
+        "pts": "+11 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 36% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 80/100 primarily driven by odometer & engine wear, vehicle age & generation.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -457324,6 +457154,105 @@
     }
   },
   {
+    "id": "olx_1862825705",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Maruti Suzuki",
+    "model": "Swift",
+    "variant": "LDI (O)",
+    "make_year": 2009,
+    "mileage": 70000,
+    "price": 245000.0,
+    "orig_retail_price": 600000,
+    "retail_discount_pct": 59,
+    "fuel_type": "Diesel",
+    "transmission": "Manual",
+    "category": "direct_owner",
+    "owners": 1,
+    "rto_code": "AP09",
+    "rto_state": "Telangana (Legacy AP)",
+    "rto_location": "Andhra Pradesh",
+    "rto_status": "local",
+    "rto_note": "Pre-2014 Telangana-zone plate (AP09) \u2014 generally exempt from inter-state re-taxation; confirm RC jurisdiction is Telangana RTA on Parivahan.",
+    "hub": "Panjagutta, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/eyuj8lxdx1yh1-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1862825705",
+    "deal_score": 74,
+    "deal_grade": "VALUE PICK",
+    "is_top_deal": false,
+    "verdict": "Highest resale value in Indian market",
+    "analysis": {
+      "pros": [
+        "Highest resale value in Indian market",
+        "Instant parts availability everywhere",
+        "Fun to drive peppy dynamics"
+      ],
+      "cons": [
+        "Thinner sheet metal",
+        "Common on roads (less exclusivity)",
+        "Ride is firm over broken tarmac"
+      ],
+      "maintenance_yr": "\u20b94,000 - \u20b95,500",
+      "retention_pct": 0.78,
+      "est_buyback_2yr": 191100,
+      "total_loss_2yr": 53900.0,
+      "monthly_loss": 2246
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Standard city mileage (70k km)",
+        "pts": "+6 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2009 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Steep 59% discount vs \u20b96.00L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "RTO & Registration Status",
+        "detail": "Local AP09 (Telangana (Legacy AP)) \u00b7 Clean local transfer, no NOC/re-tax needed",
+        "pts": "+2 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 74/100 primarily driven by odometer & engine wear, hyderabad on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "16-18 km/l (BLR City) \u00b7 22-25 km/l (Highway)",
+      "annual_maintenance": "\u20b94,500 - \u20b96,000 / yr",
+      "ride_comfort": "Plush low-speed damping over broken tarmac; 163mm ground clearance needs gentle angling on huge humps.",
+      "known_issues": "Steering column rattle over rumble strips; inspect clutch plate wear from bumper-to-bumper ORR crawling.",
+      "bangalore_verdict": "Bangalore's gold standard commuter: instant parts availability at any FNG and fastest resale turnaround."
+    }
+  },
+  {
     "id": "c24_10299717184",
     "platform": "Cars24",
     "city": "Bangalore",
@@ -458999,6 +458928,97 @@
         "pillar": "Warranty & Inspection",
         "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
         "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 74/100 primarily driven by odometer & engine wear, hyderabad on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": "olx_1863948798",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Hyundai",
+    "model": "Getz",
+    "variant": "Prime 1.3 GVS",
+    "make_year": 2007,
+    "mileage": 45950,
+    "price": 150000.0,
+    "orig_retail_price": 320000,
+    "retail_discount_pct": 53,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 2,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Bowenpally, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/j31s0hyryf6-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1863948798",
+    "deal_score": 74,
+    "deal_grade": "VALUE PICK",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 102000,
+      "total_loss_2yr": 48000.0,
+      "monthly_loss": 2000
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "Moderate mileage (45k km) \u00b7 healthy mechanical life",
+        "pts": "+12 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2007 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "High 53% savings vs \u20b93.20L new on-road price",
+        "pts": "+14 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
         "type": "pos"
       }
     ],
@@ -482019,97 +482039,6 @@
     }
   },
   {
-    "id": "olx_1863469469",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Hyundai",
-    "model": "i20",
-    "variant": "2009-2011 Sportz Petrol",
-    "make_year": 2010,
-    "mileage": 80000,
-    "price": 265000.0,
-    "orig_retail_price": 670000,
-    "retail_discount_pct": 60,
-    "fuel_type": "Petrol",
-    "transmission": "Manual",
-    "category": "dealer",
-    "owners": 2,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Madhapur, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/mti51rnkoo902-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1863469469",
-    "deal_score": 72,
-    "deal_grade": "VALUE PICK",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 180200,
-      "total_loss_2yr": 84800.0,
-      "monthly_loss": 3533
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "Standard city mileage (80k km)",
-        "pts": "+6 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "2010 vintage \u00b7 older generation approaching 15-year fitness",
-        "pts": "-6 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "Steep 60% discount vs \u20b96.70L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: trusted brand with easy resale & parts",
-        "pts": "+4 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 72/100 primarily driven by odometer & engine wear, hyderabad on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-17 km/l (Highway)",
-      "annual_maintenance": "\u20b96,000 - \u20b98,000 / yr",
-      "ride_comfort": "Solid European-like highway composure and well-damped suspension; comfortable rear bench with rear AC vents.",
-      "known_issues": "Slightly thirsty 1.2L petrol in Silk Board traffic (9-10 km/l); check steering rack end play.",
-      "bangalore_verdict": "Feature-packed premium hatchback that feels like a segment above on Mysore highway road trips."
-    }
-  },
-  {
     "id": "olx_1859533258",
     "platform": "OLX",
     "city": "Bangalore",
@@ -501012,176 +500941,6 @@
     }
   },
   {
-    "id": "olx_1863314729",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Land Rover",
-    "model": "Range Rover Sport",
-    "variant": "SE",
-    "make_year": 2018,
-    "mileage": 118000,
-    "price": 5225000.0,
-    "orig_retail_price": 20210000,
-    "retail_discount_pct": 74,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Madhapur, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/q110t56975pb1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1863314729",
-    "deal_score": 71,
-    "deal_grade": "VALUE PICK",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 3553000,
-      "total_loss_2yr": 1672000.0,
-      "monthly_loss": 69667
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (118k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "Steep 74% discount vs \u20b9202.10L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 71/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1864609292",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Mercedes-Benz",
-    "model": "GLS",
-    "variant": "3.0 350 d",
-    "make_year": 2018,
-    "mileage": 128000,
-    "price": 3225000.0,
-    "orig_retail_price": 15880000,
-    "retail_discount_pct": 80,
-    "fuel_type": "Diesel",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Madhapur, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/2qcsy3u1s13s1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1864609292",
-    "deal_score": 71,
-    "deal_grade": "VALUE PICK",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 2193000,
-      "total_loss_2yr": 1032000.0,
-      "monthly_loss": 43000
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (128k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "Steep 80% discount vs \u20b9158.80L new on-road price",
-        "pts": "+18 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 71/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
     "id": "olx_1865060133",
     "platform": "OLX",
     "city": "Hyderabad",
@@ -507183,97 +506942,6 @@
       "ride_comfort": "190mm ground clearance floats effortlessly over potholed roads; high seating posture intimidates auto-rickshaws.",
       "known_issues": "Clutch hardness on manual variants; check brake pad wear and suspension stabilizer links.",
       "bangalore_verdict": "Bangalore's most popular compact SUV for a reason: high prestige, zero scraping, and top-tier resale value."
-    }
-  },
-  {
-    "id": "olx_1863500919",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Toyota",
-    "model": "Innova Hycross",
-    "variant": "2.0 ZX Hybrid 7 STR",
-    "make_year": 2023,
-    "mileage": 100095,
-    "price": 2850000.0,
-    "orig_retail_price": 4100000,
-    "retail_discount_pct": 30,
-    "fuel_type": "Petrol",
-    "transmission": "Automatic",
-    "category": "dealer",
-    "owners": 1,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Madhapur, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/dty9hxp6bafb1-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1863500919",
-    "deal_score": 70,
-    "deal_grade": "VALUE PICK",
-    "is_top_deal": false,
-    "verdict": "Direct seller listing with zero platform surcharge",
-    "analysis": {
-      "pros": [
-        "Direct seller listing with zero platform surcharge",
-        "Real-world negotiation margin in Hyderabad local market",
-        "Complete maintenance and service history reviewable with owner"
-      ],
-      "cons": [
-        "Direct buyer-seller diligence and RTO name transfer verification recommended"
-      ],
-      "maintenance_yr": "\u20b96,000 - \u20b99,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 1938000,
-      "total_loss_2yr": 912000.0,
-      "monthly_loss": 38000
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (100k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Modern 2023 model \u00b7 BS6 Phase 2 era & updated safety",
-        "pts": "+20 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "30% savings vs new Hyderabad on-road price",
-        "pts": "+4 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad Popular Demand",
-        "detail": "Great combination: trusted brand with easy resale & parts",
-        "pts": "+4 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 70/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -541699,93 +541367,6 @@
         "pillar": "RTO & Registration Status",
         "detail": "Local TS09 (Telangana) \u00b7 Clean local transfer, no NOC/re-tax needed",
         "pts": "+2 pts",
-        "type": "pos"
-      }
-    ],
-    "score_rationale": "Rated 67/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
-    "ownership_review": {
-      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
-      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
-      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
-      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
-      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
-    }
-  },
-  {
-    "id": "olx_1862994360",
-    "platform": "OLX",
-    "city": "Hyderabad",
-    "city_slug": "hyderabad",
-    "make": "Skoda",
-    "model": "Rapid",
-    "variant": "[2014-2016] 1.5 Ambition TDI",
-    "make_year": 2018,
-    "mileage": 97000,
-    "price": 635000.0,
-    "orig_retail_price": 1200000,
-    "retail_discount_pct": 47,
-    "fuel_type": "Diesel",
-    "transmission": "Manual",
-    "category": "dealer",
-    "owners": 2,
-    "rto_code": "",
-    "rto_state": "",
-    "rto_location": "",
-    "rto_status": "unknown",
-    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
-    "hub": "Begumpet, Hyderabad",
-    "img": "https://apollo.olx.in:443/v1/files/p5tx87i5y0l22-IN/image;s=780x0;q=80",
-    "url": "https://www.olx.in/item/iid-1862994360",
-    "deal_score": 67,
-    "deal_grade": "FAIR",
-    "is_top_deal": false,
-    "verdict": "Executive sedan road presence",
-    "analysis": {
-      "pros": [
-        "Executive sedan road presence",
-        "Solid German build & planted highway cruise",
-        "Large 460L boot space"
-      ],
-      "cons": [
-        "Skoda maintenance & spares cost higher",
-        "Heavy steering at parking speeds",
-        "Requires proactive upkeep"
-      ],
-      "maintenance_yr": "\u20b98,500 - \u20b912,000",
-      "retention_pct": 0.68,
-      "est_buyback_2yr": 431800,
-      "total_loss_2yr": 203200.0,
-      "monthly_loss": 8467
-    },
-    "score_breakdown": [
-      {
-        "pillar": "Base Inventory Baseline",
-        "detail": "Verified clear title & documentation",
-        "pts": "+40 pts",
-        "type": "base"
-      },
-      {
-        "pillar": "Odometer & Engine Wear",
-        "detail": "High mileage (97k km) \u00b7 nearing major suspension service",
-        "pts": "-8 pts",
-        "type": "neg"
-      },
-      {
-        "pillar": "Vehicle Age & Generation",
-        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
-        "pts": "+11 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Hyderabad On-Road Price Savings",
-        "detail": "High 47% savings vs \u20b912.00L new on-road price",
-        "pts": "+14 pts",
-        "type": "pos"
-      },
-      {
-        "pillar": "Warranty & Inspection",
-        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
-        "pts": "+10 pts",
         "type": "pos"
       }
     ],
@@ -603234,6 +602815,93 @@
     }
   },
   {
+    "id": "olx_1863766383",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Volkswagen",
+    "model": "Polo",
+    "variant": "1.0 MPI Highline Plus",
+    "make_year": 2018,
+    "mileage": 114000,
+    "price": 585000.0,
+    "orig_retail_price": 910000,
+    "retail_discount_pct": 36,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 1,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Madhapur, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/dolm86dsvuh6-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1863766383",
+    "deal_score": 62,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Unmatched German chassis stability & paint quality",
+    "analysis": {
+      "pros": [
+        "Unmatched German chassis stability & paint quality",
+        "Heavy doors with thud sound (5-star feel)",
+        "Timeless styling and prestige"
+      ],
+      "cons": [
+        "Higher parts cost if sensors fail",
+        "Tighter rear legroom",
+        "3-cylinder petrol is vocal at high RPM"
+      ],
+      "maintenance_yr": "\u20b97,500 - \u20b910,000",
+      "retention_pct": 0.75,
+      "est_buyback_2yr": 438750,
+      "total_loss_2yr": 146250.0,
+      "monthly_loss": 6094
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (114k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "Solid 2018 manufacture \u00b7 modern chassis",
+        "pts": "+11 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 36% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 62/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-18 km/l (Highway)",
+      "annual_maintenance": "\u20b99,000 - \u20b914,000 / yr",
+      "ride_comfort": "Enthusiast's benchmark: laser-precise steering, tank-like door thud, and peerless highway stability.",
+      "known_issues": "ABS wheel sensors fail frequently (\u20b92,500/wheel); verify DSG dual-clutch transmission history if automatic.",
+      "bangalore_verdict": "Driver's delight. Higher annual maintenance than Maruti, but unmatched driving pleasure and road feel."
+    }
+  },
+  {
     "id": 33619789,
     "platform": "Spinny",
     "city": "Bangalore",
@@ -651455,6 +651123,93 @@
     }
   },
   {
+    "id": "olx_1863668872",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Volkswagen",
+    "model": "Polo",
+    "variant": "[2013-2015] 1.5 TDI Highline",
+    "make_year": 2015,
+    "mileage": 125000,
+    "price": 485000.0,
+    "orig_retail_price": 820000,
+    "retail_discount_pct": 41,
+    "fuel_type": "Diesel",
+    "transmission": "Manual",
+    "category": "dealer",
+    "owners": 1,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Madhapur, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/qq29bwezcjuu3-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1863668872",
+    "deal_score": 56,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Unmatched German chassis stability & paint quality",
+    "analysis": {
+      "pros": [
+        "Unmatched German chassis stability & paint quality",
+        "Heavy doors with thud sound (5-star feel)",
+        "Timeless styling and prestige"
+      ],
+      "cons": [
+        "Higher parts cost if sensors fail",
+        "Tighter rear legroom",
+        "3-cylinder petrol is vocal at high RPM"
+      ],
+      "maintenance_yr": "\u20b97,500 - \u20b910,000",
+      "retention_pct": 0.75,
+      "est_buyback_2yr": 363750,
+      "total_loss_2yr": 121250.0,
+      "monthly_loss": 5052
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (125k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2015 model \u00b7 mid-life depreciation curve",
+        "pts": "+5 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 41% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 56/100 primarily driven by vehicle age & generation, hyderabad on-road price savings.",
+    "ownership_review": {
+      "fuel_economy": "10-12 km/l (BLR City) \u00b7 15-18 km/l (Highway)",
+      "annual_maintenance": "\u20b99,000 - \u20b914,000 / yr",
+      "ride_comfort": "Enthusiast's benchmark: laser-precise steering, tank-like door thud, and peerless highway stability.",
+      "known_issues": "ABS wheel sensors fail frequently (\u20b92,500/wheel); verify DSG dual-clutch transmission history if automatic.",
+      "bangalore_verdict": "Driver's delight. Higher annual maintenance than Maruti, but unmatched driving pleasure and road feel."
+    }
+  },
+  {
     "id": 31018100,
     "platform": "Spinny",
     "city": "Bangalore",
@@ -660743,6 +660498,176 @@
       "ride_comfort": "200mm ground clearance with dynamic sporty steering; feels indestructible over rough patches.",
       "known_issues": "Ford official service exists but parts take 3-5 days to arrive; inspect timing belt condition on Dragon petrols.",
       "bangalore_verdict": "Original compact SUV with rock-solid dynamics. Tremendous second-hand value if serviced regularly."
+    }
+  },
+  {
+    "id": "olx_1862340649",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Skoda",
+    "model": "Octavia",
+    "variant": "[2013-2017] 2.0 Elegance TDI AT",
+    "make_year": 2014,
+    "mileage": 90000,
+    "price": 650000.0,
+    "orig_retail_price": 2720000,
+    "retail_discount_pct": 76,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 2,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Erragadda, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/f21x4t5flttp2-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1862340649",
+    "deal_score": 54,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 442000,
+      "total_loss_2yr": 208000.0,
+      "monthly_loss": 8667
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (90k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2014 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Steep 76% discount vs \u20b927.20L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 54/100 primarily driven by hyderabad on-road price savings, warranty & inspection.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
+    }
+  },
+  {
+    "id": "olx_1861550924",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Mercedes-Benz",
+    "model": "C-Class",
+    "variant": "220 Edition C",
+    "make_year": 2013,
+    "mileage": 98100,
+    "price": 995000.0,
+    "orig_retail_price": 5910000,
+    "retail_discount_pct": 83,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "category": "dealer",
+    "owners": 2,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Bowenpally, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/tyhcjpu9lqyf3-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1861550924",
+    "deal_score": 54,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 676600,
+      "total_loss_2yr": 318400.0,
+      "monthly_loss": 13267
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (98k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2013 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Steep 83% discount vs \u20b959.10L new on-road price",
+        "pts": "+18 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 54/100 primarily driven by hyderabad on-road price savings, warranty & inspection.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
@@ -711482,6 +711407,97 @@
       "ride_comfort": "Refined 4-cylinder engine with whisper-quiet cabin insulation; very light clutch for Bangalore traffic.",
       "known_issues": "Steering column coupling bush wear causes dull thuds; clutch life typically 40k-50k km in heavy traffic.",
       "bangalore_verdict": "Premium interior feel and smooth refinement make it one of the most comfortable daily hatchbacks."
+    }
+  },
+  {
+    "id": "olx_1854398637",
+    "platform": "OLX",
+    "city": "Hyderabad",
+    "city_slug": "hyderabad",
+    "make": "Hyundai",
+    "model": "Santro Xing",
+    "variant": "GLS",
+    "make_year": 2012,
+    "mileage": 94000,
+    "price": 175000.0,
+    "orig_retail_price": 310000,
+    "retail_discount_pct": 44,
+    "fuel_type": "Petrol",
+    "transmission": "Manual",
+    "category": "direct_owner",
+    "owners": 2,
+    "rto_code": "",
+    "rto_state": "",
+    "rto_location": "",
+    "rto_status": "unknown",
+    "rto_note": "Registration plate not disclosed in listing. Ask seller for the RTO code and verify on Parivahan before paying a deposit.",
+    "hub": "Chintal, Hyderabad",
+    "img": "https://apollo.olx.in:443/v1/files/1sbm33jujxfg1-IN/image;s=780x0;q=80",
+    "url": "https://www.olx.in/item/iid-1854398637",
+    "deal_score": 49,
+    "deal_grade": "FAIR",
+    "is_top_deal": false,
+    "verdict": "Direct seller listing with zero platform surcharge",
+    "analysis": {
+      "pros": [
+        "Direct seller listing with zero platform surcharge",
+        "Real-world negotiation margin in Hyderabad local market",
+        "Complete maintenance and service history reviewable with owner"
+      ],
+      "cons": [
+        "Direct buyer-seller diligence and RTO name transfer verification recommended"
+      ],
+      "maintenance_yr": "\u20b96,000 - \u20b99,000",
+      "retention_pct": 0.68,
+      "est_buyback_2yr": 119000,
+      "total_loss_2yr": 56000.0,
+      "monthly_loss": 2333
+    },
+    "score_breakdown": [
+      {
+        "pillar": "Base Inventory Baseline",
+        "detail": "Verified clear title & documentation",
+        "pts": "+40 pts",
+        "type": "base"
+      },
+      {
+        "pillar": "Odometer & Engine Wear",
+        "detail": "High mileage (94k km) \u00b7 nearing major suspension service",
+        "pts": "-8 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Vehicle Age & Generation",
+        "detail": "2012 vintage \u00b7 older generation approaching 15-year fitness",
+        "pts": "-6 pts",
+        "type": "neg"
+      },
+      {
+        "pillar": "Hyderabad On-Road Price Savings",
+        "detail": "Healthy 44% savings from new Hyderabad on-road price",
+        "pts": "+9 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Warranty & Inspection",
+        "detail": "OLX Direct Seller \u00b7 Zero dealer markup & private seller pricing",
+        "pts": "+10 pts",
+        "type": "pos"
+      },
+      {
+        "pillar": "Hyderabad Popular Demand",
+        "detail": "Great combination: trusted brand with easy resale & parts",
+        "pts": "+4 pts",
+        "type": "pos"
+      }
+    ],
+    "score_rationale": "Rated 49/100 primarily driven by hyderabad on-road price savings, warranty & inspection.",
+    "ownership_review": {
+      "fuel_economy": "12-14 km/l (BLR City) \u00b7 17-19 km/l (Highway)",
+      "annual_maintenance": "\u20b95,000 - \u20b97,000 / yr",
+      "ride_comfort": "Balanced suspension over city potholes; 170mm ground clearance clears normal Bangalore humps.",
+      "known_issues": "Inspect clutch wear in stop-and-go traffic; check front suspension bushes and brake pads.",
+      "bangalore_verdict": "Practical daily Bangalore commuter with steady parts availability and reliable resale liquidity."
     }
   },
   {
