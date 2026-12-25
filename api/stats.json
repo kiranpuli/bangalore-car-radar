@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "site": "https://kiranpuli.github.io/bangalore-car-radar/",
-  "generated_at": "2026-12-24T21:35:11+05:30",
+  "generated_at": "2026-12-25T01:52:27+05:30",
   "total_cars": 6548,
-  "top_deals_score_80_plus": 3589,
+  "top_deals_score_80_plus": 3588,
   "curated_under_4l_80k": 531,
   "cities": {
     "bangalore": 3358,
@@ -15,20 +15,20 @@
     "Truwo": 158
   },
   "rto_compliance": {
-    "local": 5914,
+    "local": 5913,
     "bh": 18,
     "unknown": 1,
-    "out_of_state": 615
+    "out_of_state": 616
   },
   "owners": {
-    "1st": 4430,
-    "2nd": 1568,
+    "1st": 4431,
+    "2nd": 1567,
     "3+": 550
   },
   "top_makes": [
     {
       "make": "Hyundai",
-      "count": 1411
+      "count": 1410
     },
     {
       "make": "Maruti",
