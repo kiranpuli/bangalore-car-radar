@@ -1238,5 +1238,25 @@
     "registration_number": "24BH*****",
     "registration_state": "KA",
     "registered_place": "BENGALURU SOUTH RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-mg-astor-savvy-1-5-cvt-s-red-bengaluru-a02c46a5": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2019-renault-duster-85-ps-rxs-mt-diesel-564e6988": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2022-hyundai-creta-sx-o-at-1-5-diesel-77bbe747": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2026-skoda-kylaq-signature-at-9b95b1b1": {
+    "registration_number": "26BH*****",
+    "registration_state": "",
+    "registered_place": "BHUBANESWAR-II RTO, ODISHA"
   }
 }
