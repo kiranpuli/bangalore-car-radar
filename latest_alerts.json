@@ -1,7 +1,7 @@
 [
   {
     "id": 34574307,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -17,7 +17,7 @@
   },
   {
     "id": "c24_10899815134",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -33,7 +33,7 @@
   },
   {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Truwo",
     "make": "Ford",
     "model": "Aspire",
@@ -49,7 +49,7 @@
   },
   {
     "id": 33840767,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra",
@@ -65,7 +65,7 @@
   },
   {
     "id": 34333164,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -81,7 +81,7 @@
   },
   {
     "id": 32859022,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Maruti Suzuki",
     "model": "Ignis",
@@ -97,7 +97,7 @@
   },
   {
     "id": 34740742,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -113,7 +113,7 @@
   },
   {
     "id": "c24_10280411184",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -129,7 +129,7 @@
   },
   {
     "id": "c24_10237517192",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Honda",
     "model": "Brio",
@@ -145,7 +145,7 @@
   },
   {
     "id": "c24_10099311196",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -161,7 +161,7 @@
   },
   {
     "id": "c24_10259073162",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "GRAND I10 NIOS",
@@ -177,7 +177,7 @@
   },
   {
     "id": "c24_10470675133",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "MAGNITE",
@@ -193,7 +193,7 @@
   },
   {
     "id": "c24_10493916140",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "IGNIS",
@@ -209,7 +209,7 @@
   },
   {
     "id": "c24_10448117189",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -225,7 +225,7 @@
   },
   {
     "id": 32394312,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra Active",
@@ -241,7 +241,7 @@
   },
   {
     "id": "c24_10237918178",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -257,7 +257,7 @@
   },
   {
     "id": "c24_10221810134",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -272,24 +272,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/d3a8b6e8-f947-11f1-af31-02ede2007fbe/8e080c84-29e6-4d61-b87a-3887a9e5a4b5/f3aebda8-afb0-40f5-ae98-72565ce6da77/0928bbef-1e21-43ad-9658-fdf2feaca279/slot/1.png"
   },
   {
-    "id": "c24_10218114142",
-    "timestamp": "2026-12-25 21:39",
-    "platform": "Cars24",
-    "make": "Tata",
-    "model": "Tiago",
-    "variant": "XZA PETROL",
-    "make_year": 2019,
-    "price": 406842,
-    "retail_discount_pct": 43,
-    "deal_score": 90,
-    "mileage": 41070,
-    "hub": "Nexus Whitefield",
-    "url": "https://www.cars24.com/buy-used-tata-tiago-2019-cars-bangalore-10218114142/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/37c62548-fd76-11f1-af32-02ede2007fbe/3e86d482-4fd0-481b-86d9-00ff54af2c94/b93e78c0-a0d2-4c88-9465-f97cce9c6138/dbe96981-3657-4175-bcaa-fffc2665b61f/slot/1.png"
-  },
-  {
     "id": "c24_10216317127",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -304,8 +288,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/335892c8-fe3b-11f1-af32-02ede2007fbe/a25aa3cd-f98a-4a27-aca6-ba882bcae466/f422a416-5381-4242-a75a-8dd3cccb95e7/70a56038-3fe3-4498-933b-8b402c5cda7b/slot/1.png"
   },
   {
+    "id": "c24_10218114142",
+    "timestamp": "2026-12-26 01:48",
+    "platform": "Cars24",
+    "make": "Tata",
+    "model": "Tiago",
+    "variant": "XZA PETROL",
+    "make_year": 2019,
+    "price": 406842,
+    "retail_discount_pct": 43,
+    "deal_score": 90,
+    "mileage": 41070,
+    "hub": "Nexus Whitefield",
+    "url": "https://www.cars24.com/buy-used-tata-tiago-2019-cars-bangalore-10218114142/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/37c62548-fd76-11f1-af32-02ede2007fbe/3e86d482-4fd0-481b-86d9-00ff54af2c94/b93e78c0-a0d2-4c88-9465-f97cce9c6138/dbe96981-3657-4175-bcaa-fffc2665b61f/slot/1.png"
+  },
+  {
     "id": "c24_10265618125",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Renault",
     "model": "TRIBER",
@@ -321,7 +321,7 @@
   },
   {
     "id": 34306703,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Xcent",
@@ -336,8 +336,24 @@
     "img": "https://assets.spinny.com/sp-file-system/public/2026-12-20/34b1d2c91c284c10ad117b2cd5051d52/raw/file.JPG"
   },
   {
+    "id": "c24_10441478107",
+    "timestamp": "2026-12-26 01:48",
+    "platform": "Cars24",
+    "make": "Maruti",
+    "model": "Baleno",
+    "variant": "SIGMA PETROL 1.2",
+    "make_year": 2017,
+    "price": 441003,
+    "retail_discount_pct": 40,
+    "deal_score": 90,
+    "mileage": 34296,
+    "hub": "Kompally, Hyderabad",
+    "url": "https://www.cars24.com/buy-used-maruti-baleno-2017-cars-hyderabad-10441478107/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/a4e9087e-fade-11f1-af32-02ede2007fbe/22d2dc25-21f0-4068-a671-4cce0a15c806/235a5efa-92d8-4eb2-98b2-8a79e07d3fc9/89839250-8edd-457a-835e-8c0f24384632/slot/1.png"
+  },
+  {
     "id": "c24_10427812189",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -353,7 +369,7 @@
   },
   {
     "id": "c24_10413678122",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Ford",
     "model": "FREESTYLE",
@@ -369,7 +385,7 @@
   },
   {
     "id": "c24_10431018189",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "Swift",
@@ -384,24 +400,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/b9819c7e-ef49-11f1-af2e-02ede2007fbe/86bf55bf-d989-4642-95a3-7f70ea4489ef/ef1c20d1-056e-4cc9-b88f-81ad8cf8ac94/42f5a70e-b83e-41dc-9f08-79e64248f33a/slot/1.png"
   },
   {
-    "id": "c24_10441478107",
-    "timestamp": "2026-12-25 21:39",
-    "platform": "Cars24",
-    "make": "Maruti",
-    "model": "Baleno",
-    "variant": "SIGMA PETROL 1.2",
-    "make_year": 2017,
-    "price": 441003,
-    "retail_discount_pct": 40,
-    "deal_score": 90,
-    "mileage": 34296,
-    "hub": "Kompally, Hyderabad",
-    "url": "https://www.cars24.com/buy-used-maruti-baleno-2017-cars-hyderabad-10441478107/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/a4e9087e-fade-11f1-af32-02ede2007fbe/22d2dc25-21f0-4068-a671-4cce0a15c806/235a5efa-92d8-4eb2-98b2-8a79e07d3fc9/89839250-8edd-457a-835e-8c0f24384632/slot/1.png"
-  },
-  {
     "id": "c24_10419117171",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -417,7 +417,7 @@
   },
   {
     "id": 34842456,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra Active",
@@ -433,7 +433,7 @@
   },
   {
     "id": 28645789,
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Spinny",
     "make": "Tata",
     "model": "Zest",
@@ -449,7 +449,7 @@
   },
   {
     "id": "c24_10254218189",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -465,7 +465,7 @@
   },
   {
     "id": "c24_10561973126",
-    "timestamp": "2026-12-25 21:39",
+    "timestamp": "2026-12-26 01:48",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
