@@ -1,34 +1,34 @@
 {
   "schema_version": "1.0",
   "site": "https://kiranpuli.github.io/bangalore-car-radar/",
-  "generated_at": "2026-12-26T01:48:46+05:30",
-  "total_cars": 6549,
-  "top_deals_score_80_plus": 3581,
-  "curated_under_4l_80k": 511,
+  "generated_at": "2026-12-26T07:54:11+05:30",
+  "total_cars": 6490,
+  "top_deals_score_80_plus": 3536,
+  "curated_under_4l_80k": 507,
   "cities": {
-    "bangalore": 3360,
-    "hyderabad": 3189
+    "bangalore": 3335,
+    "hyderabad": 3155
   },
   "platforms": {
-    "Spinny": 1919,
+    "Spinny": 1861,
     "Cars24": 4470,
-    "Truwo": 160
+    "Truwo": 159
   },
   "rto_compliance": {
-    "local": 5899,
+    "local": 5845,
     "bh": 21,
     "unknown": 1,
-    "out_of_state": 628
+    "out_of_state": 623
   },
   "owners": {
-    "1st": 4433,
-    "2nd": 1556,
-    "3+": 560
+    "1st": 4379,
+    "2nd": 1546,
+    "3+": 565
   },
   "top_makes": [
     {
       "make": "Hyundai",
-      "count": 1400
+      "count": 1383
     },
     {
       "make": "Maruti",
@@ -36,23 +36,23 @@
     },
     {
       "make": "Tata",
-      "count": 706
+      "count": 705
     },
     {
       "make": "Maruti Suzuki",
-      "count": 489
+      "count": 479
     },
     {
       "make": "Renault",
-      "count": 462
+      "count": 459
     },
     {
       "make": "Honda",
-      "count": 374
+      "count": 369
     },
     {
       "make": "Mahindra",
-      "count": 354
+      "count": 348
     },
     {
       "make": "Volkswagen",
@@ -60,19 +60,19 @@
     },
     {
       "make": "Ford",
-      "count": 269
+      "count": 267
     },
     {
       "make": "KIA",
-      "count": 226
+      "count": 227
     },
     {
       "make": "Skoda",
-      "count": 167
+      "count": 159
     },
     {
       "make": "MG",
-      "count": 143
+      "count": 142
     }
   ],
   "endpoints": {

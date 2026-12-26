@@ -1258,5 +1258,15 @@
     "registration_number": "26BH*****",
     "registration_state": "",
     "registered_place": "BHUBANESWAR-II RTO, ODISHA"
+  },
+  "https://www.truwo.ai/i/2023-renault-kiger-rxz-turbo-cvt-6189755c": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2025-hyundai-venue-s-plus-1-2-petrol-mt-111da2a9": {
+    "registration_number": "KA41******",
+    "registration_state": "KA",
+    "registered_place": "JNANABHARATHI RTO, KARNATAKA"
   }
 }
