@@ -1288,5 +1288,30 @@
     "registration_number": "KA51******",
     "registration_state": "KA",
     "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2020-kia-seltos-htx-1-5-cvt-petrol-fa8ba208": {
+    "registration_number": "KA04******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU NORTH  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2025-mahindra-xuv700-ax-7-d-mt-7-str-f2c847b0": {
+    "registration_number": "KA06******",
+    "registration_state": "KA",
+    "registered_place": "TUMKUR RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-mahindra-xuv700-ax7-36d2234f": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2024-hyundai-creta-sx-tech-1-5-petrol-ivt-7655957f": {
+    "registration_number": "KA50******",
+    "registration_state": "KA",
+    "registered_place": "YALAHANKA RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2022-nissan-magnite-xv-premium-turbo-210021ec": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU SOUTH RTO, KARNATAKA"
   }
 }
