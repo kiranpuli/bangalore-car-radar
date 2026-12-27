@@ -1,7 +1,7 @@
 [
   {
     "id": 34574307,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -17,7 +17,7 @@
   },
   {
     "id": "c24_10899815134",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -33,7 +33,7 @@
   },
   {
     "id": "truwo_2020-ford-aspire-aspire-1-2-petrol-titanium-mt-e4c7a14c",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Truwo",
     "make": "Ford",
     "model": "Aspire",
@@ -49,7 +49,7 @@
   },
   {
     "id": 34333164,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -65,7 +65,7 @@
   },
   {
     "id": 32859022,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Maruti Suzuki",
     "model": "Ignis",
@@ -81,7 +81,7 @@
   },
   {
     "id": 34740742,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -97,7 +97,7 @@
   },
   {
     "id": "c24_10280411184",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -113,7 +113,7 @@
   },
   {
     "id": "c24_10237517192",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Honda",
     "model": "Brio",
@@ -129,7 +129,7 @@
   },
   {
     "id": "c24_22262511135",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -145,7 +145,7 @@
   },
   {
     "id": "c24_10099311196",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -161,7 +161,7 @@
   },
   {
     "id": "c24_10259073162",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "GRAND I10 NIOS",
@@ -177,7 +177,7 @@
   },
   {
     "id": "c24_10470675133",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "MAGNITE",
@@ -193,7 +193,7 @@
   },
   {
     "id": "c24_10493916140",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "IGNIS",
@@ -209,7 +209,7 @@
   },
   {
     "id": "c24_10448117189",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -225,7 +225,7 @@
   },
   {
     "id": 32394312,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra Active",
@@ -241,7 +241,7 @@
   },
   {
     "id": "c24_10237918178",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -256,40 +256,8 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/a66e5ea6-e765-11f1-af2d-02ede2007fbe/847d0bc9-77d9-4568-a8d3-06bb5af6cf95/1fbbf03a-f389-4c73-988d-dee5bb1efdf4/35596cc6-7618-400b-8bef-fe514847b8eb/slot/1.png"
   },
   {
-    "id": "c24_10263576148",
-    "timestamp": "2026-12-26 23:03",
-    "platform": "Cars24",
-    "make": "Volkswagen",
-    "model": "Polo",
-    "variant": "HIGHLINE1.5L",
-    "make_year": 2016,
-    "price": 428065,
-    "retail_discount_pct": 50,
-    "deal_score": 90,
-    "mileage": 5134,
-    "hub": "Whitefield Main Road, Bhoruka Tech Park, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-volkswagen-polo-2016-cars-bangalore-10263576148/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/3a2f2162-be93-11f1-bd5e-02ede2007fbe/a8042f0a-f53e-4531-a626-6c502705be4f/1328d69f-1187-4abb-90dd-faa5ef82c0e3/15573698-dbb8-499b-a789-2287ae740ba1/slot/1.png"
-  },
-  {
-    "id": "c24_10265618125",
-    "timestamp": "2026-12-26 23:03",
-    "platform": "Cars24",
-    "make": "Renault",
-    "model": "TRIBER",
-    "variant": "RXE MT",
-    "make_year": 2019,
-    "price": 417836,
-    "retail_discount_pct": 44,
-    "deal_score": 90,
-    "mileage": 42781,
-    "hub": "Bellahalli, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-renault-triber-2019-cars-bangalore-10265618125/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ebb1ef02-ff82-11f1-af32-02ede2007fbe/6e76b9d2-6272-415e-8c45-3eb352a29d1d/0a718d7e-db2e-4812-9032-6d91477cdedf/99510555-a170-461d-a42e-93d3f836b2d8/slot/1.png"
-  },
-  {
     "id": "c24_10221810134",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -304,8 +272,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/d3a8b6e8-f947-11f1-af31-02ede2007fbe/8e080c84-29e6-4d61-b87a-3887a9e5a4b5/f3aebda8-afb0-40f5-ae98-72565ce6da77/0928bbef-1e21-43ad-9658-fdf2feaca279/slot/1.png"
   },
   {
+    "id": "c24_10263576148",
+    "timestamp": "2026-12-27 02:35",
+    "platform": "Cars24",
+    "make": "Volkswagen",
+    "model": "Polo",
+    "variant": "HIGHLINE1.5L",
+    "make_year": 2016,
+    "price": 428065,
+    "retail_discount_pct": 50,
+    "deal_score": 90,
+    "mileage": 5134,
+    "hub": "Whitefield Main Road, Bhoruka Tech Park, Bengaluru",
+    "url": "https://www.cars24.com/buy-used-volkswagen-polo-2016-cars-bangalore-10263576148/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/3a2f2162-be93-11f1-bd5e-02ede2007fbe/a8042f0a-f53e-4531-a626-6c502705be4f/1328d69f-1187-4abb-90dd-faa5ef82c0e3/15573698-dbb8-499b-a789-2287ae740ba1/slot/1.png"
+  },
+  {
     "id": "c24_10216317127",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Tata",
     "model": "Tiago",
@@ -320,8 +304,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/335892c8-fe3b-11f1-af32-02ede2007fbe/a25aa3cd-f98a-4a27-aca6-ba882bcae466/f422a416-5381-4242-a75a-8dd3cccb95e7/70a56038-3fe3-4498-933b-8b402c5cda7b/slot/1.png"
   },
   {
+    "id": "c24_10265618125",
+    "timestamp": "2026-12-27 02:35",
+    "platform": "Cars24",
+    "make": "Renault",
+    "model": "TRIBER",
+    "variant": "RXE MT",
+    "make_year": 2019,
+    "price": 417836,
+    "retail_discount_pct": 44,
+    "deal_score": 90,
+    "mileage": 42781,
+    "hub": "Bellahalli, Bengaluru",
+    "url": "https://www.cars24.com/buy-used-renault-triber-2019-cars-bangalore-10265618125/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ebb1ef02-ff82-11f1-af32-02ede2007fbe/6e76b9d2-6272-415e-8c45-3eb352a29d1d/0a718d7e-db2e-4812-9032-6d91477cdedf/99510555-a170-461d-a42e-93d3f836b2d8/slot/1.png"
+  },
+  {
     "id": 34306703,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Hyundai",
     "model": "Xcent",
@@ -337,7 +337,7 @@
   },
   {
     "id": "c24_10427812189",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -353,7 +353,7 @@
   },
   {
     "id": "c24_10413678122",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Ford",
     "model": "FREESTYLE",
@@ -369,7 +369,7 @@
   },
   {
     "id": "c24_10431018189",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Maruti",
     "model": "Swift",
@@ -385,7 +385,7 @@
   },
   {
     "id": "c24_10419117171",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -401,7 +401,7 @@
   },
   {
     "id": 34842456,
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Spinny",
     "make": "Nissan",
     "model": "Micra Active",
@@ -417,7 +417,7 @@
   },
   {
     "id": "c24_10254218189",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra",
@@ -433,7 +433,7 @@
   },
   {
     "id": "c24_10216275124",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Hyundai",
     "model": "Grand i10",
@@ -448,8 +448,24 @@
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/8f3887b8-e83a-11f1-af2d-02ede2007fbe/497d669e-45ca-4a43-8a25-4afa62248e04/9e9040de-c75b-4825-b27c-05f2cfbbcca2/e1ce3e1d-7381-4570-8bd2-34e99e3f041f/slot/1.png"
   },
   {
+    "id": "c24_10561973126",
+    "timestamp": "2026-12-27 02:35",
+    "platform": "Cars24",
+    "make": "Hyundai",
+    "model": "Grand i10",
+    "variant": "SPORTZ AT 1.2 KAPPA VTVT",
+    "make_year": 2017,
+    "price": 385332,
+    "retail_discount_pct": 48,
+    "deal_score": 84,
+    "mileage": 40436,
+    "hub": "Vaishnavi Sapphire Centre, Yeswanthpur",
+    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2017-cars-bangalore-10561973126/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/e7d77606-f19d-11f1-af2f-02ede2007fbe/b305d0dd-bb43-47b1-b7a6-062aeb60afb1/cfceb022-a3d9-41e4-b89d-e6c3e00bba34/eadc5f0e-213b-490e-a6b3-070ed43bb2ff/slot/1.png"
+  },
+  {
     "id": "c24_10290814179",
-    "timestamp": "2026-12-26 23:03",
+    "timestamp": "2026-12-27 02:35",
     "platform": "Cars24",
     "make": "Nissan",
     "model": "Micra Active",
@@ -462,21 +478,5 @@
     "hub": "Whitefield Main Road, Bhoruka Tech Park, Bengaluru",
     "url": "https://www.cars24.com/buy-used-nissan-micra-active-2015-cars-bangalore-10290814179/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/597a90b8-dcef-11f1-af2d-02ede2007fbe/m/8b8525ec-6ae7-4aae-9688-d1131b54ef48/e5f365c2-7a39-4ebe-bdb1-e2bff8d918f8/43735aa5-b746-45ff-9481-0259445127b3/slot/1.png"
-  },
-  {
-    "id": "c24_10260211154",
-    "timestamp": "2026-12-26 23:03",
-    "platform": "Cars24",
-    "make": "Tata",
-    "model": "Tiago",
-    "variant": "XTA PETROL",
-    "make_year": 2017,
-    "price": 353483,
-    "retail_discount_pct": 48,
-    "deal_score": 84,
-    "mileage": 56647,
-    "hub": "Bellahalli, Bengaluru",
-    "url": "https://www.cars24.com/buy-used-tata-tiago-2017-cars-bangalore-10260211154/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/c5ae186e-f5c6-11f1-af30-02ede2007fbe/ef0fe37c-dd79-4987-ae93-9cd7daf2e863/2376113e-4a53-48e8-8aa1-b74bf90a7316/e1b847e2-7059-4ad0-9d56-53892c86029d/slot/1.png"
   }
 ]
