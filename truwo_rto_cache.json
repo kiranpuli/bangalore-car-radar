@@ -1318,5 +1318,30 @@
     "registration_number": "KA07*****",
     "registration_state": "KA",
     "registered_place": "KOLAR  RTO, Karnataka"
+  },
+  "https://www.truwo.ai/i/2018-volkswagen-polo-gt-tsi-at-55ab96cc": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-kia-seltos-htk-1-5-petrol-d42d43a2": {
+    "registration_number": "KA14*****",
+    "registration_state": "KA",
+    "registered_place": "SHIMOGA RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2021-jeep-compass-model-s-o-diesel-4x4-at-231c0551": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2016-ford-ecosport-ecosport-1-0-ecoboost-trend-m-01455489": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2023-skoda-kodiaq-l-k-7fb153ce": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
   }
 }
