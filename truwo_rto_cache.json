@@ -1343,5 +1343,15 @@
     "registration_number": "KA01******",
     "registration_state": "KA",
     "registered_place": "BENGALURU CENTRAL  RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-toyota-innova-crysta-2-4g-8str-2d70f33e": {
+    "registration_number": "KA05******",
+    "registration_state": "KA",
+    "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2024-hyundai-aura-1-2-mt-cng-sx-bangalore-cd2dfa83": {
+    "registration_number": "KA01******",
+    "registration_state": "KA",
+    "registered_place": ""
   }
 }
