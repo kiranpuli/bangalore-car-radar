@@ -1,5 +1,21 @@
 [
   {
+    "id": "c24_10458514142",
+    "timestamp": "2026-12-31 00:11",
+    "platform": "Cars24",
+    "make": "Honda",
+    "model": "Amaze",
+    "variant": "1.2L I-VTEC SX",
+    "make_year": 2016,
+    "price": 428108,
+    "retail_discount_pct": 39,
+    "deal_score": 90,
+    "mileage": 21455,
+    "hub": "GVK One Mall, Banjara Hills, Hyderabad, Telangana ",
+    "url": "https://www.cars24.com/buy-used-honda-amaze-2016-cars-hyderabad-10458514142/",
+    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/ce152276-03b4-11f2-af32-02ede2007fbe/6143ae43-5a7f-4f50-8270-19e812653e74/8b780a52-7c49-49fa-a7d2-b2549a3f907f/8b63e084-616f-441a-8573-3ae292d56814/slot/1.png"
+  },
+  {
     "id": "c24_10899815134",
     "timestamp": "2026-12-30 11:21",
     "platform": "Cars24",
@@ -462,21 +478,5 @@
     "hub": "Vaishnavi Sapphire Centre, Yeswanthpur",
     "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2017-cars-bangalore-10561973126/",
     "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/e7d77606-f19d-11f1-af2f-02ede2007fbe/b305d0dd-bb43-47b1-b7a6-062aeb60afb1/cfceb022-a3d9-41e4-b89d-e6c3e00bba34/eadc5f0e-213b-490e-a6b3-070ed43bb2ff/slot/1.png"
-  },
-  {
-    "id": "c24_10216275124",
-    "timestamp": "2026-12-30 11:21",
-    "platform": "Cars24",
-    "make": "Hyundai",
-    "model": "Grand i10",
-    "variant": "MAGNA AT 1.2 KAPPA VTVT",
-    "make_year": 2016,
-    "price": 399757,
-    "retail_discount_pct": 40,
-    "deal_score": 84,
-    "mileage": 30573,
-    "hub": "Vaishnavi Sapphire Centre, Yeswanthpur",
-    "url": "https://www.cars24.com/buy-used-hyundai-grand-i10-2016-cars-bangalore-10216275124/",
-    "img": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/8f3887b8-e83a-11f1-af2d-02ede2007fbe/497d669e-45ca-4a43-8a25-4afa62248e04/9e9040de-c75b-4825-b27c-05f2cfbbcca2/e1ce3e1d-7381-4570-8bd2-34e99e3f041f/slot/1.png"
   }
 ]
