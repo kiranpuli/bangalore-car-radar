@@ -1,5 +1,5 @@
 # India Car Radar — Full Market Context & Live Top Deals
-Updated: 2026-12-31 21:06 IST
+Updated: 2027-01-01 01:57 IST
 Canonical Site: https://kiranpuli.github.io/bangalore-car-radar/
 JSON Endpoints:
 - Full Cars JSON (6,537 records): https://kiranpuli.github.io/bangalore-car-radar/api/cars.json
@@ -19,8 +19,8 @@ JSON Endpoints:
 - **Truwo**: 157 cars
 
 ### By Ownership History
-- **1st Owner**: 4,474
-- **2nd Owner**: 1,506
+- **1st Owner**: 4,473
+- **2nd Owner**: 1,507
 - **3+ Owners**: 557
 
 ### By RTO Registration Compliance
@@ -30,14 +30,14 @@ JSON Endpoints:
 - **Unknown / Check RC**: 1
 
 ### Top 12 Automakers
-- **Hyundai**: 1,397 cars
+- **Hyundai**: 1,396 cars
 - **Maruti**: 1,058 cars
 - **Tata**: 709 cars
 - **Renault**: 482 cars
 - **Maruti Suzuki**: 468 cars
 - **Mahindra**: 381 cars
 - **Honda**: 360 cars
-- **Volkswagen**: 307 cars
+- **Volkswagen**: 308 cars
 - **Ford**: 268 cars
 - **KIA**: 222 cars
 - **Skoda**: 159 cars

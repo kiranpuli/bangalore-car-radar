@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "site": "https://kiranpuli.github.io/bangalore-car-radar/",
-  "generated_at": "2026-12-31T21:06:27+05:30",
+  "generated_at": "2027-01-01T01:57:01+05:30",
   "total_cars": 6537,
   "top_deals_score_80_plus": 3624,
   "curated_under_4l_80k": 500,
@@ -21,14 +21,14 @@
     "out_of_state": 605
   },
   "owners": {
-    "1st": 4474,
-    "2nd": 1506,
+    "1st": 4473,
+    "2nd": 1507,
     "3+": 557
   },
   "top_makes": [
     {
       "make": "Hyundai",
-      "count": 1397
+      "count": 1396
     },
     {
       "make": "Maruti",
@@ -56,7 +56,7 @@
     },
     {
       "make": "Volkswagen",
-      "count": 307
+      "count": 308
     },
     {
       "make": "Ford",
