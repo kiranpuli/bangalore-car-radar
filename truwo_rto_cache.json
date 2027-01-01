@@ -1378,5 +1378,25 @@
     "registration_number": "KA41******",
     "registration_state": "KA",
     "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2018-jeep-compass-limited-4x2-b9a1e428": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2023-hyundai-creta-sx-1-5-crdi-c055bb6a": {
+    "registration_number": "KA02******",
+    "registration_state": "KA",
+    "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2021-renault-kiger-rxz-turbo-cvt-e0e6e1b2": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2022-mahindra-bolero-neo-n10-9c0f7e11": {
+    "registration_number": "KA51******",
+    "registration_state": "KA",
+    "registered_place": ""
   }
 }
