@@ -1398,5 +1398,20 @@
     "registration_number": "KA51******",
     "registration_state": "KA",
     "registered_place": ""
+  },
+  "https://www.truwo.ai/i/2022-mahindra-thar-lx-p-at-4wd-4s-ht-2f334922": {
+    "registration_number": "KA04******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU NORTH RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2020-toyota-yaris-vx-cvt-93ad0748": {
+    "registration_number": "KA42*****",
+    "registration_state": "KA",
+    "registered_place": "RAMANAGAR RTO, KARNATAKA"
+  },
+  "https://www.truwo.ai/i/2026-maruti-suzuki-e-vitara-alpha-61-0-kwh-9b16f27b": {
+    "registration_number": "KA03******",
+    "registration_state": "KA",
+    "registered_place": "BENGALURU EAST RTO, KARNATAKA"
   }
 }
